@@ -1,32 +1,43 @@
-demo-headings:
-  just demo-heading "default" "{}"
-  just demo-heading "no-sign" "{ sign = false }"
-  just demo-heading "inline" "{ position = 'inline' }"
-  just demo-heading "icons" "{ icons = { '󰼏 ', '󰎨 ' } }"
-  just demo-heading "block" "{ width = 'block' }"
+all: headings checkboxes code-blocks block-quotes
 
-demo-heading description config:
+headings:
+  just heading "default" "{}"
+  just heading "no-sign" "{ sign = false }"
+  just heading "inline" "{ position = 'inline' }"
+  just heading "icons" "{ icons = { '󰼏 ', '󰎨 ' } }"
+  just heading "block" "{ width = 'block' }"
+
+checkboxes:
+  just checkbox "default" "{}"
+  just checkbox "icons" "{ unchecked = { icon = '✘ ' }, checked = { icon = '✔ ' }, custom = { todo = { rendered = '◯ ' } } }"
+  just checkbox "state" "{ custom = { important = { raw = '[~]', rendered = '󰓎 ', highlight = 'DiagnosticWarn' } } }"
+
+code-blocks:
+  just code "default" "{}"
+  just code "no-sign" "{ sign = false }"
+  just code "normal" "{ style = 'normal' }"
+  just code "language" "{ style = 'language' }"
+  just code "block" "{ width = 'block', left_pad = 2, right_pad = 4 }"
+  just code "right" "{ position = 'right', width = 'block', right_pad = 10 }"
+  just code "thick" "{ style = 'normal', border = 'thick' }"
+
+block-quotes:
+  just quote "default" "{}" "{}"
+  just quote "icon" "{ icon = '▯' }" "{}"
+  just quote "break-naive" "{ repeat_linebreak = true }" "{}"
+  just quote "break-works" "{ repeat_linebreak = true }" "{ showbreak = { default = '', rendered = '  ' }, breakindent = { default = false, rendered = true }, breakindentopt = { default = '', rendered = '' } }"
+
+heading description config:
   just demo "headings" "600" "500" {{description}} "{ heading = {{config}} }"
 
-demo-checkboxes:
-  just demo-checkbox "default" "{}"
-  just demo-checkbox "icons" "{ unchecked = { icon = '✘ ' }, checked = { icon = '✔ ' }, custom = { todo = { rendered = '◯ ' } } }"
-  just demo-checkbox "state" "{ custom = { important = { raw = '[~]', rendered = '󰓎 ', highlight = 'DiagnosticWarn' } } }"
-
-demo-checkbox description config:
+checkbox description config:
   just demo "checkboxes" "600" "300" {{description}} "{ checkbox = {{config}} }"
 
-demo-code-blocks:
-  just demo-code "default" "{}"
-  just demo-code "no-sign" "{ sign = false }"
-  just demo-code "normal" "{ style = 'normal' }"
-  just demo-code "language" "{ style = 'language' }"
-  just demo-code "block" "{ width = 'block', left_pad = 2, right_pad = 4 }"
-  just demo-code "right" "{ position = 'right', width = 'block', right_pad = 10 }"
-  just demo-code "thick" "{ style = 'normal', border = 'thick' }"
-
-demo-code description config:
+code description config:
   just demo "code" "800" "350" {{description}} "{ code = {{config}} }"
+
+quote description config opts:
+  just demo "quote" "600" "400" {{description}} "{ quote = {{config}}, win_options = {{opts}} }"
 
 demo name width height description config:
   cat demo/minit_format.lua \
@@ -40,6 +51,4 @@ demo name width height description config:
   vhs demo/demo.tape
   rm -f images/{{name}}/{{description}}.png
   mv screenshot.png images/{{name}}/{{description}}.png
-  rm temp.gif
-  rm demo/demo.tape
-  rm demo/minit.lua
+  rm temp.gif demo/demo.tape demo/minit.lua

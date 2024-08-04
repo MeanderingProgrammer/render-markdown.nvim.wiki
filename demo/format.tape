@@ -9,7 +9,7 @@ Set Padding 0
 Type "nvim -u demo/minit.lua demo/FILENAME"
 Enter
 
-Sleep 500ms
+Sleep 250ms
 Enter
 Screenshot screenshot.png
-Sleep 500ms
+Sleep 100ms
