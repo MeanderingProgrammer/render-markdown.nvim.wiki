@@ -8,6 +8,14 @@ demo-headings:
 demo-heading description config:
   just demo "headings" "500" {{description}} "{ heading = {{config}} }"
 
+demo-checkboxes:
+  just demo-checkbox "default" "{}"
+  just demo-checkbox "icons" "{ unchecked = { icon = '✘ ' }, checked = { icon = '✔ ' }, custom = { todo = { rendered = '◯ ' } } }"
+  just demo-checkbox "state" "{ custom = { important = { raw = '[~]', rendered = '󰓎 ', highlight = 'DiagnosticWarn' } } }"
+
+demo-checkbox description config:
+  just demo "checkboxes" "300" {{description}} "{ checkbox = {{config}} }"
+
 demo name height description config:
   cat demo/minit_format.lua \
     | sed "s/--CONFIG_HERE/{{config}}/g" \
