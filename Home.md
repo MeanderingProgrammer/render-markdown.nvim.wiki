@@ -1,0 +1,1 @@
+Plugin to improve viewing Markdown files in Neovim.
