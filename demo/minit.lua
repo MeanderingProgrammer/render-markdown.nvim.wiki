@@ -1,5 +1,8 @@
 vim.opt.ruler = false
 vim.opt.laststatus = 0
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.statuscolumn = "%s%=%{v:relnum?v:relnum:v:lnum} "
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
