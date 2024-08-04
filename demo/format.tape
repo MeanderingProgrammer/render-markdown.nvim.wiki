@@ -3,10 +3,10 @@ Output temp.gif
 Set FontSize 20
 Set FontFamily "JetBrainsMono Nerd Font"
 Set Width 600
-Set Height 500
+Set Height HEIGHT
 Set Padding 0
 
-Type "nvim -u demo/minit.lua demo/_headings.md"
+Type "nvim -u demo/minit.lua demo/FILENAME"
 Enter
 
 Sleep 500ms
