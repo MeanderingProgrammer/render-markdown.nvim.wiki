@@ -2,7 +2,7 @@ Output temp.gif
 
 Set FontSize 20
 Set FontFamily "JetBrainsMono Nerd Font"
-Set Width 600
+Set Width WIDTH
 Set Height HEIGHT
 Set Padding 0
 

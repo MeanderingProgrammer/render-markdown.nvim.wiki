@@ -6,7 +6,7 @@ demo-headings:
   just demo-heading "block" "{ width = 'block' }"
 
 demo-heading description config:
-  just demo "headings" "500" {{description}} "{ heading = {{config}} }"
+  just demo "headings" "600" "500" {{description}} "{ heading = {{config}} }"
 
 demo-checkboxes:
   just demo-checkbox "default" "{}"
@@ -14,15 +14,28 @@ demo-checkboxes:
   just demo-checkbox "state" "{ custom = { important = { raw = '[~]', rendered = '󰓎 ', highlight = 'DiagnosticWarn' } } }"
 
 demo-checkbox description config:
-  just demo "checkboxes" "300" {{description}} "{ checkbox = {{config}} }"
+  just demo "checkboxes" "600" "300" {{description}} "{ checkbox = {{config}} }"
 
-demo name height description config:
+demo-code-blocks:
+  just demo-code "default" "{}"
+  just demo-code "no-sign" "{ sign = false }"
+  just demo-code "normal" "{ style = 'normal' }"
+  just demo-code "language" "{ style = 'language' }"
+  just demo-code "block" "{ width = 'block', left_pad = 2, right_pad = 4 }"
+  just demo-code "right" "{ position = 'right', width = 'block', right_pad = 10 }"
+  just demo-code "thick" "{ style = 'normal', border = 'thick' }"
+
+demo-code description config:
+  just demo "code" "800" "350" {{description}} "{ code = {{config}} }"
+
+demo name width height description config:
   cat demo/minit_format.lua \
     | sed "s/--CONFIG_HERE/{{config}}/g" \
     > demo/minit.lua
   cat demo/format.tape \
-    | sed "s/FILENAME/_{{name}}.md/g" \
+    | sed "s/WIDTH/{{width}}/g" \
     | sed "s/HEIGHT/{{height}}/g" \
+    | sed "s/FILENAME/_{{name}}.md/g" \
     > demo/demo.tape
   vhs demo/demo.tape
   rm -f images/{{name}}/{{description}}.png

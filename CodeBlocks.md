@@ -2,11 +2,24 @@
 
 Raw data being used:
 
-```text
-TODO
+````text
+# Code Blocks
+
+```python
+def main() -> None:
+    print("Hello, World!")
 ```
 
+```rust
+fn main() {
+    println!("Hello, World!");
+}
+```
+````
+
 ## Default
+
+[[/images/code/default.png|Default]]
 
 ```lua
 require('render-markdown').setup({
@@ -24,6 +37,77 @@ require('render-markdown').setup({
         below = '▀',
         highlight = 'RenderMarkdownCode',
         highlight_inline = 'RenderMarkdownCodeInline',
+    },
+})
+```
+
+## Disable Sign
+
+[[/images/code/no-sign.png|No Sign]]
+
+```lua
+require('render-markdown').setup({
+    code = { sign = false },
+})
+```
+
+## Style Normal
+
+[[/images/code/normal.png|Normal]]
+
+```lua
+require('render-markdown').setup({
+    code = { style = 'normal' },
+})
+```
+
+## Style Language
+
+[[/images/code/language.png|Language]]
+
+```lua
+require('render-markdown').setup({
+    code = { sign = 'language' },
+})
+```
+
+## Width Block Padding
+
+[[/images/code/block.png|Block Padding]]
+
+```lua
+require('render-markdown').setup({
+    code = {
+        width = 'block',
+        left_pad = 2,
+        right_pad = 4,
+    },
+})
+```
+
+## Position Right
+
+[[/images/code/right.png|Right]]
+
+```lua
+require('render-markdown').setup({
+    code = {
+        position = 'right',
+        width = 'block',
+        right_pad = 10,
+    },
+})
+```
+
+## Border Thick
+
+[[/images/code/thick.png|Thick]]
+
+```lua
+require('render-markdown').setup({
+    code = {
+        style = 'normal',
+        border = 'thick',
     },
 })
 ```
