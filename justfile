@@ -1,6 +1,12 @@
-demo-heading:
-  just demo "headings" "500" "default" "{}"
-  just demo "headings" "500" "block" "{ heading = { width = 'block' } }"
+demo-headings:
+  just demo-heading "default" "{}"
+  just demo-heading "no-sign" "{ sign = false }"
+  just demo-heading "inline" "{ position = 'inline' }"
+  just demo-heading "icons" "{ icons = { '󰼏 ', '󰎨 ' } }"
+  just demo-heading "block" "{ width = 'block' }"
+
+demo-heading description config:
+  just demo "headings" "500" {{description}} "{ heading = {{config}} }"
 
 demo name height description config:
   cat demo/minit_format.lua \

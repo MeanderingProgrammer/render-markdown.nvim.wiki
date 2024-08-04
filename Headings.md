@@ -19,14 +19,42 @@ require('render-markdown').setup({
 })
 ```
 
+## Disable Sign
+
+[[/images/headings/no-sign.png|No Sign]]
+
+```lua
+require('render-markdown').setup({
+    heading = { sign = false },
+})
+```
+
+## Position Inline
+
+[[/images/headings/inline.png|Inline]]
+
+```lua
+require('render-markdown').setup({
+    heading = { position = 'inline' },
+})
+```
+
+## Custom Icons
+
+[[/images/headings/icons.png|Custom Icons]]
+
+```lua
+require('render-markdown').setup({
+    heading = { icons = { '󰼏 ', '󰎨 ' } },
+})
+```
+
 ## Width Block
 
 [[/images/headings/block.png|Block]]
 
 ```lua
 require('render-markdown').setup({
-    heading = {
-        width = 'block',
-    },
+    heading = { width = 'block' },
 })
 ```

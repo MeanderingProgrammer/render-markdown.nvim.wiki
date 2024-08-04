@@ -2,4 +2,4 @@
 
 Plugin to improve viewing Markdown files in Neovim.
 
-[[/images/temp.png|TEMP]]
+[[/images/headings/default.png|Headings]]
