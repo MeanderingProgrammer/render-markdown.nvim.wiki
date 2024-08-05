@@ -1,4 +1,4 @@
-# markdown.nvim
+# render-markdown.nvim
 
 Plugin to improve viewing Markdown files in Neovim.
 
@@ -6,9 +6,9 @@ Plugin to improve viewing Markdown files in Neovim.
 
 Please follow the main repo's README for the most up to date information regarding:
 
-- [Requirements](https://github.com/MeanderingProgrammer/markdown.nvim?tab=readme-ov-file#requirements)
-- [Installation](https://github.com/MeanderingProgrammer/markdown.nvim?tab=readme-ov-file#install)
-- [Highlights](https://github.com/MeanderingProgrammer/markdown.nvim?tab=readme-ov-file#colors)
+- [Requirements](https://github.com/MeanderingProgrammer/render-markdown.nvim?tab=readme-ov-file#requirements)
+- [Installation](https://github.com/MeanderingProgrammer/render-markdown.nvim?tab=readme-ov-file#install)
+- [Highlights](https://github.com/MeanderingProgrammer/render-markdown.nvim?tab=readme-ov-file#colors)
 
 This plugin works with any buffer that has markdown injected anywhere. As a result
 it is not filetype specific and we allow users to specify which to run on with:
