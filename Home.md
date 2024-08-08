@@ -47,7 +47,7 @@ require('render-markdown').setup({
 
 For a more in depth look at individual components visit the associated page.
 
-[[[/images/headings/default.png|Headings]]](../Headings)
+[[[/images/headings/default.png|Headings]]](Headings)
 
 [[/images/code/default.png|Code Blocks]]
 
