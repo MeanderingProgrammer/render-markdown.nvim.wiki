@@ -32,6 +32,8 @@ require('render-markdown').setup({
 By default this means that in `normal` and `command` modes you'll get a rendered
 view, and in other modes such as `insert` the marks added by the plugin will disappear.
 
+- TODO: add demo with different mode configurations
+
 The second is via anti-conceal behavior. Anti-conceal is a cursor row based behavior
 where any marks added by the plugin that are on the same row as your cursor (regardless
 of mode) will disappear. This allows for a much more fluid editing expience. If you

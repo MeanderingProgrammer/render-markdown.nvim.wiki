@@ -7,6 +7,7 @@ headings:
   just heading "icons" "{ icons = { '󰼏 ', '󰎨 ' } }"
   just heading "block" "{ width = 'block', left_pad = 2, right_pad = 4 }"
   just heading "block-min" "{ width = 'block', min_width = 30 }"
+  just heading "width-level" "{ width = { 'full', 'block', 'full', 'block' }, min_width = 30 }"
   just heading "border" "{ border = true }"
 
 heading description config:

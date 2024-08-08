@@ -99,6 +99,19 @@ require('render-markdown').setup({
 })
 ```
 
+## Width By Level
+
+[[/images/headings/width-level.png|Width Level]]
+
+```lua
+require('render-markdown').setup({
+    heading = {
+        width = { 'full', 'block', 'full', 'block' },
+        min_width = 30,
+    },
+})
+```
+
 ## Border
 
 [[/images/headings/border.png|Border]]
