@@ -10,7 +10,7 @@ headings:
   just heading "border" "{ border = true }"
 
 heading description config:
-  just demo "headings" "600" "500" {{description}} "{ heading = {{config}} }"
+  just demo "headings" "600" "500" "250" {{description}} "{ heading = {{config}} }"
 
 checkboxes:
   just checkbox "default" "{}"
@@ -18,7 +18,7 @@ checkboxes:
   just checkbox "state" "{ custom = { important = { raw = '[~]', rendered = '󰓎 ', highlight = 'DiagnosticWarn' } } }"
 
 checkbox description config:
-  just demo "checkboxes" "600" "300" {{description}} "{ checkbox = {{config}} }"
+  just demo "checkboxes" "600" "300" "250" {{description}} "{ checkbox = {{config}} }"
 
 code-blocks:
   just code "default" "{}"
@@ -31,7 +31,7 @@ code-blocks:
   just code "thick" "{ style = 'normal', border = 'thick' }"
 
 code description config:
-  just demo "code" "800" "350" {{description}} "{ code = {{config}} }"
+  just demo "code" "800" "350" "250" {{description}} "{ code = {{config}} }"
 
 block-quotes:
   just quote "default" "{}" "{}"
@@ -40,7 +40,7 @@ block-quotes:
   just quote "break-works" "{ repeat_linebreak = true }" "{ showbreak = { default = '', rendered = '  ' }, breakindent = { default = false, rendered = true }, breakindentopt = { default = '', rendered = '' } }"
 
 quote description config opts:
-  just demo "quote" "600" "400" {{description}} "{ quote = {{config}}, win_options = {{opts}} }"
+  just demo "quote" "600" "400" "250" {{description}} "{ quote = {{config}}, win_options = {{opts}} }"
 
 dashed-lines:
   just dash "default" "{}"
@@ -48,7 +48,7 @@ dashed-lines:
   just dash "width" "{ width = 15 }"
 
 dash description config:
-  just demo "dash" "600" "200" {{description}} "{ dash = {{config}} }"
+  just demo "dash" "600" "200" "250" {{description}} "{ dash = {{config}} }"
 
 lists:
   just list "default" "{}"
@@ -57,47 +57,54 @@ lists:
   just list "right-pad" "{ right_pad = 2 }"
 
 list description config:
-  just demo "list" "600" "300" {{description}} "{ bullet = {{config}} }"
+  just demo "list" "600" "300" "250" {{description}} "{ bullet = {{config}} }"
 
 callouts:
   just callout "default" "{}"
   just callout "override" "{ note = { rendered = '󰅾 Notary' } }"
 
 callout description config:
-  just demo "callout" "600" "300" {{description}} "{ callout = {{config}} }"
+  just demo "callout" "600" "300" "250" {{description}} "{ callout = {{config}} }"
 
 tables:
   just table "default" "{}"
 
 table description config:
-  just demo "table" "600" "300" {{description}} "{ pipe_table = {{config}} }"
+  just demo "table" "600" "300" "250" {{description}} "{ pipe_table = {{config}} }"
 
 links:
   just link "default" "{}"
+  just link "image-icon" "{ image = '󰋵 ' }"
+  just link "link-icon" "{ hyperlink  = '󰌷 ' }"
+  just link "python-icon" "{ custom = { python = { pattern = '%.py$', icon = '󰌠 ', highlight = 'RenderMarkdownLink' } } }"
 
 link description config:
-  just demo "link" "600" "300" {{description}} "{ link = {{config}} }"
+  just demo "link" "700" "300" "250" {{description}} "{ link = {{config}} }"
 
 signs:
   just sign "default" "{}"
   just sign "disabled" "{ enabled = false }"
 
 sign description config:
-  just demo "sign" "600" "300" {{description}} "{ sign = {{config}} }"
+  just demo "sign" "600" "300" "250" {{description}} "{ sign = {{config}} }"
 
 latexes:
   just latex "default" "{}"
+  just latex "padding-top" "{ top_pad = 1 }"
+  just latex "padding-bottom" "{ bottom_pad = 1 }"
+  just latex "disabled" "{ enabled = false }"
 
 latex description config:
-  just demo "latex" "600" "300" {{description}} "{ latex = {{config}} }"
+  just demo "latex" "600" "500" "1000" {{description}} "{ latex = {{config}} }"
 
-demo name width height description config:
+demo name width height wait description config:
   cat demo/minit_format.lua \
     | sed "s/--CONFIG_HERE/{{config}}/g" \
     > demo/minit.lua
   cat demo/format.tape \
     | sed "s/WIDTH/{{width}}/g" \
     | sed "s/HEIGHT/{{height}}/g" \
+    | sed "s/WAIT/{{wait}}/g" \
     | sed "s/FILENAME/_{{name}}.md/g" \
     > demo/demo.tape
   vhs demo/demo.tape

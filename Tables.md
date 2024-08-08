@@ -3,8 +3,10 @@
 Raw data being used:
 
 ```text
-TODO
+# Table
 ```
+
+[[/images/table/default.png|Default]]
 
 ## Default
 

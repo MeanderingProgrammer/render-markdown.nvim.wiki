@@ -3,10 +3,20 @@
 Raw data being used:
 
 ```text
-TODO
+# Links
+
+- ![Image](test.png)
+- [Markdown File](test.md)
+- [Python File](test.py)
+- [Website](https://test.com)
+- [[wikilink]]
+- [[wikilink|Wikilink Alias]]
+- [Reference][example]
 ```
 
 ## Default
+
+[[/images/link/default.png|Default]]
 
 ```lua
 require('render-markdown').setup({
@@ -17,6 +27,40 @@ require('render-markdown').setup({
         highlight = 'RenderMarkdownLink',
         custom = {
             web = { pattern = '^http[s]?://', icon = '󰖟 ', highlight = 'RenderMarkdownLink' },
+        },
+    },
+})
+```
+
+## Image Icon
+
+[[/images/link/image-icon.png|Image Icon]]
+
+```lua
+require('render-markdown').setup({
+    link = { image = '󰋵 ' },
+})
+```
+
+## Link Icon
+
+[[/images/link/link-icon.png|Link Icon]]
+
+```lua
+require('render-markdown').setup({
+    link = { hyperlink = '󰌷 ' },
+})
+```
+
+## Custom Python Icon
+
+[[/images/link/python-icon.png|Python Icon]]
+
+```lua
+require('render-markdown').setup({
+    link = {
+        custom = {
+            python = { pattern = '%.py$', icon = '󰌠 ', highlight = 'RenderMarkdownLink' },
         },
     },
 })
