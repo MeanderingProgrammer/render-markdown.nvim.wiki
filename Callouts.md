@@ -3,10 +3,19 @@
 Raw data being used:
 
 ```text
-TODO
+# Callouts
+
+> [!NOTE]
+>
+> A regular note
+> With a second paragraph
+
+> [!WARNING] Custom Title
 ```
 
 ## Default
+
+[[/images/callout/default.png|Default]]
 
 ```lua
 require('render-markdown').setup({
@@ -26,5 +35,15 @@ require('render-markdown').setup({
         example = { raw = '[!EXAMPLE]', rendered = '󰉹 Example', highlight = 'RenderMarkdownHint' },
         quote = { raw = '[!QUOTE]', rendered = '󱆨 Quote', highlight = 'RenderMarkdownQuote' },
     },
+})
+```
+
+## Override Note
+
+[[/images/callout/override.png|Override]]
+
+```lua
+require('render-markdown').setup({
+    callout = { note = { rendered = '󰅾 Notary' } },
 })
 ```

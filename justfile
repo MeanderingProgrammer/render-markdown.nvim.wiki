@@ -1,4 +1,4 @@
-all: headings checkboxes code-blocks block-quotes
+all: headings checkboxes code-blocks block-quotes dashed-lines lists callouts tables links signs latexes
 
 headings:
   just heading "default" "{}"
@@ -9,10 +9,16 @@ headings:
   just heading "block-min" "{ width = 'block', min_width = 30 }"
   just heading "border" "{ border = true }"
 
+heading description config:
+  just demo "headings" "600" "500" {{description}} "{ heading = {{config}} }"
+
 checkboxes:
   just checkbox "default" "{}"
   just checkbox "icons" "{ unchecked = { icon = '✘ ' }, checked = { icon = '✔ ' }, custom = { todo = { rendered = '◯ ' } } }"
   just checkbox "state" "{ custom = { important = { raw = '[~]', rendered = '󰓎 ', highlight = 'DiagnosticWarn' } } }"
+
+checkbox description config:
+  just demo "checkboxes" "600" "300" {{description}} "{ checkbox = {{config}} }"
 
 code-blocks:
   just code "default" "{}"
@@ -24,16 +30,25 @@ code-blocks:
   just code "right" "{ position = 'right', width = 'block', right_pad = 10 }"
   just code "thick" "{ style = 'normal', border = 'thick' }"
 
+code description config:
+  just demo "code" "800" "350" {{description}} "{ code = {{config}} }"
+
 block-quotes:
   just quote "default" "{}" "{}"
   just quote "icon" "{ icon = '▯' }" "{}"
   just quote "break-naive" "{ repeat_linebreak = true }" "{}"
   just quote "break-works" "{ repeat_linebreak = true }" "{ showbreak = { default = '', rendered = '  ' }, breakindent = { default = false, rendered = true }, breakindentopt = { default = '', rendered = '' } }"
 
+quote description config opts:
+  just demo "quote" "600" "400" {{description}} "{ quote = {{config}}, win_options = {{opts}} }"
+
 dashed-lines:
   just dash "default" "{}"
   just dash "icon" "{ icon = '█' }"
   just dash "width" "{ width = 15 }"
+
+dash description config:
+  just demo "dash" "600" "200" {{description}} "{ dash = {{config}} }"
 
 lists:
   just list "default" "{}"
@@ -41,30 +56,40 @@ lists:
   just list "left-pad" "{ left_pad = 4 }"
   just list "right-pad" "{ right_pad = 2 }"
 
+list description config:
+  just demo "list" "600" "300" {{description}} "{ bullet = {{config}} }"
+
+callouts:
+  just callout "default" "{}"
+  just callout "override" "{ note = { rendered = '󰅾 Notary' } }"
+
+callout description config:
+  just demo "callout" "600" "300" {{description}} "{ callout = {{config}} }"
+
+tables:
+  just table "default" "{}"
+
+table description config:
+  just demo "table" "600" "300" {{description}} "{ pipe_table = {{config}} }"
+
+links:
+  just link "default" "{}"
+
+link description config:
+  just demo "link" "600" "300" {{description}} "{ link = {{config}} }"
+
 signs:
   just sign "default" "{}"
   just sign "disabled" "{ enabled = false }"
 
-heading description config:
-  just demo "headings" "600" "500" {{description}} "{ heading = {{config}} }"
-
-checkbox description config:
-  just demo "checkboxes" "600" "300" {{description}} "{ checkbox = {{config}} }"
-
-code description config:
-  just demo "code" "800" "350" {{description}} "{ code = {{config}} }"
-
-quote description config opts:
-  just demo "quote" "600" "400" {{description}} "{ quote = {{config}}, win_options = {{opts}} }"
-
-dash description config:
-  just demo "dash" "600" "200" {{description}} "{ dash = {{config}} }"
-
-list description config:
-  just demo "list" "600" "300" {{description}} "{ bullet = {{config}} }"
-
 sign description config:
   just demo "sign" "600" "300" {{description}} "{ sign = {{config}} }"
+
+latexes:
+  just latex "default" "{}"
+
+latex description config:
+  just demo "latex" "600" "300" {{description}} "{ latex = {{config}} }"
 
 demo name width height description config:
   cat demo/minit_format.lua \
