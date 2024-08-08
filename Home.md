@@ -49,9 +49,17 @@ For a more in depth look at individual components visit the associated page.
 
 [[/images/headings/default.png|Headings]]
 
+[[/images/code/default.png|Code Blocks]]
+
+[[/images/list/default.png|List Bullets]]
+
+[[/images/link/default.png|Links]]
+
 [[/images/checkboxes/default.png|Checkboxes]]
 
-[[/images/code/default.png|Code Blocks]]
+[[/images/callout/default.png|Callouts]]
+
+[[/images/table/default.png|Tables]]
 
 ## Useful Configuration Options (TODO EXPLAIN)
 

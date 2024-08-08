@@ -68,9 +68,14 @@ callout description config:
 
 tables:
   just table "default" "{}"
+  just table "normal" "{ style = 'normal' }"
+  just table "rounded" "{ border = { '╭', '┬', '╮', '├', '┼', '┤', '╰', '┴', '╯', '│', '─' } }"
+  just table "indicator" "{ alignment_indicator = '┅' }"
+  just table "cell-raw" "{ cell = 'raw' }"
+  just table "cell-overlay" "{ cell = 'overlay' }"
 
 table description config:
-  just demo "table" "600" "300" "250" {{description}} "{ pipe_table = {{config}} }"
+  just demo "table" "900" "300" "250" {{description}} "{ pipe_table = {{config}} }"
 
 links:
   just link "default" "{}"

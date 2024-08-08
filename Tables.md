@@ -4,11 +4,17 @@ Raw data being used:
 
 ```text
 # Table
+
+| `Left` | *Center*      | Right      | Default |
+|  :---  | :----:        |-----------:| --------|
+| `Code` | **Bold**      | ~~Strike~~ | Item    |
+| Item   | [Link](/test) | Item       | Item    |
+| 1      | 2             | 3          | 4       |
 ```
 
-[[/images/table/default.png|Default]]
-
 ## Default
+
+[[/images/table/default.png|Default]]
 
 ```lua
 require('render-markdown').setup({
@@ -17,15 +23,62 @@ require('render-markdown').setup({
         style = 'full',
         cell = 'padded',
         alignment_indicator = '━',
-        border = {
-            '┌', '┬', '┐',
-            '├', '┼', '┤',
-            '└', '┴', '┘',
-            '│', '─',
-        },
+        border = { '┌', '┬', '┐', '├', '┼', '┤', '└', '┴', '┘', '│', '─' },
         head = 'RenderMarkdownTableHead',
         row = 'RenderMarkdownTableRow',
         filler = 'RenderMarkdownTableFill',
     },
+})
+```
+
+## Style Normal
+
+[[/images/table/normal.png|Normal]]
+
+```lua
+require('render-markdown').setup({
+    pipe_table = { style = 'normal' },
+})
+```
+
+## Rounded Border
+
+[[/images/table/rounded.png|Rounded]]
+
+```lua
+require('render-markdown').setup({
+    pipe_table = {
+        border = { '╭', '┬', '╮', '├', '┼', '┤', '╰', '┴', '╯', '│', '─' },
+    },
+})
+```
+
+## Alignment Indicator
+
+[[/images/table/indicator.png|Alignment Indicator]]
+
+```lua
+require('render-markdown').setup({
+    pipe_table = { alignment_indicator = '┅' },
+})
+```
+
+## Cell Raw
+
+[[/images/table/cell-raw.png|Cell Raw]]
+
+```lua
+require('render-markdown').setup({
+    pipe_table = { cell = 'raw' },
+})
+```
+
+## Cell Overlay
+
+[[/images/table/cell-overlay.png|Cell Overlay]]
+
+```lua
+require('render-markdown').setup({
+    pipe_table = { cell = 'overlay' },
 })
 ```
