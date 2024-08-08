@@ -2,11 +2,17 @@
 
 Raw data being used:
 
-```text
-TODO
+````text
+# Signs
+
+```lua
+print('Hello, World!')
 ```
+````
 
 ## Default
+
+[[/images/sign/default.png|Default]]
 
 ```lua
 require('render-markdown').setup({
@@ -14,5 +20,15 @@ require('render-markdown').setup({
         enabled = true,
         highlight = 'RenderMarkdownSign',
     },
+})
+```
+
+## Disabled
+
+[[/images/sign/disabled.png|Disabled]]
+
+```lua
+require('render-markdown').setup({
+    sign = { enabled = false },
 })
 ```

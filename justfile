@@ -35,6 +35,16 @@ dashed-lines:
   just dash "icon" "{ icon = '█' }"
   just dash "width" "{ width = 15 }"
 
+lists:
+  just list "default" "{}"
+  just list "icons" "{ icons = { '', '' } }"
+  just list "left-pad" "{ left_pad = 4 }"
+  just list "right-pad" "{ right_pad = 2 }"
+
+signs:
+  just sign "default" "{}"
+  just sign "disabled" "{ enabled = false }"
+
 heading description config:
   just demo "headings" "600" "500" {{description}} "{ heading = {{config}} }"
 
@@ -49,6 +59,12 @@ quote description config opts:
 
 dash description config:
   just demo "dash" "600" "200" {{description}} "{ dash = {{config}} }"
+
+list description config:
+  just demo "list" "600" "300" {{description}} "{ bullet = {{config}} }"
+
+sign description config:
+  just demo "sign" "600" "300" {{description}} "{ sign = {{config}} }"
 
 demo name width height description config:
   cat demo/minit_format.lua \

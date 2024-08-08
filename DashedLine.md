@@ -25,7 +25,7 @@ require('render-markdown').setup({
 
 ## Custom Icon
 
-[[/images/dash/icons.png|Custom Icon]]
+[[/images/dash/icon.png|Custom Icon]]
 
 ```lua
 require('render-markdown').setup({
