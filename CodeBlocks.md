@@ -29,9 +29,10 @@ require('render-markdown').setup({
         style = 'full',
         position = 'left',
         disable_background = { 'diff' },
+        width = 'full',
         left_pad = 0,
         right_pad = 0,
-        width = 'full',
+        min_width = 0,
         border = 'thin',
         above = '▄',
         below = '▀',
@@ -81,6 +82,19 @@ require('render-markdown').setup({
         width = 'block',
         left_pad = 2,
         right_pad = 4,
+    },
+})
+```
+
+## Width Block Min Width
+
+[[/images/code/block-min.png|Block Min Width]]
+
+```lua
+require('render-markdown').setup({
+    code = {
+        width = 'block',
+        min_width = 45,
     },
 })
 ```

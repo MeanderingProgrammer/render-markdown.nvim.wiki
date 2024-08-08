@@ -29,6 +29,13 @@ require('render-markdown').setup({
         icons = { '󰲡 ', '󰲣 ', '󰲥 ', '󰲧 ', '󰲩 ', '󰲫 ' },
         signs = { '󰫎 ' },
         width = 'full',
+        left_pad = 0,
+        right_pad = 0,
+        min_width = 0,
+        border = false,
+        border_prefix = false,
+        above = '▄',
+        below = '▀',
         backgrounds = { 'RenderMarkdownH1Bg', 'RenderMarkdownH2Bg', 'RenderMarkdownH3Bg', 'RenderMarkdownH4Bg', 'RenderMarkdownH5Bg', 'RenderMarkdownH6Bg' },
         foregrounds = { 'RenderMarkdownH1', 'RenderMarkdownH2', 'RenderMarkdownH3', 'RenderMarkdownH4', 'RenderMarkdownH5', 'RenderMarkdownH6' },
     },
@@ -65,12 +72,39 @@ require('render-markdown').setup({
 })
 ```
 
-## Width Block
+## Width Block Padding
 
-[[/images/headings/block.png|Block]]
+[[/images/headings/block.png|Block Padding]]
 
 ```lua
 require('render-markdown').setup({
-    heading = { width = 'block' },
+    heading = {
+        width = 'block',
+        left_pad = 2,
+        right_pad = 4,
+    },
+})
+```
+
+## Width Block Min Width
+
+[[/images/headings/block-min.png|Block Min Width]]
+
+```lua
+require('render-markdown').setup({
+    heading = {
+        width = 'block',
+        min_width = 30,
+    },
+})
+```
+
+## Border
+
+[[/images/headings/border.png|Border]]
+
+```lua
+require('render-markdown').setup({
+    heading = { border = true },
 })
 ```

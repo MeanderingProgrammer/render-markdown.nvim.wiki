@@ -15,6 +15,9 @@ require('render-markdown').setup({
         image = '󰥶 ',
         hyperlink = '󰌹 ',
         highlight = 'RenderMarkdownLink',
+        custom = {
+            web = { pattern = '^http[s]?://', icon = '󰖟 ', highlight = 'RenderMarkdownLink' },
+        },
     },
 })
 ```

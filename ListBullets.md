@@ -13,6 +13,7 @@ require('render-markdown').setup({
     bullet = {
         enabled = true,
         icons = { '●', '○', '◆', '◇' },
+        left_pad = 0,
         right_pad = 0,
         highlight = 'RenderMarkdownBullet',
     },

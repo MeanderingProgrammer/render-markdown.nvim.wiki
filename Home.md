@@ -60,15 +60,9 @@ require('render-markdown').setup({
     enabled = true,
     max_file_size = 10.0,
     debounce = 100,
+    preset = 'none',
     log_level = 'error',
     acknowledge_conflicts = false,
-    latex = {
-        enabled = true,
-        converter = 'latex2text',
-        highlight = 'RenderMarkdownMath',
-        top_pad = 0,
-        bottom_pad = 0,
-    },
     win_options = {
         conceallevel = {
             default = vim.api.nvim_get_option_value('conceallevel', {}),

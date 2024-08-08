@@ -5,7 +5,9 @@ headings:
   just heading "no-sign" "{ sign = false }"
   just heading "inline" "{ position = 'inline' }"
   just heading "icons" "{ icons = { '󰼏 ', '󰎨 ' } }"
-  just heading "block" "{ width = 'block' }"
+  just heading "block" "{ width = 'block', left_pad = 2, right_pad = 4 }"
+  just heading "block-min" "{ width = 'block', min_width = 30 }"
+  just heading "border" "{ border = true }"
 
 checkboxes:
   just checkbox "default" "{}"
@@ -18,6 +20,7 @@ code-blocks:
   just code "normal" "{ style = 'normal' }"
   just code "language" "{ style = 'language' }"
   just code "block" "{ width = 'block', left_pad = 2, right_pad = 4 }"
+  just code "block-min" "{ width = 'block', min_width = 45 }"
   just code "right" "{ position = 'right', width = 'block', right_pad = 10 }"
   just code "thick" "{ style = 'normal', border = 'thick' }"
 
@@ -26,6 +29,11 @@ block-quotes:
   just quote "icon" "{ icon = '▯' }" "{}"
   just quote "break-naive" "{ repeat_linebreak = true }" "{}"
   just quote "break-works" "{ repeat_linebreak = true }" "{ showbreak = { default = '', rendered = '  ' }, breakindent = { default = false, rendered = true }, breakindentopt = { default = '', rendered = '' } }"
+
+dashed-lines:
+  just dash "default" "{}"
+  just dash "icon" "{ icon = '█' }"
+  just dash "width" "{ width = 15 }"
 
 heading description config:
   just demo "headings" "600" "500" {{description}} "{ heading = {{config}} }"
@@ -38,6 +46,9 @@ code description config:
 
 quote description config opts:
   just demo "quote" "600" "400" {{description}} "{ quote = {{config}}, win_options = {{opts}} }"
+
+dash description config:
+  just demo "dash" "600" "200" {{description}} "{ dash = {{config}} }"
 
 demo name width height description config:
   cat demo/minit_format.lua \
