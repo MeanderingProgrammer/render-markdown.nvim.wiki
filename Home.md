@@ -11,11 +11,12 @@ Please follow the main repo's README for the most up to date information regardi
 - [Highlights](https://github.com/MeanderingProgrammer/render-markdown.nvim?tab=readme-ov-file#colors)
 
 This plugin works with any buffer that has markdown injected anywhere. As a result
-it is not filetype specific and we allow users to specify which to run on with:
+it is not filetype specific and we allow users to specify which to run on. For example
+to run on both `Markdown` and `Quarto` files:
 
 ```lua
 require('render-markdown').setup({
-    file_types = { 'markdown' },
+    file_types = { 'markdown', 'quatro' },
 })
 ```
 
@@ -28,20 +29,19 @@ require('render-markdown').setup({
 })
 ```
 
-By default this means that in `normal` or `command` modes you'll get a rendered view,
-and in other modes such as `insert` the marks added by the plugin will disappear.
+By default this means that in `normal` and `command` modes you'll get a rendered
+view, and in other modes such as `insert` the marks added by the plugin will disappear.
 
-The second is via an anti-conceal behavior that can be disabled via:
+The second is via anti-conceal behavior. Anti-conceal is a cursor row based behavior
+where any marks added by the plugin that are on the same row as your cursor (regardless
+of mode) will disappear. This allows for a much more fluid editing expience. If you
+prefer this can be disabled via:
 
 ```lua
 require('render-markdown').setup({
-    anti_conceal = { enabled = true },
+    anti_conceal = { enabled = false },
 })
 ```
-
-Anti-conceal is a cursor row based behavior where any marks added by the plugin that
-are on the same row as your cursor (regardless of the mode) will disappear. This
-allows for a much more fluid editing expience.
 
 ## Components
 
@@ -61,16 +61,86 @@ For a more in depth look at individual components visit the associated page.
 
 [[/images/table/default.png|Tables]]
 
-## Useful Configuration Options (TODO EXPLAIN)
+## Useful Configuration Options
+
+### Presets
+
+These allow you to set many different non default options with a single value. You
+can view the values for these [here](https://github.com/MeanderingProgrammer/render-markdown.nvim/blob/main/lua/render-markdown/presets.lua).
+
+The default value is provided below:
+
+```lua
+require('render-markdown').setup({
+    preset = 'none',
+})
+```
+
+### Enabled
+
+This lets you set whether the plugin should render documents from the start or not.
+Useful if you want to use a command like `RenderMarkdown enable` to start rendering
+documents rather than having it on by default. There are ways to accomplish the
+same thing with the `lazy.nvim` `cmd` option, the point of this feature is to be
+plugin manager agnostic.
+
+The default value is provided below:
 
 ```lua
 require('render-markdown').setup({
     enabled = true,
+})
+```
+
+### Max File Size
+
+The maximum file size that this plugin will attemp to render in megabytes. This plugin
+only does rendering for what is visibile within the viewport so the size of the file
+does not directly impact its performance. However large files in general are laggy
+enough hence this feature. The size is only checked once when the file is opened
+and not after every update, so a file that grows larger than this in the process
+of editing will continue to be rendered.
+
+The default value is provided below:
+
+```lua
+require('render-markdown').setup({
     max_file_size = 10.0,
+})
+```
+
+### Debounce
+
+This is meant to space out how often this plugin parses the content of the viewport
+in milliseconds to avoid causing too much lag while scrolling & editing. For example
+if you hold `j` once you've scrolled far enough down you'll notice that there is
+no longer any rendering happening. Only once you've stopped scrolling for this debounce
+time will the plugin parse the viewport and update the marks. If you don't mind the
+lag or have a really fast system you can reduce this value to make the plugin feel
+snappier.
+
+The default value is provided below:
+
+```lua
+require('render-markdown').setup({
     debounce = 100,
-    preset = 'none',
-    log_level = 'error',
-    acknowledge_conflicts = false,
+})
+```
+
+### Window Options
+
+Window options are used by the plugin to set different window level neovim option
+values when rendering and when not rendering a file. This is useful for 2 reasons:
+
+1. To allow options for rendering to be controlled by the plugin configuration so
+   users don't need to set global or ftplugin options to make things work.
+2. Some option values are more useful for appearance and others are more useful
+   while editing.
+
+The default value is provided below:
+
+```lua
+require('render-markdown').setup({
     win_options = {
         conceallevel = {
             default = vim.api.nvim_get_option_value('conceallevel', {}),
@@ -81,6 +151,17 @@ require('render-markdown').setup({
             rendered = '',
         },
     },
+})
+```
+
+### Buftype Overrides
+
+This lets you set nearly all the options available at a `buftype` level. Think of
+the top level configuration as the default where when the `buftype` matches these
+override values are used instead. By default we set:
+
+```lua
+require('render-markdown').setup({
     overrides = {
         buftype = {
             nofile = {
@@ -91,12 +172,58 @@ require('render-markdown').setup({
 })
 ```
 
-## Probably not Useful Configuration Options
+What this means is for the nofile `buftype` (the value for LSP hover docs) we disable
+sign marks. This is because signs do not look good in hover docs which omit line
+numbers. Similarly you can use this to set different code block rendering in hover
+docs like disabling padding since that will cause line wraps:
+
+```lua
+require('render-markdown').setup({
+    overrides = {
+        buftype = {
+            nofile = {
+                code = { left_pad = 0, right_pad = 0 },
+            },
+        },
+    },
+})
+```
+
+## Less Useful Configuration Options
+
+### Log Level
+
+This is largely useful for debugging more complicated issues and for plugin development,
+but not something you would want running all the time.
+
+The default value is provided below:
+
+```lua
+require('render-markdown').setup({
+    log_level = 'error',
+})
+```
+
+### Acknowledge Conflicts
+
+This is only useful to clear errors in your healthcheck related to running plugins
+that conflict with this one. If you see the error setting this value to `true` will
+be suggested, otherwise it has no real functionality.
+
+The default value is provided below:
+
+```lua
+require('render-markdown').setup({
+    acknowledge_conflicts = false,
+})
+```
+
+### Query
 
 The various query options, while modifiable by the user, are best left alone.
 
 New features often rely on updating the queries, overriding them in your config will
-prevent changes from "just working".
+prevent changes from "just working". Below are the default values:
 
 ```lua
 require('render-markdown').setup({
