@@ -70,7 +70,8 @@ callout description config:
 tables:
   just table "default" "{}"
   just table "normal" "{ style = 'normal' }"
-  just table "rounded" "{ border = { '╭', '┬', '╮', '├', '┼', '┤', '╰', '┴', '╯', '│', '─' } }"
+  just table "round" "{ preset = 'round' }"
+  just table "custom" "{ border = { '╓', '╥', '╖', '╟', '╫', '╢', '╙', '╨', '╜', '║', '─' } }"
   just table "indicator" "{ alignment_indicator = '┅' }"
   just table "cell-raw" "{ cell = 'raw' }"
   just table "cell-overlay" "{ cell = 'overlay' }"

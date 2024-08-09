@@ -20,6 +20,7 @@ Raw data being used:
 require('render-markdown').setup({
     pipe_table = {
         enabled = true,
+        preset = 'none',
         style = 'full',
         cell = 'padded',
         alignment_indicator = '━',
@@ -41,14 +42,24 @@ require('render-markdown').setup({
 })
 ```
 
-## Rounded Border
+## Round Border
 
-[[/images/table/rounded.png|Rounded]]
+[[/images/table/round.png|Round]]
+
+```lua
+require('render-markdown').setup({
+    pipe_table = { preset = 'round' },
+})
+```
+
+## Custom Border
+
+[[/images/table/custom.png|Custom]]
 
 ```lua
 require('render-markdown').setup({
     pipe_table = {
-        border = { '╭', '┬', '╮', '├', '┼', '┤', '╰', '┴', '╯', '│', '─' },
+        border = { '╓', '╥', '╖', '╟', '╫', '╢', '╙', '╨', '╜', '║', '─' },
     },
 })
 ```
