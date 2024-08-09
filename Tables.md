@@ -52,6 +52,26 @@ require('render-markdown').setup({
 })
 ```
 
+## Double Border
+
+[[/images/table/double.png|Double]]
+
+```lua
+require('render-markdown').setup({
+    pipe_table = { preset = 'double' },
+})
+```
+
+## Heavy Border
+
+[[/images/table/heavy.png|Heavy]]
+
+```lua
+require('render-markdown').setup({
+    pipe_table = { preset = 'heavy' },
+})
+```
+
 ## Custom Border
 
 [[/images/table/custom.png|Custom]]

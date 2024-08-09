@@ -71,6 +71,8 @@ tables:
   just table "default" "{}"
   just table "normal" "{ style = 'normal' }"
   just table "round" "{ preset = 'round' }"
+  just table "double" "{ preset = 'double' }"
+  just table "heavy" "{ preset = 'heavy' }"
   just table "custom" "{ border = { '╓', '╥', '╖', '╟', '╫', '╢', '╙', '╨', '╜', '║', '─' } }"
   just table "indicator" "{ alignment_indicator = '┅' }"
   just table "cell-raw" "{ cell = 'raw' }"
