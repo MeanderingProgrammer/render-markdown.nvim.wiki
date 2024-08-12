@@ -31,21 +31,11 @@ require('render-markdown').setup({
 
 By default this means that in `normal` and `command` modes you'll get a rendered
 view, and in other modes such as `insert` the marks added by the plugin will disappear.
-Resulting in:
 
-[[/media/default.gif|Default]]
-
-Modifying this to all modes with:
-
-```lua
-require('render-markdown').setup({
-    render_modes = { 'n', 'v', 'i', 'c' },
-})
-```
-
-Results in:
-
-[[/media/all.gif|All]]
+| Default Modes                   | All Modes                               |
+| ------------------------------- | --------------------------------------- |
+| `render_modes = { 'n', 'c' }`   | `render_modes = { 'n', 'v', 'i', 'c' }` |
+| [[/media/default.gif\|Default]] | [[/media/all.gif\|All]]                 |
 
 The second is via anti-conceal behavior. Anti-conceal is a cursor row based behavior
 where any marks added by the plugin that are on the same row as your cursor (regardless
