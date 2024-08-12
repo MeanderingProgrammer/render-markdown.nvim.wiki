@@ -1,4 +1,5 @@
 vim.opt.ruler = false
+vim.opt.autoindent = false
 vim.opt.laststatus = 0
 vim.opt.number = true
 vim.opt.relativenumber = true

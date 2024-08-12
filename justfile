@@ -1,4 +1,17 @@
-all: headings checkboxes code-blocks block-quotes dashed-lines lists callouts tables links signs latexes
+all: main headings checkboxes code-blocks block-quotes dashed-lines lists callouts tables links signs latexes
+
+main:
+  just demo-gif "default" "{}"
+  just demo-gif "all" "{ render_modes = { 'n', 'v', 'i', 'c' } }"
+
+demo-gif name config:
+  cat demo/minit_format.lua \
+    | sed "s/--CONFIG_HERE/{{config}}/g" \
+    > demo/minit.lua
+  vhs demo/main.tape
+  rm -f media/{{name}}.gif
+  mv temp.gif media/{{name}}.gif
+  rm demo/minit.lua
 
 headings:
   just heading "default" "{}"
