@@ -19,8 +19,14 @@ Raw data being used:
 require('render-markdown').setup({
     checkbox = {
         enabled = true,
-        unchecked = { icon = '󰄱 ', highlight = 'RenderMarkdownUnchecked' },
-        checked = { icon = '󰱒 ', highlight = 'RenderMarkdownChecked' },
+        unchecked = {
+            icon = '󰄱 ',
+            highlight = 'RenderMarkdownUnchecked',
+        },
+        checked = {
+            icon = '󰱒 ',
+            highlight = 'RenderMarkdownChecked',
+        },
         custom = {
             todo = { raw = '[-]', rendered = '󰥔 ', highlight = 'RenderMarkdownTodo' },
         },

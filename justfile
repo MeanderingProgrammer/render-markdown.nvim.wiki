@@ -1,4 +1,7 @@
-all: main headings checkboxes code-blocks block-quotes dashed-lines lists callouts tables links signs latexes
+all: update main headings checkboxes code-blocks block-quotes dashed-lines lists callouts tables links signs latexes
+
+update:
+  python -Wignore demo/update.py
 
 main:
   just demo-gif "default" "{}"

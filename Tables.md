@@ -24,7 +24,12 @@ require('render-markdown').setup({
         style = 'full',
         cell = 'padded',
         alignment_indicator = '━',
-        border = { '┌', '┬', '┐', '├', '┼', '┤', '└', '┴', '┘', '│', '─' },
+        border = {
+            '┌', '┬', '┐',
+            '├', '┼', '┤',
+            '└', '┴', '┘',
+            '│', '─',
+        },
         head = 'RenderMarkdownTableHead',
         row = 'RenderMarkdownTableRow',
         filler = 'RenderMarkdownTableFill',
