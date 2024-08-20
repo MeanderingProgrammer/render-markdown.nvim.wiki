@@ -19,6 +19,7 @@ Raw data being used:
 require('render-markdown').setup({
     checkbox = {
         enabled = true,
+        position = 'inline',
         unchecked = {
             icon = '󰄱 ',
             highlight = 'RenderMarkdownUnchecked',
@@ -58,6 +59,18 @@ require('render-markdown').setup({
         custom = {
             important = { raw = '[~]', rendered = '󰓎 ', highlight = 'DiagnosticWarn' },
         },
+    },
+})
+```
+
+## Position Overlay
+
+[[/images/checkboxes/overlay.png|Overlay]]
+
+```lua
+require('render-markdown').setup({
+    checkbox = {
+        position = 'overlay',
     },
 })
 ```

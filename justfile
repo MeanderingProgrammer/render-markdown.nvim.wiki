@@ -33,6 +33,7 @@ checkboxes:
   just checkbox "default" "{}"
   just checkbox "icons" "{ unchecked = { icon = '✘ ' }, checked = { icon = '✔ ' }, custom = { todo = { rendered = '◯ ' } } }"
   just checkbox "state" "{ custom = { important = { raw = '[~]', rendered = '󰓎 ', highlight = 'DiagnosticWarn' } } }"
+  just checkbox "overlay" "{ position = 'overlay' }"
 
 checkbox description config:
   just demo "checkboxes" "300" "250" {{description}} "{ checkbox = {{config}} }"
