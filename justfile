@@ -45,6 +45,7 @@ code-blocks:
   just code "language" "{ style = 'language' }"
   just code "block" "{ width = 'block', left_pad = 2, right_pad = 4 }"
   just code "block-min" "{ width = 'block', min_width = 45 }"
+  just code "block-min-left" "{ width = 'block', min_width = 45, left_pad = 2, language_pad = 2 }"
   just code "right" "{ position = 'right', width = 'block', right_pad = 10 }"
   just code "thick" "{ style = 'normal', border = 'thick' }"
 

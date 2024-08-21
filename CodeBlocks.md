@@ -28,6 +28,7 @@ require('render-markdown').setup({
         sign = true,
         style = 'full',
         position = 'left',
+        language_pad = 0,
         disable_background = { 'diff' },
         width = 'full',
         left_pad = 0,
@@ -95,6 +96,21 @@ require('render-markdown').setup({
     code = {
         width = 'block',
         min_width = 45,
+    },
+})
+```
+
+## Width Block Min Width Left Padding
+
+[[/images/code/block-min-left.png|Block Min Width Left Padding]]
+
+```lua
+require('render-markdown').setup({
+    code = {
+        width = 'block',
+        min_width = 45,
+        left_pad = 2,
+        language_pad = 2,
     },
 })
 ```

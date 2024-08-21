@@ -159,11 +159,12 @@ require('render-markdown').setup({
 })
 ```
 
-### Buftype Overrides
+### Overrides
 
-This lets you set nearly all the options available at a `buftype` level. Think of
-the top level configuration as the default where when the `buftype` matches these
-override values are used instead. By default we set:
+This lets you set nearly all the options available at a `buftype` & `filetype` level.
+Think of the top level configuration as the default where when the `buftype` or `filetype`
+match these override values are used instead. `filetype` takes precedence over `buftype`.
+By default we set:
 
 ```lua
 require('render-markdown').setup({
@@ -173,6 +174,7 @@ require('render-markdown').setup({
                 sign = { enabled = false },
             },
         },
+        filetype = {},
     },
 })
 ```
