@@ -21,7 +21,14 @@ require('render-markdown').setup({
 ```
 
 This plugin's main party trick is the ability to get out of the way of the user in
-2 ways. The first is a via a mode change, depending on how the plugin is configured:
+2 ways.
+
+1. Via mode changes using the `render_modes` field
+2. Via anti-conceal behavior using the `anti_conceal` field
+
+### Render Modes
+
+The default value is provided below:
 
 ```lua
 require('render-markdown').setup({
@@ -29,18 +36,20 @@ require('render-markdown').setup({
 })
 ```
 
-By default this means that in `normal` and `command` modes you'll get a rendered
-view, and in other modes such as `insert` the marks added by the plugin will disappear.
+This means that in `normal` and `command` modes you'll get a rendered view, and in
+other modes such as `insert` the marks added by the plugin will disappear. This behavior
+along with an alternative is shown below.
 
 | Default Modes                   | All Modes                               |
 | ------------------------------- | --------------------------------------- |
 | `render_modes = { 'n', 'c' }`   | `render_modes = { 'n', 'v', 'i', 'c' }` |
 | [[/media/default.gif\|Default]] | [[/media/all.gif\|All]]                 |
 
-The second is via anti-conceal behavior. Anti-conceal is a cursor row based behavior
-where any marks added by the plugin that are on the same row as your cursor (regardless
-of mode) will disappear. This allows for a much more fluid editing expience. If you
-prefer this can be disabled via:
+### Anti-Conceal
+
+Anti-conceal is a cursor row based behavior where any marks added by the plugin that
+are on the same row as your cursor (regardless of mode) will disappear. This allows
+for a much more fluid editing expience. If you prefer this can be disabled via:
 
 ```lua
 require('render-markdown').setup({
@@ -52,19 +61,12 @@ require('render-markdown').setup({
 
 For a more in depth look at individual components visit the associated page.
 
-[[[/images/headings/default.png|Headings]]](Headings)
-
-[[[/images/code/default.png|Code Blocks]]](CodeBlocks)
-
-[[[/images/list/default.png|List Bullets]]](ListBullets)
-
-[[[/images/link/default.png|Links]]](Links)
-
-[[[/images/checkboxes/default.png|Checkboxes]]](Checkboxes)
-
-[[[/images/callout/default.png|Callouts]]](Callouts)
-
-[[[/images/table/default.png|Tables]]](Tables)
+|                                  |                             |
+| -------------------------------- | --------------------------- |
+| [[[/images/headings/default.png\|Headings]]](Headings)       | [[[/images/code/default.png\|Code Blocks]]](CodeBlocks) |
+| [[[/images/list/default.png\|List Bullets]]](ListBullets)    | [[[/images/callout/default.png\|Callouts]]](Callouts)   |
+| [[[/images/link/default.png\|Links]]](Links)                 | [[[/images/table/default.png\|Tables]]](Tables)         |
+| [[[/images/checkboxes/default.png\|Checkboxes]]](Checkboxes) | |
 
 ## Useful Configuration Options
 
