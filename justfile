@@ -1,4 +1,4 @@
-all: update main headings checkboxes code-blocks block-quotes dashed-lines lists callouts tables links signs latexes
+all: update main headings checkboxes code-blocks block-quotes dashed-lines lists callouts tables links signs latexes indents
 
 update:
   python -Wignore demo/update.py
@@ -123,6 +123,13 @@ latexes:
 
 latex description config:
   just demo "latex" "500" "1000" {{description}} "{ latex = {{config}} }"
+
+indents:
+  just indent "default" "{}"
+  just indent "enabled" "{ enabled = true }"
+
+indent description config:
+  just demo "indent" "900" "250" {{description}} "{ indent = {{config}} }"
 
 demo name height wait description config:
   cat demo/minit_format.lua \
