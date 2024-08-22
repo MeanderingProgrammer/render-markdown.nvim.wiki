@@ -237,6 +237,8 @@ prevent changes from "just working". Below are the default values:
 ```lua
 require('render-markdown').setup({
     markdown_query = [[
+        (section) @section
+
         (atx_heading [
             (atx_h1_marker)
             (atx_h2_marker)
