@@ -36,7 +36,7 @@ checkboxes:
   just checkbox "overlay" "{ position = 'overlay' }"
 
 checkbox description config:
-  just demo "checkboxes" "300" "250" {{description}} "{ checkbox = {{config}} }"
+  just demo "checkboxes" "200" "250" {{description}} "{ checkbox = {{config}} }"
 
 code-blocks:
   just code "default" "{}"
