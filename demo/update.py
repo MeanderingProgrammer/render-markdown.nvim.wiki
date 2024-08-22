@@ -12,6 +12,7 @@ def main() -> None:
         ("code", "CodeBlocks.md"),
         ("dash", "DashedLine.md"),
         ("heading", "Headings.md"),
+        ("indent", "Indent.md"),
         ("latex", "Latex.md"),
         ("link", "Links.md"),
         ("pipe_table", "Tables.md"),
