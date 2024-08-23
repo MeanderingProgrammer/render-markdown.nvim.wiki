@@ -7,3 +7,4 @@
 - [[wikilink]]
 - [[wikilink|Wikilink Alias]]
 - [Reference][example]
+- <user@test.com>

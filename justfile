@@ -102,6 +102,7 @@ table description config:
 links:
   just link "default" "{}"
   just link "image-icon" "{ image = '󰋵 ' }"
+  just link "email-icon" "{ email = ' ' }"
   just link "link-icon" "{ hyperlink  = '󰌷 ' }"
   just link "python-icon" "{ custom = { python = { pattern = '%.py$', icon = '󰌠 ', highlight = 'RenderMarkdownLink' } } }"
 

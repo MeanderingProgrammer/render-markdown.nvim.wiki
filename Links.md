@@ -12,6 +12,7 @@ Raw data being used:
 - [[wikilink]]
 - [[wikilink|Wikilink Alias]]
 - [Reference][example]
+- <user@test.com>
 ```
 
 ## Default
@@ -23,6 +24,7 @@ require('render-markdown').setup({
     link = {
         enabled = true,
         image = '󰥶 ',
+        email = '󰀓 ',
         hyperlink = '󰌹 ',
         highlight = 'RenderMarkdownLink',
         custom = {
@@ -39,6 +41,16 @@ require('render-markdown').setup({
 ```lua
 require('render-markdown').setup({
     link = { image = '󰋵 ' },
+})
+```
+
+## Email Icon
+
+[[/images/link/email-icon.png|Email Icon]]
+
+```lua
+require('render-markdown').setup({
+    link = { email = ' ' },
 })
 ```
 
