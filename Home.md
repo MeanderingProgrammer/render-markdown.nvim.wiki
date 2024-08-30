@@ -193,7 +193,8 @@ require('render-markdown').setup({
 This lets you set nearly all the options available at a `buftype` & `filetype` level.
 Think of the top level configuration as the default where when the `buftype` or `filetype`
 match these override values are used instead. `filetype` takes precedence over `buftype`.
-By default we set:
+
+The default value is provided below:
 
 ```lua
 require('render-markdown').setup({
@@ -274,6 +275,7 @@ require('render-markdown').setup({
             (atx_h5_marker)
             (atx_h6_marker)
         ] @heading)
+        (setext_heading) @heading
 
         (thematic_break) @dash
 
@@ -303,7 +305,12 @@ require('render-markdown').setup({
 
         (shortcut_link) @shortcut
 
-        [(inline_link) (full_reference_link) (image)] @link
+        [
+            (image)
+            (email_autolink)
+            (inline_link)
+            (full_reference_link)
+        ] @link
     ]],
 })
 ```
