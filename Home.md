@@ -99,6 +99,33 @@ require('render-markdown').setup({
 })
 ```
 
+### Treesitter Injections
+
+This plugin works by iterating through the language trees of the current buffer and
+adding marks for handled languages such as `markdown`. For standard `markdown` files
+this is the entire file, however for other filetypes this may be only specific sections.
+This option allows users to define these sections within the plugin configuration
+as well as allowing this plugin to provide logical defaults for a "batteries included"
+experience.
+
+The default value is provided below:
+
+```lua
+require('render-markdown').setup({
+    injections = {
+        gitcommit = {
+            enabled = true,
+            query = [[
+                ((message) @injection.content
+                    (#set! injection.combined)
+                    (#set! injection.include-children)
+                    (#set! injection.language "markdown"))
+            ]],
+        },
+    },
+})
+```
+
 ### Max File Size
 
 The maximum file size that this plugin will attemp to render in megabytes. This plugin
