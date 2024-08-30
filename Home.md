@@ -288,7 +288,7 @@ require('render-markdown').setup({
         ] @list_marker
 
         (task_list_marker_unchecked) @checkbox_unchecked
-        (task_list_marker_checd) @checkbox_checked
+        (task_list_marker_checked) @checkbox_checked
 
         (block_quote) @quote
 
