@@ -21,7 +21,6 @@ require('lazy').setup({
                 ---@diagnostic disable-next-line: missing-fields
                 require('tokyonight').setup({
                     style = 'night',
-                    plugins = { markdown = true },
                 })
                 vim.cmd.colorscheme('tokyonight')
             end,
