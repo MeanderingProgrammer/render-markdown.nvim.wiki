@@ -241,20 +241,6 @@ require('render-markdown').setup({
 })
 ```
 
-### Acknowledge Conflicts
-
-This is only useful to clear errors in your healthcheck related to running plugins
-that conflict with this one. If you see the error setting this value to `true` will
-be suggested, otherwise it has no real functionality.
-
-The default value is provided below:
-
-```lua
-require('render-markdown').setup({
-    acknowledge_conflicts = false,
-})
-```
-
 ### Query
 
 The various query options, while modifiable by the user, are best left alone.
