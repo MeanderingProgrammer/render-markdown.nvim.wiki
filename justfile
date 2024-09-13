@@ -126,11 +126,13 @@ latex description config:
   just demo "latex" "500" "1000" {{description}} "{ latex = {{config}} }"
 
 indents:
-  just indent "default" "{}"
-  just indent "enabled" "{ enabled = true }"
+  just indent "default" "{}" "{}"
+  just indent "enabled" "{ enabled = true }" "{ border = true }"
+  just indent "skip-level" "{ enabled = true, skip_level = 0 }" "{ border = true }"
+  just indent "skip-heading" "{ enabled = true, skip_heading = true }" "{ border = true }"
 
-indent description config:
-  just demo "indent" "900" "250" {{description}} "{ indent = {{config}} }"
+indent description config heading:
+  just demo "indent" "900" "250" {{description}} "{ indent = {{config}}, heading = {{heading}} }"
 
 demo name height wait description config:
   cat demo/minit_format.lua \

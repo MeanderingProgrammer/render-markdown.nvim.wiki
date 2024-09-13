@@ -44,6 +44,8 @@ require('render-markdown').setup({
     indent = {
         enabled = false,
         per_level = 2,
+        skip_level = 1,
+        skip_heading = false,
     },
 })
 ```
@@ -54,6 +56,35 @@ require('render-markdown').setup({
 
 ```lua
 require('render-markdown').setup({
+    heading = { border = true },
     indent = { enabled = true },
+})
+```
+
+## Skip Level
+
+[[/images/indent/skip-level.png|Skip Level]]
+
+```lua
+require('render-markdown').setup({
+    heading = { border = true },
+    indent = {
+        enabled = true,
+        skip_level = 0,
+    },
+})
+```
+
+## Skip Heading
+
+[[/images/indent/skip-heading.png|Skip Heading]]
+
+```lua
+require('render-markdown').setup({
+    heading = { border = true },
+    indent = {
+        enabled = true,
+        skip_heading = true,
+    },
 })
 ```
