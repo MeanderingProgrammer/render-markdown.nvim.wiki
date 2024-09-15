@@ -88,6 +88,7 @@ callout description config:
 tables:
   just table "default" "{}"
   just table "normal" "{ style = 'normal' }"
+  just table "min-width" "{ min_width = 12 }"
   just table "round" "{ preset = 'round' }"
   just table "double" "{ preset = 'double' }"
   just table "heavy" "{ preset = 'heavy' }"

@@ -23,13 +23,14 @@ require('render-markdown').setup({
         preset = 'none',
         style = 'full',
         cell = 'padded',
-        alignment_indicator = '━',
+        min_width = 0,
         border = {
             '┌', '┬', '┐',
             '├', '┼', '┤',
             '└', '┴', '┘',
             '│', '─',
         },
+        alignment_indicator = '━',
         head = 'RenderMarkdownTableHead',
         row = 'RenderMarkdownTableRow',
         filler = 'RenderMarkdownTableFill',
@@ -44,6 +45,16 @@ require('render-markdown').setup({
 ```lua
 require('render-markdown').setup({
     pipe_table = { style = 'normal' },
+})
+```
+
+## Min Width
+
+[[/images/table/min-width.png|Min Width]]
+
+```lua
+require('render-markdown').setup({
+    pipe_table = { min_width = 12 },
 })
 ```
 
