@@ -16,7 +16,7 @@ to run on both `Markdown` and `Quarto` files:
 
 ```lua
 require('render-markdown').setup({
-    file_types = { 'markdown', 'quatro' },
+    file_types = { 'markdown', 'quarto' },
 })
 ```
 
@@ -201,6 +201,7 @@ require('render-markdown').setup({
     overrides = {
         buftype = {
             nofile = {
+                padding = { highlight = 'NormalFloat' },
                 sign = { enabled = false },
             },
         },
@@ -238,6 +239,22 @@ The default value is provided below:
 ```lua
 require('render-markdown').setup({
     log_level = 'error',
+})
+```
+
+### Padding
+
+This configures values related to adding spacing around content. For the most part
+the default value should work due to common conventions but in some cases may need
+to be modified.
+
+The default value is provided below:
+
+```lua
+require('render-markdown').setup({
+    padding = {
+        highlight = 'Normal',
+    },
 })
 ```
 

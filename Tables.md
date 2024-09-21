@@ -110,6 +110,16 @@ require('render-markdown').setup({
 })
 ```
 
+## Cell Trimmed
+
+[[/images/table/cell-trimmed.png|Cell Trimmed]]
+
+```lua
+require('render-markdown').setup({
+    pipe_table = { cell = 'trimmed' },
+})
+```
+
 ## Cell Raw
 
 [[/images/table/cell-raw.png|Cell Raw]]
