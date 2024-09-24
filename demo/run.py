@@ -85,6 +85,8 @@ def headings() -> None:
         "width-level": dict(
             heading=dict(width=["full", "block", "full", "block"], min_width=30)
         ),
+        "border": dict(heading=dict(border=True)),
+        "border-virtual": dict(heading=dict(border=True, border_virtual=True)),
     }
     Group("headings", 500, 250).demos(configs)
 

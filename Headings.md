@@ -34,6 +34,7 @@ require('render-markdown').setup({
         right_pad = 0,
         min_width = 0,
         border = false,
+        border_virtual = false,
         border_prefix = false,
         above = '▄',
         below = '▀',
@@ -151,5 +152,18 @@ require('render-markdown').setup({
 ```lua
 require('render-markdown').setup({
     heading = { border = true },
+})
+```
+
+## Border Virtual
+
+[[/images/headings/border-virtual.png|Border Virtual]]
+
+```lua
+require('render-markdown').setup({
+    heading = {
+        border = true,
+        border_virtual = true,
+    },
 })
 ```
