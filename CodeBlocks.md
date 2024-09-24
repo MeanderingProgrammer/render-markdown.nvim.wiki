@@ -31,6 +31,7 @@ require('render-markdown').setup({
         language_pad = 0,
         disable_background = { 'diff' },
         width = 'full',
+        left_margin = 0,
         left_pad = 0,
         right_pad = 0,
         min_width = 0,
@@ -111,6 +112,21 @@ require('render-markdown').setup({
         min_width = 45,
         left_pad = 2,
         language_pad = 2,
+    },
+})
+```
+
+## Width Block Center
+
+[[/images/code/block-center.png|Block Center]]
+
+```lua
+require('render-markdown').setup({
+    code = {
+        width = 'block',
+        left_margin = 0.5,
+        left_pad = 0.2,
+        right_pad = 0.2,
     },
 })
 ```

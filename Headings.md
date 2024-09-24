@@ -29,6 +29,7 @@ require('render-markdown').setup({
         icons = { '󰲡 ', '󰲣 ', '󰲥 ', '󰲧 ', '󰲩 ', '󰲫 ' },
         signs = { '󰫎 ' },
         width = 'full',
+        left_margin = 0,
         left_pad = 0,
         right_pad = 0,
         min_width = 0,
@@ -109,6 +110,23 @@ require('render-markdown').setup({
     heading = {
         width = 'block',
         min_width = 30,
+    },
+})
+```
+
+## Width Block Center
+
+[[/images/headings/block-center.png|Block Center]]
+
+```lua
+require('render-markdown').setup({
+    heading = {
+        sign = false,
+        position = 'inline',
+        width = 'block',
+        left_margin = 0.5,
+        left_pad = 0.2,
+        right_pad = 0.2,
     },
 })
 ```

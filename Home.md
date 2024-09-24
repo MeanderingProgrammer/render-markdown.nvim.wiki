@@ -20,6 +20,16 @@ require('render-markdown').setup({
 })
 ```
 
+This plugin integrates with `lazy.nvim` to read any lazy load filetypes you have
+configured. As a result you can get the same behavior as above + lazy loading with:
+
+```lua
+{
+    'MeanderingProgrammer/render-markdown.nvim',
+    ft = { 'markdown', 'quarto' },
+}
+```
+
 This plugin's main party trick is the ability to get out of the way of the user in
 2 ways.
 

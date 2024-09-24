@@ -12,8 +12,8 @@ class Group:
     wait: int
     width: int = 900
 
-    def demos(self, *args: tuple[str, dict]) -> None:
-        for name, config in args:
+    def demos(self, configs: dict[str, dict]) -> None:
+        for name, config in configs.items():
             self.demo(name, config)
 
     def demo(self, name: str, config: dict) -> None:
@@ -65,200 +65,205 @@ def main(name: str) -> None:
 
 
 def headings() -> None:
-    Group("headings", 500, 250).demos(
-        ("default", dict(heading=dict())),
-        ("no-sign", dict(heading=dict(sign=False))),
-        ("inline", dict(heading=dict(position="inline"))),
-        ("icons", dict(heading=dict(icons=["󰼏 ", "󰎨 "]))),
-        ("block", dict(heading=dict(width="block", left_pad=2, right_pad=4))),
-        ("block-min", dict(heading=dict(width="block", min_width=30))),
-        (
-            "width-level",
-            dict(heading=dict(width=["full", "block", "full", "block"], min_width=30)),
+    configs: dict[str, dict] = {
+        "default": dict(heading=dict()),
+        "no-sign": dict(heading=dict(sign=False)),
+        "inline": dict(heading=dict(position="inline")),
+        "icons": dict(heading=dict(icons=["󰼏 ", "󰎨 "])),
+        "block": dict(heading=dict(width="block", left_pad=2, right_pad=4)),
+        "block-min": dict(heading=dict(width="block", min_width=30)),
+        "block-center": dict(
+            heading=dict(
+                sign=False,
+                position="inline",
+                width="block",
+                left_margin=0.5,
+                left_pad=0.2,
+                right_pad=0.2,
+            )
         ),
-    )
+        "width-level": dict(
+            heading=dict(width=["full", "block", "full", "block"], min_width=30)
+        ),
+    }
+    Group("headings", 500, 250).demos(configs)
 
 
 def checkboxes() -> None:
-    Group("checkboxes", 200, 250).demos(
-        ("default", dict(checkbox=dict())),
-        (
-            "icons",
-            dict(
-                checkbox=dict(
-                    unchecked=dict(icon="✘ "),
-                    checked=dict(icon="✔ "),
-                    custom=dict(todo=dict(rendered="◯ ")),
-                )
-            ),
+    configs: dict[str, dict] = {
+        "default": dict(checkbox=dict()),
+        "icons": dict(
+            checkbox={
+                ("unchecked", "icon"): "✘ ",
+                ("checked", "icon"): "✔ ",
+                ("custom", "todo", "rendered"): "◯ ",
+            }
         ),
-        (
-            "state",
-            dict(
-                checkbox=dict(
-                    custom=dict(
-                        important=dict(
-                            raw="[~]",
-                            rendered="󰓎 ",
-                            highlight="DiagnosticWarn",
-                        )
-                    )
-                )
-            ),
-        ),
-        ("overlay", dict(checkbox=dict(position="overlay"))),
-    )
+        "state": {
+            ("checkbox", "custom", "important"): dict(
+                raw="[~]", rendered="󰓎 ", highlight="DiagnosticWarn"
+            )
+        },
+        "overlay": dict(checkbox=dict(position="overlay")),
+    }
+    Group("checkboxes", 200, 250).demos(configs)
 
 
 def code_blocks() -> None:
-    Group("code", 350, 250).demos(
-        ("default", dict(code=dict())),
-        ("no-sign", dict(code=dict(sign=False))),
-        ("normal", dict(code=dict(style="normal"))),
-        ("language", dict(code=dict(style="language"))),
-        ("block", dict(code=dict(width="block", left_pad=2, right_pad=4))),
-        ("block-min", dict(code=dict(width="block", min_width=45))),
-        (
-            "block-min-left",
-            dict(code=dict(width="block", min_width=45, left_pad=2, language_pad=2)),
+    configs: dict[str, dict] = {
+        "default": dict(code=dict()),
+        "no-sign": dict(code=dict(sign=False)),
+        "normal": dict(code=dict(style="normal")),
+        "language": dict(code=dict(style="language")),
+        "block": dict(code=dict(width="block", left_pad=2, right_pad=4)),
+        "block-min": dict(code=dict(width="block", min_width=45)),
+        "block-min-left": dict(
+            code=dict(width="block", min_width=45, left_pad=2, language_pad=2)
         ),
-        ("right", dict(code=dict(position="right", width="block", right_pad=10))),
-        ("thick", dict(code=dict(style="normal", border="thick"))),
-    )
+        "block-center": dict(
+            code=dict(width="block", left_margin=0.5, left_pad=0.2, right_pad=0.2)
+        ),
+        "right": dict(code=dict(position="right", width="block", right_pad=10)),
+        "thick": dict(code=dict(style="normal", border="thick")),
+    }
+    Group("code", 350, 250).demos(configs)
 
 
 def block_quotes() -> None:
-    Group("quote", 400, 250).demos(
-        ("default", dict(quote=dict())),
-        ("icon", dict(quote=dict(icon="▯"))),
-        ("break-naive", dict(quote=dict(repeat_linebreak=True))),
-        (
-            "break-works",
-            dict(
-                quote=dict(repeat_linebreak=True),
-                win_options=dict(
-                    showbreak=dict(default="", rendered="  "),
-                    breakindent=dict(default=False, rendered=True),
-                    breakindentopt=dict(default="", rendered=""),
-                ),
+    configs: dict[str, dict] = {
+        "default": dict(quote=dict()),
+        "icon": dict(quote=dict(icon="▯")),
+        "break-naive": dict(quote=dict(repeat_linebreak=True)),
+        "break-works": dict(
+            quote=dict(repeat_linebreak=True),
+            win_options=dict(
+                showbreak=dict(default="", rendered="  "),
+                breakindent=dict(default=False, rendered=True),
+                breakindentopt=dict(default="", rendered=""),
             ),
         ),
-    )
+    }
+    Group("quote", 400, 250).demos(configs)
 
 
 def dashed_lines() -> None:
-    Group("dash", 200, 250).demos(
-        ("default", dict(dash=dict())),
-        ("icon", dict(dash=dict(icon="█"))),
-        ("width", dict(dash=dict(width=15))),
-    )
+    configs: dict[str, dict] = {
+        "default": dict(dash=dict()),
+        "icon": dict(dash=dict(icon="█")),
+        "width": dict(dash=dict(width=15)),
+    }
+    Group("dash", 200, 250).demos(configs)
 
 
 def lists() -> None:
-    Group("list", 300, 250).demos(
-        ("default", dict(bullet=dict())),
-        ("icons", dict(bullet=dict(icons=["", ""]))),
-        ("left-pad", dict(bullet=dict(left_pad=4))),
-        ("right-pad", dict(bullet=dict(right_pad=2))),
-    )
+    configs: dict[str, dict] = {
+        "default": dict(bullet=dict()),
+        "icons": dict(bullet=dict(icons=["", ""])),
+        "left-pad": dict(bullet=dict(left_pad=4)),
+        "right-pad": dict(bullet=dict(right_pad=2)),
+    }
+    Group("list", 300, 250).demos(configs)
 
 
 def callouts() -> None:
-    Group("callout", 300, 250).demos(
-        ("default", dict(callout=dict())),
-        ("override", dict(callout=dict(note=dict(rendered="󰅾 Notary")))),
-    )
+    configs: dict[str, dict] = {
+        "default": dict(callout=dict()),
+        "override": dict(callout=dict(note=dict(rendered="󰅾 Notary"))),
+    }
+    Group("callout", 300, 250).demos(configs)
 
 
 def tables() -> None:
-    Group("table", 300, 250).demos(
-        ("default", dict(pipe_table=dict())),
-        ("normal", dict(pipe_table=dict(style="normal"))),
-        ("min-width", dict(pipe_table=dict(min_width=12))),
-        ("round", dict(pipe_table=dict(preset="round"))),
-        ("double", dict(pipe_table=dict(preset="double"))),
-        ("heavy", dict(pipe_table=dict(preset="heavy"))),
-        (
-            "custom",
-            dict(
-                pipe_table=dict(
-                    border=["╓", "╥", "╖", "╟", "╫", "╢", "╙", "╨", "╜", "║", "─"]
-                )
-            ),
+    configs: dict[str, dict] = {
+        "default": dict(pipe_table=dict()),
+        "normal": dict(pipe_table=dict(style="normal")),
+        "min-width": dict(pipe_table=dict(min_width=12)),
+        "round": dict(pipe_table=dict(preset="round")),
+        "double": dict(pipe_table=dict(preset="double")),
+        "heavy": dict(pipe_table=dict(preset="heavy")),
+        "custom": dict(
+            pipe_table=dict(
+                border=["╓", "╥", "╖", "╟", "╫", "╢", "╙", "╨", "╜", "║", "─"]
+            )
         ),
-        ("indicator", dict(pipe_table=dict(alignment_indicator="┅"))),
-        ("cell-trimmed", dict(pipe_table=dict(cell="trimmed"))),
-        ("cell-raw", dict(pipe_table=dict(cell="raw"))),
-        ("cell-overlay", dict(pipe_table=dict(cell="overlay"))),
-    )
+        "indicator": dict(pipe_table=dict(alignment_indicator="┅")),
+        "cell-trimmed": dict(pipe_table=dict(cell="trimmed")),
+        "cell-raw": dict(pipe_table=dict(cell="raw")),
+        "cell-overlay": dict(pipe_table=dict(cell="overlay")),
+    }
+    Group("table", 300, 250).demos(configs)
 
 
 def links() -> None:
-    Group("link", 300, 250).demos(
-        ("default", dict(link=dict())),
-        ("image-icon", dict(link=dict(image="󰋵 "))),
-        ("email-icon", dict(link=dict(email=" "))),
-        ("link-icon", dict(link=dict(hyperlink="󰌷 "))),
-        (
-            "python-icon",
-            dict(
-                link=dict(
-                    custom=dict(
-                        python=dict(
-                            pattern="%.py$", icon="󰌠 ", highlight="RenderMarkdownLink"
-                        )
-                    )
-                )
-            ),
-        ),
-    )
+    configs: dict[str, dict] = {
+        "default": dict(link=dict()),
+        "image-icon": dict(link=dict(image="󰋵 ")),
+        "email-icon": dict(link=dict(email=" ")),
+        "link-icon": dict(link=dict(hyperlink="󰌷 ")),
+        "python-icon": {
+            ("link", "custom", "python"): dict(
+                pattern="%.py$", icon="󰌠 ", highlight="RenderMarkdownLink"
+            )
+        },
+    }
+    Group("link", 300, 250).demos(configs)
 
 
 def signs() -> None:
-    Group("sign", 300, 250).demos(
-        ("default", dict(sign=dict())),
-        ("disabled", dict(sign=dict(enabled=False))),
-    )
+    configs: dict[str, dict] = {
+        "default": dict(sign=dict()),
+        "disabled": dict(sign=dict(enabled=False)),
+    }
+    Group("sign", 300, 250).demos(configs)
 
 
 def latexes() -> None:
-    Group("latex", 500, 1000).demos(
-        ("default", dict(latex=dict())),
-        ("padding-top", dict(latex=dict(top_pad=1))),
-        ("padding-bottom", dict(latex=dict(bottom_pad=1))),
-        ("disabled", dict(latex=dict(enabled=False))),
-    )
+    configs: dict[str, dict] = {
+        "default": dict(latex=dict()),
+        "padding-top": dict(latex=dict(top_pad=1)),
+        "padding-bottom": dict(latex=dict(bottom_pad=1)),
+        "disabled": dict(latex=dict(enabled=False)),
+    }
+    Group("latex", 500, 1000).demos(configs)
 
 
 def indents() -> None:
-    Group("indent", 900, 250).demos(
-        ("default", dict(indent=dict())),
-        ("enabled", dict(indent=dict(enabled=True), heading=dict(border=True))),
-        (
-            "skip-level",
-            dict(indent=dict(enabled=True, skip_level=0), heading=dict(border=True)),
+    configs: dict[str, dict] = {
+        "default": dict(indent=dict()),
+        "enabled": dict(indent=dict(enabled=True), heading=dict(border=True)),
+        "skip-level": dict(
+            indent=dict(enabled=True, skip_level=0), heading=dict(border=True)
         ),
-        (
-            "skip-heading",
-            dict(
-                indent=dict(enabled=True, skip_heading=True), heading=dict(border=True)
-            ),
+        "skip-heading": dict(
+            indent=dict(enabled=True, skip_heading=True), heading=dict(border=True)
         ),
-    )
+    }
+    Group("indent", 900, 250).demos(configs)
 
 
 def lua(value: Any) -> str:
     if isinstance(value, dict):
-        items: list[str] = [f"{k} = {lua(v)}" for k, v in value.items()]
+        items: list[str] = []
+        for k, v in value.items():
+            if isinstance(k, str):
+                k = (k,)
+            item = lua(v)
+            for i in range(len(k) - 1, -1, -1):
+                item = f"{k[i]} = {item}"
+                if i > 0:
+                    item = "{ " + item + " }"
+            items.append(item)
         return "{ " + ", ".join(items) + " }"
     elif isinstance(value, list):
-        items: list[str] = [lua(item) for item in value]
+        items: list[str] = []
+        for v in value:
+            items.append(lua(v))
         return "{ " + ", ".join(items) + " }"
     elif isinstance(value, str):
         return f'"{value}"'
     elif isinstance(value, bool):
         return "true" if value else "false"
-    elif isinstance(value, int):
+    elif isinstance(value, (int, float)):
         return str(value)
     else:
         raise Exception(f"Unhandled type {type(value)}")
