@@ -12,12 +12,18 @@ class Group:
     wait: int
     width: int = 900
 
+    def directory(self) -> Path:
+        result = Path(f"images/{self.name}")
+        if not result.exists():
+            result.mkdir()
+        return result
+
     def demos(self, configs: dict[str, dict]) -> None:
         for name, config in configs.items():
             self.demo(name, config)
 
     def demo(self, name: str, config: dict) -> None:
-        screenshot = Path(f"images/{self.name}/{name}.png")
+        screenshot = self.directory().joinpath(f"{name}.png")
         if screenshot.exists():
             return
 
