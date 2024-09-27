@@ -239,16 +239,17 @@ require('render-markdown').setup({
 
 ## Less Useful Configuration Options
 
-### Log Level
+### Log
 
-This is largely useful for debugging more complicated issues and for plugin development,
-but not something you would want running all the time.
+The log options are largely useful for debugging more complicated issues and for
+plugin development, but not something you would want running all the time.
 
-The default value is provided below:
+The default values are provided below:
 
 ```lua
 require('render-markdown').setup({
     log_level = 'error',
+    log_runtime = false,
 })
 ```
 
@@ -273,7 +274,9 @@ require('render-markdown').setup({
 The various query options, while modifiable by the user, are best left alone.
 
 New features often rely on updating the queries, overriding them in your config will
-prevent changes from "just working". Below are the default values:
+prevent changes from "just working".
+
+The default values are provided below:
 
 ```lua
 require('render-markdown').setup({
