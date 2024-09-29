@@ -5,7 +5,7 @@ update:
 
 main:
   just demo-gif "default" "{}"
-  just demo-gif "all" "{ render_modes = { 'n', 'v', 'i', 'c' } }"
+  just demo-gif "all" "{ render_modes = true }"
 
 demo-gif name config:
   cat demo/minit_format.lua \
@@ -16,7 +16,7 @@ demo-gif name config:
   mv temp.gif media/{{name}}.gif
   rm demo/minit.lua
 
-demos: headings checkboxes code-blocks block-quotes dashed-lines lists callouts tables links signs latexes indents
+demos: headings checkboxes code quote dash list callout table link sign latex indent
 
 headings:
   python demo/run.py "headings"
@@ -24,32 +24,32 @@ headings:
 checkboxes:
   python demo/run.py "checkboxes"
 
-code-blocks:
-  python demo/run.py "code-blocks"
+code:
+  python demo/run.py "code"
 
-block-quotes:
-  python demo/run.py "block-quotes"
+quote:
+  python demo/run.py "quote"
 
-dashed-lines:
-  python demo/run.py "dashed-lines"
+dash:
+  python demo/run.py "dash"
 
-lists:
-  python demo/run.py "lists"
+list:
+  python demo/run.py "list"
 
-callouts:
-  python demo/run.py "callouts"
+callout:
+  python demo/run.py "callout"
 
-tables:
-  python demo/run.py "tables"
+table:
+  python demo/run.py "table"
 
-links:
-  python demo/run.py "links"
+link:
+  python demo/run.py "link"
 
-signs:
-  python demo/run.py "signs"
+sign:
+  python demo/run.py "sign"
 
-latexes:
-  python demo/run.py "latexes"
+latex:
+  python demo/run.py "latex"
 
-indents:
-  python demo/run.py "indents"
+indent:
+  python demo/run.py "indent"
