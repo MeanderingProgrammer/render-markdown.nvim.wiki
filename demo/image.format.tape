@@ -6,10 +6,9 @@ Set Width WIDTH
 Set Height HEIGHT
 Set Padding 0
 
-Type "nvim -u demo/minit.lua demo/FILENAME"
-Enter
+Type "nvim -u demo/minit.lua demo/FILENAME" Enter
 
 Sleep WAITms
 Enter
-Screenshot screenshot.png
+Screenshot temp.png
 Sleep 100ms

@@ -2,13 +2,13 @@ Output temp.gif
 
 Set FontSize 20
 Set FontFamily "JetBrainsMono Nerd Font"
-Set Width 900
-Set Height 1000
+Set Width WIDTH
+Set Height HEIGHT
 Set Padding 0
 
 # Setup
 Hide
-Type "nvim -u demo/minit.lua demo/_main.md" Enter
+Type "nvim -u demo/minit.lua demo/FILENAME" Enter
 Show
 
 Set TypingSpeed 0.1

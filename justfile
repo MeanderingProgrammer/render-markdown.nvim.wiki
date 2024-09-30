@@ -4,17 +4,7 @@ update:
   python -Wignore demo/update.py
 
 main:
-  just demo-gif "default" "{}"
-  just demo-gif "all" "{ render_modes = true }"
-
-demo-gif name config:
-  cat demo/minit_format.lua \
-    | sed "s/--CONFIG_HERE/{{config}}/g" \
-    > demo/minit.lua
-  vhs demo/main.tape
-  rm -f media/{{name}}.gif
-  mv temp.gif media/{{name}}.gif
-  rm demo/minit.lua
+  python demo/run.py "main"
 
 demos: headings checkboxes code quote dash list callout table link sign latex indent
 

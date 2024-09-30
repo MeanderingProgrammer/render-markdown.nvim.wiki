@@ -2,7 +2,7 @@ import subprocess
 from argparse import ArgumentParser
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 
 @dataclass(frozen=True)
@@ -12,46 +12,61 @@ class Group:
     configs: dict[str, dict]
     wait: int = 250
     width: int = 900
-
-    def directory(self) -> Path:
-        result = Path(f"images/{self.name}")
-        if not result.exists():
-            result.mkdir()
-        return result
+    variant: Literal["image", "gif"] = "image"
 
     def run(self) -> None:
         for name, config in self.configs.items():
             self.demo(name, config)
 
     def demo(self, name: str, config: dict) -> None:
-        screenshot = self.directory().joinpath(f"{name}.png")
-        if screenshot.exists():
+        output = None
+        if self.variant == "image":
+            output = Path(f"images/{self.name}/{name}.png")
+        elif self.variant == "gif":
+            output = Path(f"media/{name}.gif")
+        assert output is not None
+
+        directory = output.parent
+        if not directory.exists():
+            directory.mkdir()
+
+        if output.exists():
             return
 
-        minit, minit_format = Path("demo/minit.lua"), Path("demo/minit_format.lua")
-        minit_content = minit_format.read_text()
-        minit_content = minit_content.replace("--CONFIG_HERE", lua(config))
-        minit.write_text(minit_content)
-
-        tape, tape_format = Path("demo/demo.tape"), Path("demo/format.tape")
-        tape_content = tape_format.read_text()
-        tape_content = tape_content.replace("WIDTH", str(self.width))
-        tape_content = tape_content.replace("HEIGHT", str(self.height))
-        tape_content = tape_content.replace("WAIT", str(self.wait))
-        tape_content = tape_content.replace("FILENAME", f"_{self.name}.md")
-        tape.write_text(tape_content)
+        minit, tape = Path("demo/minit.lua"), Path("demo/demo.tape")
+        minit.write_text(self.minit_content(config))
+        tape.write_text(self.tape_content())
 
         result = subprocess.run(["vhs", tape])
         assert result.returncode == 0
 
-        Path("screenshot.png").rename(screenshot)
+        image, gif = Path("temp.png"), Path("temp.gif")
+        if self.variant == "image":
+            image.rename(output)
+        elif self.variant == "gif":
+            gif.rename(output)
 
-        to_remove: list[Path] = [minit, tape, Path("temp.gif")]
-        [file.unlink() for file in to_remove]
+        for file in [minit, tape, image, gif]:
+            if file.exists():
+                file.unlink()
+
+    def minit_content(self, config: dict) -> str:
+        content = Path("demo/minit.format.lua").read_text()
+        content = content.replace("--CONFIG_HERE", lua(config))
+        return content
+
+    def tape_content(self) -> str:
+        content = Path(f"demo/{self.variant}.format.tape").read_text()
+        content = content.replace("WIDTH", str(self.width))
+        content = content.replace("HEIGHT", str(self.height))
+        content = content.replace("WAIT", str(self.wait))
+        content = content.replace("FILENAME", f"_{self.name}.md")
+        return content
 
 
 def main(name: str) -> None:
     groups: list[Group] = [
+        main_group(),
         headings_group(),
         checkboxes_group(),
         code_group(),
@@ -71,6 +86,19 @@ def main(name: str) -> None:
             run_groups.append(group)
     assert len(run_groups) == 1
     run_groups[0].run()
+
+
+def main_group() -> Group:
+    return Group(
+        name="main",
+        width=900,
+        height=1000,
+        variant="gif",
+        configs={
+            "default": dict(),
+            "all": dict(render_modes=True),
+        },
+    )
 
 
 def headings_group() -> Group:
