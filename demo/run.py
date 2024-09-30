@@ -149,6 +149,11 @@ def checkboxes_group() -> Group:
                     raw="[~]", rendered="󰓎 ", highlight="DiagnosticWarn"
                 )
             },
+            "scope": dict(
+                checkbox={
+                    ("checked", "scope_highlight"): "@markup.strikethrough",
+                }
+            ),
             "overlay": dict(checkbox=dict(position="overlay")),
         },
     )

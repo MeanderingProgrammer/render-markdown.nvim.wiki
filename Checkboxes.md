@@ -23,10 +23,12 @@ require('render-markdown').setup({
         unchecked = {
             icon = '󰄱 ',
             highlight = 'RenderMarkdownUnchecked',
+            scope_highlight = nil,
         },
         checked = {
             icon = '󰱒 ',
             highlight = 'RenderMarkdownChecked',
+            scope_highlight = nil,
         },
         custom = {
             todo = { raw = '[-]', rendered = '󰥔 ', highlight = 'RenderMarkdownTodo' },
@@ -59,6 +61,18 @@ require('render-markdown').setup({
         custom = {
             important = { raw = '[~]', rendered = '󰓎 ', highlight = 'DiagnosticWarn' },
         },
+    },
+})
+```
+
+## Scope Highlight
+
+[[/images/checkboxes/scope.png|Scope]]
+
+```lua
+require('render-markdown').setup({
+    checkbox = {
+        checked = { scope_highlight = '@markup.strikethrough' },
     },
 })
 ```
