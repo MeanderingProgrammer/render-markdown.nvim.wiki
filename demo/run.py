@@ -233,7 +233,8 @@ def callout_group() -> Group:
         height=300,
         configs={
             "default": dict(callout=dict()),
-            "override": dict(callout=dict(note=dict(rendered="󰅾 Notary"))),
+            "override-text": dict(callout=dict(note=dict(rendered="󰅾 Notary"))),
+            "override-quote": dict(callout=dict(note=dict(quote_icon="█"))),
         },
     )
 

@@ -51,12 +51,22 @@ require('render-markdown').setup({
 })
 ```
 
-## Override Note
+## Override Text
 
-[[/images/callout/override.png|Override]]
+[[/images/callout/override-text.png|Override Text]]
 
 ```lua
 require('render-markdown').setup({
     callout = { note = { rendered = '󰅾 Notary' } },
+})
+```
+
+## Override Quote
+
+[[/images/callout/override-quote.png|Override Quote]]
+
+```lua
+require('render-markdown').setup({
+    callout = { note = { quote_icon = '█' } },
 })
 ```
