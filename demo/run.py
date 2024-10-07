@@ -76,6 +76,7 @@ def main(name: str) -> None:
         callout_group(),
         table_group(),
         link_group(),
+        paragraphs_group(),
         sign_group(),
         latex_group(),
         indent_group(),
@@ -277,6 +278,18 @@ def link_group() -> Group:
                     pattern="%.py$", icon="󰌠 ", highlight="RenderMarkdownLink"
                 )
             },
+        },
+    )
+
+
+def paragraphs_group() -> Group:
+    return Group(
+        name="paragraphs",
+        height=300,
+        configs={
+            "default": dict(paragraph=dict()),
+            "center": dict(paragraph=dict(left_margin=0.5)),
+            "center-min-width": dict(paragraph=dict(left_margin=0.5, min_width=30)),
         },
     )
 

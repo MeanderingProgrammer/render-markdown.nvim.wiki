@@ -6,7 +6,7 @@ update:
 main:
   python demo/run.py "main"
 
-demos: headings checkboxes code quote dash list callout table link sign latex indent
+demos: headings checkboxes code quote dash list callout table link paragraphs sign latex indent
 
 headings:
   python demo/run.py "headings"
@@ -34,6 +34,9 @@ table:
 
 link:
   python demo/run.py "link"
+
+paragraphs:
+  python demo/run.py "paragraphs"
 
 sign:
   python demo/run.py "sign"

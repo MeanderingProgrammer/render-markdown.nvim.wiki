@@ -15,6 +15,7 @@ def main() -> None:
         ("indent", "Indent.md"),
         ("latex", "Latex.md"),
         ("link", "Links.md"),
+        ("paragraph", "Paragraphs.md"),
         ("pipe_table", "Tables.md"),
         ("quote", "BlockQuotes.md"),
         ("sign", "Signs.md"),
