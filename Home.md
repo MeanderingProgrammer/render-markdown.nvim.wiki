@@ -146,6 +146,20 @@ require('render-markdown').setup({
 })
 ```
 
+### Callbacks
+
+These can be used to trigger custom events at different points of the rendering lifecycle.
+
+The default value is provided below:
+
+```lua
+require('render-markdown').setup({
+    on = {
+        attach = function() end,
+    },
+})
+```
+
 ### Max File Size
 
 The maximum file size that this plugin will attemp to render in megabytes. This plugin
