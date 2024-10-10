@@ -12,7 +12,7 @@ class Group:
     configs: dict[str, dict]
     wait: int = 250
     width: int = 900
-    variant: Literal["image", "gif"] = "image"
+    variant: Literal["image", "video"] = "image"
 
     def run(self) -> None:
         for name, config in self.configs.items():
@@ -22,8 +22,8 @@ class Group:
         output = None
         if self.variant == "image":
             output = Path(f"images/{self.name}/{name}.png")
-        elif self.variant == "gif":
-            output = Path(f"media/{name}.gif")
+        elif self.variant == "video":
+            output = Path(f"media/{name}.mp4")
         assert output is not None
 
         directory = output.parent
@@ -40,13 +40,13 @@ class Group:
         result = subprocess.run(["vhs", tape])
         assert result.returncode == 0
 
-        image, gif = Path("temp.png"), Path("temp.gif")
+        image, video = Path("temp.png"), Path("temp.mp4")
         if self.variant == "image":
             image.rename(output)
-        elif self.variant == "gif":
-            gif.rename(output)
+        elif self.variant == "video":
+            video.rename(output)
 
-        for file in [minit, tape, image, gif]:
+        for file in [minit, tape, image, video]:
             if file.exists():
                 file.unlink()
 
@@ -94,7 +94,7 @@ def main_group() -> Group:
         name="main",
         width=900,
         height=1000,
-        variant="gif",
+        variant="video",
         configs={
             "default": dict(),
             "all": dict(render_modes=True),
