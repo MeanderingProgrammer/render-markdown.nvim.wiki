@@ -1,4 +1,4 @@
-Output temp.mp4
+Output temp.gif
 
 Set FontSize 20
 Set FontFamily "JetBrainsMono Nerd Font"

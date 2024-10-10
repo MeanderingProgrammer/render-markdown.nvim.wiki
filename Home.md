@@ -54,7 +54,6 @@ along with an alternative is shown below.
 | ------------------------------- | ----------------------- |
 | `render_modes = { 'n', 'c' }`   | `render_modes = true`   |
 | [[/media/default.gif\|Default]] | [[/media/all.gif\|All]] |
-| [[/media/default.mp4\|Default]] | [[/media/all.mp4\|All]] |
 
 If you want to use a specific subset of all modes make sure to use the values specified
 in `:help mode()`. For example visual mode consists of 3 different types:
