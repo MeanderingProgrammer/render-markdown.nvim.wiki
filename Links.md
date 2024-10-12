@@ -27,6 +27,7 @@ require('render-markdown').setup({
         email = '󰀓 ',
         hyperlink = '󰌹 ',
         highlight = 'RenderMarkdownLink',
+        wiki = { icon = '󱗖 ', highlight = 'RenderMarkdownWikiLink' },
         custom = {
             web = { pattern = '^http[s]?://', icon = '󰖟 ', highlight = 'RenderMarkdownLink' },
         },

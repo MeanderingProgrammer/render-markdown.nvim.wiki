@@ -40,6 +40,7 @@ require('render-markdown').setup({
         below = '▀',
         highlight = 'RenderMarkdownCode',
         highlight_inline = 'RenderMarkdownCodeInline',
+        highlight_language = nil,
     },
 })
 ```
