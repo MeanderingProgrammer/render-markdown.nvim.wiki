@@ -7,9 +7,9 @@ Raw data being used:
 
 | `Left` | *Center* | Right  | Default |
 |  :---  | :----:   |-------:| --------|
-| `Code` | **Bold** | ~~Strike~~ | Item    |
-| Item   | [Link](/test) | Item   | Item    |
-| 1      | 2        | 3      | 4       |
+| `Code` | **Bold** | ~~Strike~~ |Item     |
+| Item   | [Link](/test) | Item   |  Item   |
+|       1| 2        | 3      | 4       |
 ```
 
 ## Default
@@ -23,6 +23,7 @@ require('render-markdown').setup({
         preset = 'none',
         style = 'full',
         cell = 'padded',
+        padding = 1,
         min_width = 0,
         border = {
             '┌', '┬', '┐',
@@ -54,7 +55,7 @@ require('render-markdown').setup({
 
 ```lua
 require('render-markdown').setup({
-    pipe_table = { min_width = 12 },
+    pipe_table = { min_width = 11 },
 })
 ```
 

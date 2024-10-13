@@ -1,6 +1,6 @@
 import subprocess
 from argparse import ArgumentParser
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
@@ -13,10 +13,11 @@ class Group:
     wait: int = 250
     width: int = 900
     variant: Literal["image", "gif"] = "image"
+    general_config: dict = field(default_factory=dict)
 
     def run(self) -> None:
         for name, config in self.configs.items():
-            self.demo(name, config)
+            self.demo(name, {**config, **self.general_config})
 
     def demo(self, name: str, config: dict) -> None:
         output = None
@@ -247,7 +248,7 @@ def table_group() -> Group:
         configs={
             "default": dict(pipe_table=dict()),
             "normal": dict(pipe_table=dict(style="normal")),
-            "min-width": dict(pipe_table=dict(min_width=12)),
+            "min-width": dict(pipe_table=dict(min_width=10)),
             "round": dict(pipe_table=dict(preset="round")),
             "double": dict(pipe_table=dict(preset="double")),
             "heavy": dict(pipe_table=dict(preset="heavy")),
@@ -261,6 +262,7 @@ def table_group() -> Group:
             "cell-raw": dict(pipe_table=dict(cell="raw")),
             "cell-overlay": dict(pipe_table=dict(cell="overlay")),
         },
+        general_config=dict(sign=dict(enabled=False)),
     )
 
 
