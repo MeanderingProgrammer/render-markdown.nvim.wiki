@@ -29,6 +29,7 @@ require('render-markdown').setup({
         style = 'full',
         position = 'left',
         language_pad = 0,
+        language_name = true,
         disable_background = { 'diff' },
         width = 'full',
         left_margin = 0,
