@@ -15,20 +15,12 @@ Set TypingSpeed 0.1
 Sleep 100ms
 Enter
 
-Type "o" 
-Type "## List" Enter 2
-Type "- Level 1 Item 1" Enter
-Type "  - Level 2 Item 1" Enter
-Type "  - Level 2 Item 2" Enter
-Type "    - Level 3 Item 1" Enter
-Type "- Level 1 Item 2" Enter
-Type "- Level 1 Item 3" Enter
-Escape Sleep 3s
-
 Type "o"
-Type "## Checkbox" Enter 2
-Type "- [x] Checked" Enter
-Type "- [ ] Unchecked" Enter
+Type "## Table" Enter 2
+Type "| `Left` | *Right* | **Center** |" Enter
+Type "| :----- | ------: | :--------: |" Enter
+Type "| ~~Strike~~ | [File](test/data.txt) | Value |" Enter
+Type "| `Some Code` |No Space| [Website](https://test.com/) |" Enter
 Escape Sleep 3s
 
 Type "o"
@@ -50,13 +42,19 @@ Type "A My Own Note Title" Escape
 Type "G" Sleep 3s
 
 Type "o"
-Type "## Inline Elements" Enter 2
-Type "`Code`, **Bold**, *Italics*, ~~Strikethrough~~" Enter
-Type "[File Link](test/data.txt)" Enter
-Type "[Website Link](https://www.example.com/)" Enter
+Type "## List" Enter 2
+Type "- Level 1" Enter
+Type "  - Level 2" Enter
+Type "    - Level 3" Enter
 Escape Sleep 3s
 
-Up@0.5s 35
+Type "o"
+Type "## Checkbox" Enter 2
+Type "- [x] Checked" Enter
+Type "- [ ] Unchecked" Enter
+Escape Sleep 3s
+
+Up@0.5s 32
 
 # Close without editing
 Escape
