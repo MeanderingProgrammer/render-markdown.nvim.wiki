@@ -1,7 +1,7 @@
 all: update main demos
 
 update:
-  python -Wignore demo/update.py
+  python demo/update.py
 
 main:
   python demo/run.py "main"

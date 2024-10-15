@@ -55,7 +55,7 @@ require('render-markdown').setup({
 
 ```lua
 require('render-markdown').setup({
-    pipe_table = { min_width = 11 },
+    pipe_table = { min_width = 12 },
 })
 ```
 

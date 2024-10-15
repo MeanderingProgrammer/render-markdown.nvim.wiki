@@ -1,6 +1,10 @@
+-- General settings
 vim.opt.ruler = false
 vim.opt.autoindent = false
 vim.opt.laststatus = 0
+
+-- Line settings
+vim.opt.wrap = false
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.statuscolumn = '%s%=%{v:relnum?v:relnum:v:lnum} '
