@@ -69,7 +69,7 @@ in Lua. To do this we use the ASCII value directly which just so happens to be 2
 
 Anti-conceal is a cursor row based behavior where any marks added by the plugin that
 are on the same row as your cursor (regardless of mode) will disappear. This allows
-for a much more fluid editing expience.
+for a much more fluid editing experience.
 
 The default value is provided below:
 
@@ -185,8 +185,8 @@ require('render-markdown').setup({
 
 ### Max File Size
 
-The maximum file size that this plugin will attemp to render in megabytes. This plugin
-only does rendering for what is visibile within the viewport so the size of the file
+The maximum file size that this plugin will attempt to render in megabytes. This plugin
+only does rendering for what is visible within the viewport so the size of the file
 does not directly impact its performance. However large files in general are laggy
 enough hence this feature. The size is only checked once when the file is opened
 and not after every update, so a file that grows larger than this in the process
