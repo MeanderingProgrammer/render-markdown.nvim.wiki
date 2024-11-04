@@ -42,6 +42,16 @@ require('render-markdown').setup({
 })
 ```
 
+## Nested List
+
+[[/images/list/nested.png|Nested List]]
+
+```lua
+require('render-markdown').setup({
+    bullet = { icons = { { '󰫶 ', '󱂉 ' } } },
+})
+```
+
 ## Left Pad
 
 [[/images/list/left-pad.png|Left Pad]]

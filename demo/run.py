@@ -245,6 +245,7 @@ def list_group() -> Group:
         configs=[
             ("default", dict(bullet=dict())),
             ("icons", dict(bullet=dict(icons=["", ""]))),
+            ("nested", dict(bullet=dict(icons=[["󰫶 ", "󱂉 "]]))),
             ("left-pad", dict(bullet=dict(left_pad=4))),
             ("right-pad", dict(bullet=dict(right_pad=2))),
         ],
