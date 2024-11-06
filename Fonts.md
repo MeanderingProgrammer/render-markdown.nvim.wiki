@@ -5,26 +5,26 @@
 I am no expert on font rendering and some of the details below are likely oversimplified.
 If you find anything to be inaccurate or misleading please let me know!
 
-The goal is to provide a quick reference to neovim users new and old to solve issues
-related to missing or bad looking icons in terminals. This is an early version and
-will be updated based on feedback.
+The goal is to provide a quick reference to all neovim users, though more likely
+newer ones, to solve issues related to missing or bad looking icons in terminals.
+This is an early version and will be updated based on feedback.
 
-If you just want a way to unblock yourself and already know all you care to about
+If you just want a way to unblock yourself and already know all you want to about
 font rendering then focus on the [Troubleshooting](#troubleshooting) section. Otherwise
-I encourage you to checkout some of the other sections with more details.
+I encourage you to checkout some of the other sections as well.
 
 ## Troubleshooting
 
 In order to use the tables below you need to know 3 pieces of information:
 
-1. The terminal emulator you are using for neovim. Currently we support:
-    - [WezTerm](https://wezfurlong.org/wezterm/index.html)
-    - [kitty](https://sw.kovidgoyal.net/kitty/)
-    - [Alacritty](https://alacritty.org/)
-2. What problem you are facing with the icons. Possible values are:
+1. What problem you are facing with icons. Possible values are:
     - Missing �: Icons are either clearly wrong or missing and being shown as a �.
     - Too Small: Icons are rendered smaller than you want and are hard to see.
     - Too Large: Icons are rendered larger than you want and look squished.
+2. The terminal emulator you are using for neovim. Currently we have info for:
+    - [WezTerm](https://wezfurlong.org/wezterm/index.html)
+    - [kitty](https://sw.kovidgoyal.net/kitty/)
+    - [Alacritty](https://alacritty.org/)
 3. The type of Font you are using. Possible values are:
     - Nerd Default: This is if you're using a standard Nerd Font, meaning the name
       ends with "Nerd Font". For example "JetBrainsMono Nerd Font".
@@ -34,35 +34,23 @@ In order to use the tables below you need to know 3 pieces of information:
     - Base: This is the case if you're not not using any kind of Nerd Font, true
       if no other option is. Probably the case if you have not configured a font.
 
-If your specific problem is not covered by any of these please reach out!
+If your specific problem is not covered by these please reach out!
 
 Once you have all that you can get to the solution. Use the table associated with
-your terminal emulator. Examples:
+your problem. Examples:
 
-- WezTerm + Too Small + Base = ✅ [WezTerm Glyphs](#wezterm-glyphs) Grow
-- kitty + Too Large + Nerd Mono = ✅ [Change Font to Base](#chf-base)
+- Too Small + WezTerm + Base      = ✅ [Wez Glyphs](#wez-glyphs) Grow
+- Too Large + kitty   + Nerd Mono = ✅ [Font -> Base](#font-base)
 
-### WezTerm
+### Problems
 
-| Font\Problem | Missing �                      | Too Small                                 | Too Large                                   |
-| ------------ | ------------------------------ | ----------------------------------------- | ------------------------------------------- |
-| Base         | ❓ [Always Find](#always-find) | ✅ [WezTerm Glyphs](#wezterm-glyphs) Grow | ✅ [WezTerm Glyphs](#wezterm-glyphs) Shrink |
-| Nerd Default | ❓ [Always Find](#always-find) | ✅ [Change Font to Base](#chf-base)       | ✅ [Change Font to Base](#chf-base)         |
-| Nerd Mono    | ❓ [Always Find](#always-find) | ✅ [Change Font to Base](#chf-base)       | ✅ [Change Font to Base](#chf-base)         |
+#### Missing �
 
-Legend:
-
-- ✅ = Potential Fix
-- ❌ = No Fix
-- ❓ = Impossible
-
-### kitty
-
-| Font\Problem | Missing �                      | Too Small                                    | Too Large                                 |
-| ------------ | ------------------------------ | -------------------------------------------- | ----------------------------------------- |
-| Base         | ❓ [Always Find](#always-find) | ✅ [Set Symbol Map](#set-symbol-map) Default | ✅ [Set Symbol Map](#set-symbol-map) Mono |
-| Nerd Default | ❓ [Always Find](#always-find) | ✅ [Change Font to Base](#chf-base)          | ✅ [Change Font to Base](#chf-base)       |
-| Nerd Mono    | ❓ [Always Find](#always-find) | ✅ [Change Font to Base](#chf-base)          | ✅ [Change Font to Base](#chf-base)       |
+| Terminal / Font | Base                                  | Nerd Default                          | Nerd Mono                             |
+| --------------- | ------------------------------------- | ------------------------------------- | ------------------------------------- |
+| WezTerm         | ❓ [Always Find](#always-find)        | ❓ [Always Find](#always-find)        | ❓ [Always Find](#always-find)        |
+| kitty           | ❓ [Always Find](#always-find)        | ❓ [Always Find](#always-find)        | ❓ [Always Find](#always-find)        |
+| Alacritty       | ✅ [Font -> Any Nerd](#font-any-nerd) | ✅ [Font -> New Nerd](#font-new-nerd) | ✅ [Font -> New Nerd](#font-new-nerd) |
 
 Legend:
 
@@ -70,13 +58,27 @@ Legend:
 - ❌ = No Fix
 - ❓ = Impossible
 
-### Alacritty
+#### Too Small
 
-| Font\Problem | Missing �                               | Too Small                                       | Too Large                                 |
-| ------------ | --------------------------------------- | ----------------------------------------------- | ----------------------------------------- |
-| Base         | ✅ [Change Font to Any Nerd](#chfn-any) | ❓ [Never Find](#never-find)                    | ❓ [Never Find](#never-find)              |
-| Nerd Default | ✅ [Change Font to New Nerd](#chfn-new) | ❌ [Icon Size Limit](#icon-size-limit)          | ✅ [Change Font to Nerd Mono](#chfn-mono) |
-| Nerd Mono    | ✅ [Change Font to New Nerd](#chfn-new) | ✅ [Change Font to Nerd Default](#chfn-default) | ❌ [Icon Size Limit](#icon-size-limit)    |
+| Terminal / Font | Base                                 | Nerd Default                  | Nerd Mono                                     |
+| --------------- | ------------------------------------ | ----------------------------- | --------------------------------------------- |
+| WezTerm         | ✅ [Wez Glyphs](#wez-glyphs) Grow    | ✅ [Font -> Base](#font-base) | ✅ [Font -> Base](#font-base)                 |
+| kitty           | ✅ [Symbol Map](#symbol-map) Default | ✅ [Font -> Base](#font-base) | ✅ [Font -> Base](#font-base)                 |
+| Alacritty       | ❓ [Never Find](#never-find)         | ❌ [Size Limit](#size-limit)  | ✅ [Font -> Nerd Default](#font-nerd-default) |
+
+Legend:
+
+- ✅ = Potential Fix
+- ❌ = No Fix
+- ❓ = Impossible
+
+#### Too Large
+
+| Terminal / Font | Base                                | Nerd Default                            | Nerd Mono                     |
+| --------------- | ----------------------------------- | --------------------------------------- | ----------------------------- |
+| WezTerm         | ✅ [Wez Glyphs](#wez-glyphs) Shrink | ✅ [Font -> Base](#font-base)           | ✅ [Font -> Base](#font-base) |
+| kitty           | ✅ [Symbol Map](#symbol-map) Mono   | ✅ [Font -> Base](#font-base)           | ✅ [Font -> Base](#font-base) |
+| Alacritty       | ❓ [Never Find](#never-find)        | ✅ [Font -> Nerd Mono](#font-nerd-mono) | ❌ [Size Limit](#size-limit)  |
 
 Legend:
 
@@ -86,7 +88,7 @@ Legend:
 
 ### Solutions
 
-#### WezTerm Glyphs
+#### Wez Glyphs
 
 There are 2 levers we can pull to grow or shrink icons.
 
@@ -122,39 +124,39 @@ config.font = wezterm.font_with_fallback({
 })
 ```
 
-#### Set Symbol Map
+#### Symbol Map
 
 Set the font for the `symbol_map` described [here](https://sw.kovidgoyal.net/kitty/faq/#kitty-is-not-able-to-use-my-favorite-font)
 to either a Default Nerd Font or a Mono Nerd Font as specified.
 
-#### CHF Base
+#### Font Base
 
 Change terminal emulator font to any Base font. This means not a Nerd Font so does
 not contain the string "Nerd Font", even Comic Sans works. You can install a new
 font if you like but that is not necessary. The goal is to have the terminal emulator
-resolve icons for you using its fallback logic rather than using the icons that are
-part of the preferred Nerd Font.
+resolve icons for you using [font fallback](#font-fallback) rather than using the
+icons that are part of the preferred Nerd Font.
 
-#### CHFN Any
+#### Font Any Nerd
 
 Change terminal emulator font to any Nerd Font. Follow these [steps](#install-a-nerd-font)
 which fill install multiple variants of your chosen Nerd Font. When picking a variant
 choose any of them.
 
-#### CHFN New
+#### Font New Nerd
 
 Change terminal emulator font to a new Nerd Font. Follow these [steps](#install-a-nerd-font)
 but make sure the font you install is different from the one you are currently using.
 This is to make it likely that the new font will cover icons the previous one did
 not. When picking a variant choose any of them.
 
-#### CHFN Default
+#### Font Nerd Default
 
 Change terminal emulator font to a Default Nerd Font. Follow these [steps](#install-a-nerd-font)
 which fill install multiple variants of your chosen Nerd Font. When picking a variant
 make sure to select the font that ends with "Nerd Font".
 
-#### CHFN Mono
+#### Font Nerd Mono
 
 Change terminal emulator font to a Mono Nerd Font. Follow these [steps](#install-a-nerd-font)
 which fill install multiple variants of your chosen Nerd Font. When picking a variant
@@ -164,17 +166,17 @@ make sure to select the font that ends with "Nerd Font Mono".
 
 Some terminal emulators, particularly newer ones, have the ability to search through
 more than just your default font. If a particular icon is missing it will trigger
-fallback logic which will search through system fonts as well as fonts that come
-bundled with the terminal emulator by the author. This should prevent any icons from
-being missing, so if you encounter this let me know!
+[font fallback](#font-fallback) which will search through system fonts as well as
+fonts that come bundled with the terminal emulator by the author. This should prevent
+any icons from being missing, so if you encounter this let me know!
 
 #### Never Find
 
-If a terminal emulator does not support font fallback and you are not using a Nerd
-Font of some sort it is unexpected for any symbols to render in any way other than
-�, so if you encounter this let me know!
+If a terminal emulator does not support [font fallback](#font-fallback) and you are
+not using a Nerd Font of some sort it is unexpected any symbol renders in any way
+other than �, so if you encounter this let me know!
 
-#### Icon Size Limit
+#### Size Limit
 
 When Nerd Fonts are created from their Base Fonts the authors create multiple variants.
 We've talked about these before as Nerd and Nerd Mono. The difference between these
@@ -223,13 +225,16 @@ etc.) doesn't know what to do, so as a last resort will show you the �. At thi
 might have some questions, it's a good time to browse the [FAQs](#faqs) to see if
 they're covered before moving on.
 
-## Fonts and Fallback
+## Font Fallback
 
-How fonts are rendered by your terminal emulator depends on the 2 things you would
-expect, the font and the terminal emulator. This means the same font used by different
-terminal emulators will look different. Think of this as the font providing the raw
-data and the terminal emulator using the data to create an image. We'll cover these
-2 sides separately.
+WIP: WILL PROBABLY REWRITE
+
+How text is rendered by your terminal emulator depends on the 2 things you would
+expect, the font and the terminal emulator.
+
+This means the same font used by different terminal emulators will look different.
+Think of this as the font providing the raw data and the terminal emulator using
+the data to create an image. We'll cover these 2 sides separately.
 
 ### Fonts
 
