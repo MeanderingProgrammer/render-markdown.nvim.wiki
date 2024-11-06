@@ -18,21 +18,21 @@ I encourage you to checkout some of the other sections with more details.
 In order to use the table below you need to know 3 pieces of information:
 
 1. The terminal emulator you are using for neovim. Currently we support:
-  - [WezTerm](https://wezfurlong.org/wezterm/index.html)
-  - [kitty](https://sw.kovidgoyal.net/kitty/)
-  - [Alacritty](https://alacritty.org/)
-1. The type of Nerd Font you are using. Possible values are:
-  - Regular: This is if you're using a standard Nerd Font. This is true if the name
-    ends with "Nerd Font", for example "JetBrainsMono Nerd Font".
-  - Mono: Similar to above, but the monospaced symbol variant. This is true if the
-    name ends with "Nerd Font Mono", for example "JetBrainsMono Nerd Font Mono".
-    Notice the second "Mono", that is the important part.
-  - Non: This is the case if you're not not using any kind of Nerd Font, essentially
+    - [WezTerm](https://wezfurlong.org/wezterm/index.html)
+    - [kitty](https://sw.kovidgoyal.net/kitty/)
+    - [Alacritty](https://alacritty.org/)
+2. The type of Nerd Font you are using. Possible values are:
+    - Regular: This is if you're using a standard Nerd Font. This is true if the
+      name ends with "Nerd Font", for example "JetBrainsMono Nerd Font".
+    - Mono: Similar to above, but the monospaced symbol variant. This is true if
+      the name ends with "Nerd Font Mono", for example "JetBrainsMono Nerd Font Mono".
+      Notice the second "Mono", that is the important part.
+    - Non: This is the case if you're not not using any kind of Nerd Font, essentially
     true if no other option is, probably the case if you have not configured a font.
-1. What problem you are facing with the icons. Possible values are:
-  - Missing �: Icons are either clearly wrong or missing and being shown as a �.
-  - Too Small: Icons are rendered smaller than you would expect and are hard to see.
-  - Too Large: Icons are rendered larger than you would expect and look squished.
+3. What problem you are facing with the icons. Possible values are:
+    - Missing �: Icons are either clearly wrong or missing and being shown as a �.
+    - Too Small: Icons are rendered smaller than you want and are hard to see.
+    - Too Large: Icons are rendered larger than you want and look squished.
 
 If your specific problem is not covered by any of these please reach out!
 
