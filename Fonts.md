@@ -65,8 +65,6 @@ themselves.
 
 ## Solution
 
-### Fast
-
 Download a nerd font, a popular one is `JetBrainsMono Nerd Font` but any of them
 should work, pick the one you like. You can do this using:
 - [homebrew](https://formulae.brew.sh/cask/font-jetbrains-mono-nerd-font)
@@ -84,12 +82,24 @@ A Google for "<terminal emulator> font config" should get you there.
 If you like the results then you're done, woo! Feel free to try other nerd fonts
 and find what you like.
 
-If you don't like the result then unfortunately things get more complicated.
+If you don't like the result then unfortunately things get more complicated as
+it will require some [Deeper Understanding](#deeper-understanding).
 
-### Correct
+## Deeper Understanding
 
-This depends on both the font and the terminal emulator you're using since they all
-use different logic to do font rendering.
+How fonts are rendered by your terminal emulator depends on the 2 things you would
+expect, the font and the terminal emulator. This means the same font used by different
+terminal emulators will look different. Think of this as the font providing the raw
+data and the terminal emulator using the data to create an image. We'll cover these
+2 sides separately.
+
+### Fonts
+
+The fonts suggested in the previous step are commonly known as `patched nerd fonts`.
+
+TODO
+
+### Terminal Emulators
 
 TODO
 
