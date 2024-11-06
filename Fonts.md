@@ -8,8 +8,8 @@ please let me know!
 
 The goal here is to give someone relatively new to neovim / working in the terminal
 a decent background and concrete steps to get the kind of experience they want out
-of their editor. If you don't care for any background skip the next section and look
-over "What I need to do" / "Troubleshooting".
+of their editor. If you don't care for any [Background](#background) skip the next
+section and look over [What I need to do](#what-i-need-to-do) & [Troubleshooting](#troubleshooting).
 
 ## Background
 
