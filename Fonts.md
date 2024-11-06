@@ -317,6 +317,10 @@ themselves.
 
 ### Can I use different font sizes for different parts of the screen?
 
-No, this is just not possible in any terminal emulator. The grid base of all terminal
-emulators relies on fixed size cells. If you make a font larger it gets taller and
-wider meaning the cells become different sizes and you no longer have a grid.
+No, this is not possible in any terminal emulator that I am aware of. I'm not really
+sure where the fundamental limitation is. Terminals have been grids since their
+inception, but in theory this is not mandatory. Though I do not believe there are
+any ANSI sequences that exist that would allow text size information to be communicated
+to the terminal emulator. Maybe one day ANSI sequences will be added, terminals will
+be updated, and neovim will add support, or maybe there's more challenges involved,
+or maybe it's just not that important. In either case for now this doesn't exist.
