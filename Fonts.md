@@ -65,15 +65,21 @@ themselves.
 
 ## Solution
 
-Download a nerd font, a popular one is `JetBrainsMono Nerd Font` but any of them
-should work, pick the one you like. You can do this using:
+### 1) Download a Nerd Font
+
+A popular one is `JetBrainsMono Nerd Font` but any of them should work, pick the
+one you like. You can do this using:
 - [homebrew](https://formulae.brew.sh/cask/font-jetbrains-mono-nerd-font)
 - Your favorite package manager, instructions vary, please Google / LLM
 - [website](https://www.nerdfonts.com/font-downloads)
 
-Install the font, this varies depending on your OS and could involve moving the asset
-to a specific directory, running some command, or is already handled by your package
-manager like with `homebrew`. You just need the font to be visible, Google / LLM.
+### 2) Install the Font
+
+This varies depending on your OS and could involve moving the asset to a specific
+directory, running some command, or is already handled by your package manager like
+with `homebrew`. You just need the font to be visible, apply Google / LLM.
+
+### 3) Use the Font
 
 Set the font as your terminal emulator's font. How depends on the exact terminal
 emulator and could be under a settings panel or done through a configuration file.
