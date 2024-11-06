@@ -180,25 +180,21 @@ If you find this to not be the case and their is a way around this issue let me 
 
 ## Install a Nerd Font
 
-### 1) Download a Nerd Font
-
-A popular one is `JetBrainsMono Nerd Font` but any of them should work, pick the
-one you like. You can do this using:
-- [homebrew](https://formulae.brew.sh/cask/font-jetbrains-mono-nerd-font)
-- Your favorite package manager, instructions vary, please Google / LLM
-- [website](https://www.nerdfonts.com/font-downloads)
-
-### 2) Install the Font
-
-This depends on your OS and could involve moving a file to a specific directory,
-running some command, or is already handled by your package manager like with `homebrew`.
-You just need the font to be visible, Google / LLM should help here.
-
-### 3) Use the Font
-
-Set the font as your terminal emulator's font. How depends on the exact terminal
-emulator and could be under a settings panel or done through a configuration file.
-A search for "<terminal emulator> font config" should get you there.
+1. Download a Nerd Font: A popular one is `JetBrainsMono Nerd Font` but any of them
+   should work, pick the one you like. You can do this using:
+    - [homebrew](https://formulae.brew.sh/cask/font-jetbrains-mono-nerd-font)
+    - Your favorite package manager, instructions vary, please Google / LLM
+    - [website](https://www.nerdfonts.com/font-downloads)
+2. Install the Font: This depends on your OS and could involve moving a file to a
+   specific directory, running some command, or is already handled by your package
+   manager like with `homebrew`. You just need the font to be visible, Google / LLM
+   should help here.
+3. Use the Font: Set the font as your terminal emulator's font. How depends on the
+   terminal emulator and could be under a settings panel or done through a configuration
+   file. A search for "<terminal emulator> font config" should get you there.
+    - After installing the font you'll have multiple variants available, such as
+      `JetBrainsMono Nerd Font` and `JetBrainsMono Nerd Font Mono`. Make sure to
+      use the correct one if specified, otherwise the former is usually a safe choice.
 
 ## Background
 
