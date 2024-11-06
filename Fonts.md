@@ -42,8 +42,8 @@ Large links me to the [Change Font to Non Nerd](#change-font-to-non-nerd) sectio
 | Terminal  | Nerd Font | Icon Problem | Solution                                                           |
 | --------- | --------- | ------------ | ------------------------------------------------------------------ |
 | WezTerm   | Non       | Missing �    | ❓ [Should Always Find](#should-always-find)                       |
-|           |           | Too Small    | ✅ [Overflow Glyphs](#overflow-glyphs)                             |
-|           |           | Too Large    | ✅ [Underflow Glyphs](#underflow-glyphs)                           |
+|           |           | Too Small    | ✅ [WezTerm Glyphs](#wezterm-glyphs) Grow                          |
+|           |           | Too Large    | ✅ [WezTerm Glyphs](#wezterm-glyphs) Shrink                        |
 |           | Regular   | Missing �    | ❓ [Should Always Find](#should-always-find)                       |
 |           |           | Too Small    | ✅ [Change Font to Non Nerd](#change-font-to-non-nerd)             |
 |           |           | Too Large    | ✅ [Change Font to Non Nerd](#change-font-to-non-nerd)             |
@@ -77,9 +77,13 @@ Legend:
 
 ### Solutions
 
-#### Overflow Glyphs
+#### WezTerm Glyphs
 
-To allow icons to overflow their cells start by enabling [allow_square_glyphs_to_overflow_width](https://wezfurlong.org/wezterm/config/lua/config/allow_square_glyphs_to_overflow_width.html).
+There are 2 levers we can pull to grow or shrink icons.
+
+The first lever is through [allow_square_glyphs_to_overflow_width](https://wezfurlong.org/wezterm/config/lua/config/allow_square_glyphs_to_overflow_width.html).
+
+To grow icons you'll need to allow them to overflow their cells:
 
 ```lua
 config.allow_square_glyphs_to_overflow_width = 'WhenFollowedBySpace'
@@ -88,33 +92,24 @@ config.allow_square_glyphs_to_overflow_width = 'WhenFollowedBySpace'
 - This is the default value so this is more of a sanity check that you did not disable
   this, but you can also set it explicitly if you like.
 
-At this point you can check the size of the icons and see if you're happy with it.
-If you want to further increase the size you can setup a [font_with_fallback scale](https://wezfurlong.org/wezterm/config/lua/wezterm/font_with_fallback.html#manual-fallback-scaling).
-In the example below you can increase the `scale` value to whatever you like:
-
-```lua
-config.font = wezterm.font_with_fallback({
-    { family = '<your_current_font>' },
-    { family = 'Symbols Nerd Font Mono', scale = 1.10 },
-})
-```
-
-#### Underflow Glyphs
-
-To prevent icons from overflowing their cells start by disabling [allow_square_glyphs_to_overflow_width](https://wezfurlong.org/wezterm/config/lua/config/allow_square_glyphs_to_overflow_width.html).
+To shrink icons you'll need to prevent them from overflowing their cells:
 
 ```lua
 config.allow_square_glyphs_to_overflow_width = 'Never'
 ```
 
-At this point you can check the size of the icons and see if you're happy with it.
-If you want to further reduce the size you can setup a [font_with_fallback scale](https://wezfurlong.org/wezterm/config/lua/wezterm/font_with_fallback.html#manual-fallback-scaling).
-In the example below you can reduce the `scale` value to whatever you like:
+At this point you can update the config, save, and check the size of the icons to
+see if you're happy with it. If you are then nothing else is needed.
+
+Otherwise use the second lever through [font_with_fallback scale](https://wezfurlong.org/wezterm/config/lua/wezterm/font_with_fallback.html#manual-fallback-scaling).
+
+In the example below you can replace the `<scale>` placeholder with a value > 1
+(like 1.10) to grow icons or a value < 1 (like 0.90) to shrink icons.
 
 ```lua
 config.font = wezterm.font_with_fallback({
     { family = '<your_current_font>' },
-    { family = 'Symbols Nerd Font Mono', scale = 0.90 },
+    { family = 'Symbols Nerd Font Mono', scale = <scale> },
 })
 ```
 
@@ -220,43 +215,9 @@ letters, numbers, and the basic symbols you find on your keyboard. So your font,
 which likely only implements these basic characters was never a problem. Now you
 want to display complex glyphs / icons, leading to this problem. When your font doesn't
 implement a particular icon, your terminal emulator (WezTerm, kitty, Alacritty, iTerm2,
-etc.) doesn't know what to do, so as a last resort will show you the �. You might
-have some questions like:
-
-### Why doesn't my font have these icons?
-
-This is a very niche problem that most fonts don't need to solve. These missing icons
-are most likely what are referred to as [nerd font icons](https://www.nerdfonts.com/cheat-sheet),
-and there are over 10,000 of them.
-
-The idea of every font shipping with implementations for all these icons is crazy
-if you think about it. Who out there using Comic Sans in Word is trying to inline
-the GitHub logo as text? If font authors went through the trouble of making unique
-icons it would be an insane amount of work for a small portion of users. If they
-shared the same icons and kept the font part unique all fonts would get much bigger.
-Maybe not much of a problem now but still wasteful and extra effort.
-
-GUI applications do not come with the same set of limitations as a terminal. They
-can render an image no problem. Terminals on the other hand are a fixed size grid
-where we can paint some pixels in each cell. We've essentially taken some UTF-8 encodings
-and mapped them to icons using the power fonts.
-
-### But I didn't add any icons?
-
-Well maybe not directly, but the plugin you're using did. Somewhere in the code for
-the plugin you'll find the UTF-8 encoded character that represents the icon your
-font is missing.
-
-### Why do we need fancy icons, this is a terminal?
-
-You're technically correct, we do it for the aesthetic :P I'll add that icons, when
-used effectively, can give you a lot of information at a glance. With file trees
-for instance they will tell you what's a folder and the type of each file, once you
-know what you're looking at. It's likely a bit of both and it's totally reasonable
-to want things to look nice in an environment you spend hours a day in.
-
-The purist may disagree, and the purist is free to use something else or write it
-themselves.
+etc.) doesn't know what to do, so as a last resort will show you the �. At this point
+might have some questions, it's a good time to browse the [FAQs](#faqs) to see if
+they're covered before moving on.
 
 ## Fonts and Fallback
 
@@ -318,6 +279,41 @@ font is that, as far as I know, letting the terminal emulator handles this leads
 to more consistent behaviors, i.e. icons all being pulled from a single font.
 
 ## FAQs
+
+### Why doesn't my font have all the icons?
+
+This is a very niche problem that most fonts don't need to solve. These missing icons
+are most likely what are referred to as [nerd font icons](https://www.nerdfonts.com/cheat-sheet),
+and there are over 10,000 of them.
+
+The idea of every font shipping with implementations for all these icons is crazy
+if you think about it. Who out there using Comic Sans in Word is trying to inline
+the GitHub logo as text? If font authors went through the trouble of making unique
+icons it would be an insane amount of work for a small portion of users. If they
+shared the same icons and kept the font part unique all fonts would get much bigger.
+Maybe not much of a problem now but still wasteful and extra effort.
+
+GUI applications do not come with the same set of limitations as a terminal. They
+can render an image no problem. Terminals on the other hand are a fixed size grid
+where we can paint some pixels in each cell. We've essentially taken some UTF-8 encodings
+and mapped them to icons using the power fonts.
+
+### But I didn't add any icons?
+
+Well maybe not directly, but some plugin you're using did. Somewhere in the code
+for the plugin you'll find the UTF-8 encoded character that represents the icon your
+font is missing.
+
+### Why do we need fancy icons, this is a terminal?
+
+You're technically correct, we do it for the aesthetic :P I'll add that icons, when
+used effectively, can give you a lot of information at a glance. With file trees
+for instance they will tell you what's a folder and the type of each file, once you
+know what you're looking at. It's likely a bit of both and it's totally reasonable
+to want things to look nice in an environment you spend hours a day in.
+
+The purist may disagree, and the purist is free to use something else or write it
+themselves.
 
 ### Can I use different font sizes for different parts of the screen?
 
