@@ -35,7 +35,7 @@ are most likely what are referred to as [nerd font icons](https://www.nerdfonts.
 and there are over 10,000 of them.
 
 The idea of every font shipping with implementations for all these icons is crazy
-if you think about it. Who out there using Times New Roman in Word is trying to inline
+if you think about it. Who out there using Comic Sans in Word is trying to inline
 the GitHub logo as text? If font authors went through the trouble of making unique
 icons it would be an insane amount of work for a tiny portion of users. If they shared
 the same icons and kept the font part unique all fonts would grow many times in size.
@@ -109,9 +109,10 @@ a name like `JetBrainsMono Nerd Font`, this kind of naming convention is used fo
 most patched nerd fonts.
 
 You may come across information saying you should not use these fonts and they're
-"bad practice" or "harmful". This gets into throwing around opinions so feel free
-to ignore my stance, in general I would agree if you can avoid using them then you
-should, but also that is not always possible.
+"bad practice" or "harmful". These are opinions with some legitimate reasons behind
+them. My stance that you will need to read further to understand is that if you can
+avoid using a patched nerd font then you should not use one. However there are
+situations where there are no other options and they are the only solution.
 
 You may be wondering, well if these fonts are "bad" then what do I use, there doesn't
 even seem to be an alternative. This is where we get into the terminal emulator side.
@@ -131,14 +132,20 @@ how to render the icon. Available fonts can mean fonts on your system but also f
 that are bundled with the terminal emulator directly by the author. For these terminal
 emulators they will often come with a "symbols only" font which is essentially just
 the icons and non of the standard letters / numbers, instead those are provided by
-your preferred font, which can now be anything, including Times New Roman.
+your preferred font, which can now be anything, including Comic Sans. The behavior
+of the fallback will depend on the terminal emulator's implementation.
 
-This is the case for WezTerm, kitty, and potentially some others. It is not currently
-supported by Alacritty [issue](https://github.com/alacritty/alacritty/issues/957).
+| Terminal Emulator | Font Fallback | Issue  |
+| ----------------- | ------------- | ------ |
+| WezTerm           | ✅            | N/A    |
+| kitty             | ✅            | N/A    |
+| Alacritty         | ❌            | [#957](https://github.com/alacritty/alacritty/issues/957) |
+
 If you are using a supported terminal emulator then in theory you should never see
-a �. The only caution I give is if you move to one of these then you should avoid
-using a patched nerd font and instead use the base font directly and allow the fallback
-to handle symbols. The exact behavior of the fallback depends on the terminal emulator.
+a �. You should also avoid using a patched nerd font and instead use the base font
+directly and allow the fallback to handle symbols. The reason to not use a patched
+font is that, as far as I know, letting the terminal emulator handles this leads
+to more consistent behaviors, i.e. symbols all being pulled from a single font.
 
 ## Troubleshooting
 
@@ -150,4 +157,6 @@ TODO
 
 ### Can I use different font sizes for different parts?
 
-TODO
+No, this is just not possible in any terminal emulator. The grid base of all terminal
+emulators relies on fixed size cells. If you make a font larger it gets taller and
+wider meaning the cells become different sizes and you no longer have a grid.
