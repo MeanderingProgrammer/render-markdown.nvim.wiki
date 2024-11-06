@@ -11,7 +11,7 @@ of their editor. This document is focused entirely on working in the terminal, i
 you use a GUI then some information may still be helpful, but not as targeted.
 
 If you don't care for any [Background](#background) skip the next section and look
-over [What I need to do](#what-i-need-to-do) & [Troubleshooting](#troubleshooting).
+over [Solution](#solution) and if you run into problems checkout [Troubleshooting](#troubleshooting).
 
 ## Background
 
@@ -63,10 +63,38 @@ to want things to look nice in an environment you spend hours a day in.
 The purist may disagree, and the purist is free to use something else or write it
 themselves.
 
-## What I need to do
+## Solution
+
+### Fast
+
+Download a nerd font, a popular one is `JetBrainsMono Nerd Font` but any of them
+should work, pick the one you like. You can do this using:
+- [homebrew](https://formulae.brew.sh/cask/font-jetbrains-mono-nerd-font)
+- Your favorite package manager, instructions vary, please Google / LLM
+- [website](https://www.nerdfonts.com/font-downloads)
+
+Install the font, this varies depending on your OS and could involve moving the asset
+to a specific directory, running some command, or is already handled by your package
+manager like with `homebrew`. You just need the font to be visible, Google / LLM.
+
+Set the font as your terminal emulator's font. How depends on the exact terminal
+emulator and could be under a settings panel or done through a configuration file.
+A Google for "<terminal emulator> font config" should get you there.
+
+If you like the results then you're done, woo! Feel free to try other nerd fonts
+and find what you like.
+
+If you don't like the result then unfortunately things get more complicated.
+
+### Correct
+
+This depends on both the font and the terminal emulator you're using since they all
+use different logic to do font rendering.
 
 TODO
 
 ## Troubleshooting
+
+### I see icons, but they're the wrong size
 
 TODO
