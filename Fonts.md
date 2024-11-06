@@ -177,9 +177,7 @@ take advantage of when space allows. Nerd Mono on the other hand has single widt
 icons which makes the entire font (base + icons) monospaced.
 
 As a result if you're already using the Nerd variant you cannot get bigger icons.
-
 Similarly if you're using the Nerd Mono variant you cannot get smaller icons.
-
 If you find this to not be the case and their is a way around this let me know!
 
 ## Install a Nerd Font
