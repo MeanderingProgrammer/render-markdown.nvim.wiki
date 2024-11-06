@@ -132,27 +132,27 @@ the icons that are part of the preferred Nerd Font.
 #### Change Font to Any Nerd
 
 Follow these [steps](#install-a-nerd-font) which fill install multiple variants of
-your chosen Nerd Font. When you go to pick a variant for your terminal emulator choose
-any of them.
+your chosen Nerd Font. When picking a variant for your terminal emulator choose any
+of them.
 
 #### Change Font to New Nerd
 
 Follow these [steps](#install-a-nerd-font) but make sure the font you install is
 different from the one you are currently using. This is to make it likely that the
-new font will cover icons the previous one did not. When you go to pick a variant
-for your terminal emulator choose any of them.
+new font will cover icons the previous one did not. When picking a variant for your
+terminal emulator choose any of them.
 
 #### Change Font to Nerd Default
 
 Follow these [steps](#install-a-nerd-font) which fill install multiple variants of
-your chosen Nerd Font. When you go to pick a variant for your terminal emulator make
-sure you select the font that ends with "Nerd Font".
+your chosen Nerd Font. When picking a variant for your terminal emulator make sure
+to select the font that ends with "Nerd Font".
 
 #### Change Font to Nerd Mono
 
 Follow these [steps](#install-a-nerd-font) which fill install multiple variants of
-your chosen Nerd Font. When you go to pick a variant for your terminal emulator make
-sure you select the font that ends with "Nerd Font Mono".
+your chosen Nerd Font. When picking a variant for your terminal emulator make sure
+to select the font that ends with "Nerd Font Mono".
 
 #### Should Always Find
 
