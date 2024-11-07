@@ -385,7 +385,7 @@ special to get icons, they just kind of work. These bundled fonts typically incl
 
 - `SymbolsNerdFontMono`: the opposite of a "normal" font in that it only contains
   the niche icons and no standard letters / numbers
-- `Nerd Font Symbols`: support for all characters in most languages
+- `Noto Color Emoji`: support for emojis
 
 The specific bundled fonts and the behavior of the fallback will vary based on the
 terminal emulator's implementation. Below is an incomplete table of terminals that
