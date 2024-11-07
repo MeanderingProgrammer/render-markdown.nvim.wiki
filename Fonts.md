@@ -26,7 +26,7 @@ In order to use the tables below you need to know 3 pieces of information:
     - [kitty](https://sw.kovidgoyal.net/kitty/)
     - [Alacritty](https://alacritty.org/)
 3. The type of Font you are using. Possible values are:
-    - Nerd Default: This is if you're using a standard Nerd Font, meaning the name
+    - Nerd Normal: This is if you're using a standard Nerd Font, meaning the name
       ends with "Nerd Font". For example "JetBrainsMono Nerd Font".
     - Nerd Mono: Similar to above, but the monospaced symbol variant, meaning the
       name ends with "Nerd Font Mono". For example "JetBrainsMono Nerd Font Mono",
@@ -46,7 +46,7 @@ your problem. Examples:
 
 #### Missing �
 
-| Terminal / Font | Base                                  | Nerd Default                          | Nerd Mono                             |
+| Terminal / Font | Base                                  | Nerd Normal                           | Nerd Mono                             |
 | --------------- | ------------------------------------- | ------------------------------------- | ------------------------------------- |
 | WezTerm         | ❓ [Always Find](#always-find)        | ❓ [Always Find](#always-find)        | ❓ [Always Find](#always-find)        |
 | kitty           | ❓ [Always Find](#always-find)        | ❓ [Always Find](#always-find)        | ❓ [Always Find](#always-find)        |
@@ -60,11 +60,11 @@ Legend:
 
 #### Too Small
 
-| Terminal / Font | Base                                 | Nerd Default                  | Nerd Mono                                     |
-| --------------- | ------------------------------------ | ----------------------------- | --------------------------------------------- |
-| WezTerm         | ✅ [Wez Glyphs](#wez-glyphs) Grow    | ✅ [Font -> Base](#font-base) | ✅ [Font -> Base](#font-base)                 |
-| kitty           | ✅ [Symbol Map](#symbol-map) Default | ✅ [Font -> Base](#font-base) | ✅ [Font -> Base](#font-base)                 |
-| Alacritty       | ❓ [Never Find](#never-find)         | ❌ [Size Limit](#size-limit)  | ✅ [Font -> Nerd Default](#font-nerd-default) |
+| Terminal / Font | Base                                | Nerd Normal                   | Nerd Mono                                   |
+| --------------- | ----------------------------------- | ----------------------------- | ------------------------------------------- |
+| WezTerm         | ✅ [Wez Glyphs](#wez-glyphs) Grow   | ✅ [Font -> Base](#font-base) | ✅ [Font -> Base](#font-base)               |
+| kitty           | ✅ [Symbol Map](#symbol-map) Normal | ✅ [Font -> Base](#font-base) | ✅ [Font -> Base](#font-base)               |
+| Alacritty       | ❓ [Never Find](#never-find)        | ❌ [Size Limit](#size-limit)  | ✅ [Font -> Nerd Normal](#font-nerd-normal) |
 
 Legend:
 
@@ -74,7 +74,7 @@ Legend:
 
 #### Too Large
 
-| Terminal / Font | Base                                | Nerd Default                            | Nerd Mono                     |
+| Terminal / Font | Base                                | Nerd Normal                             | Nerd Mono                     |
 | --------------- | ----------------------------------- | --------------------------------------- | ----------------------------- |
 | WezTerm         | ✅ [Wez Glyphs](#wez-glyphs) Shrink | ✅ [Font -> Base](#font-base)           | ✅ [Font -> Base](#font-base) |
 | kitty           | ✅ [Symbol Map](#symbol-map) Mono   | ✅ [Font -> Base](#font-base)           | ✅ [Font -> Base](#font-base) |
@@ -127,7 +127,7 @@ config.font = wezterm.font_with_fallback({
 #### Symbol Map
 
 Set the font for the `symbol_map` described [here](https://sw.kovidgoyal.net/kitty/faq/#kitty-is-not-able-to-use-my-favorite-font)
-to either a Default Nerd Font or a Mono Nerd Font as specified.
+to either a Normal Nerd Font or a Mono Nerd Font as specified.
 
 #### Font Base
 
@@ -150,9 +150,9 @@ but make sure the font you install is different from the one you are currently u
 This is to make it likely that the new font will cover icons the previous one did
 not. When picking a variant choose any of them.
 
-#### Font Nerd Default
+#### Font Nerd Normal
 
-Change terminal emulator font to a Default Nerd Font. Follow these [steps](#install-a-nerd-font)
+Change terminal emulator font to a Normal Nerd Font. Follow these [steps](#install-a-nerd-font)
 which fill install multiple variants of your chosen Nerd Font. When picking a variant
 make sure to select the font that ends with "Nerd Font".
 
@@ -184,9 +184,12 @@ is that the Nerd variant has double width icons which some terminal emulators ca
 take advantage of when space allows. Nerd Mono on the other hand has single width
 icons which makes the entire font (base + icons) monospaced.
 
-As a result if you're already using the Nerd variant you cannot get bigger icons.
-Similarly if you're using the Nerd Mono variant you cannot get smaller icons.
-If you find this to not be the case and their is a way around this let me know!
+As a result if you're already using the Normal variant you cannot get bigger icons.
+Similarly if you're using the Mono variant you cannot get smaller icons. If you find
+this to not be the case and their is a way around this let me know!
+
+- I have found that for the `SymbolsNerdFont` this is the opposite and the Mono variant
+  is larger than the Normal variant, but this seems like an exception?
 
 ## Install a Nerd Font
 
@@ -216,7 +219,7 @@ new file tree from [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvi
 or take a look at your status line from [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
 or an awesome markdown renderer :) and you notice the dreaded �, what's going on?
 
-Well, like most people, up until now, you've only ever needed your terminal to display
+Well, like many people, up until now, you've only ever needed your terminal to display
 letters, numbers, and the basic symbols you find on your keyboard. So your font,
 which likely only implements these basic characters was never a problem. Now you
 want to display complex glyphs / icons, leading to this problem. When your font doesn't
@@ -227,53 +230,38 @@ they're covered before moving on.
 
 ## Font Fallback
 
-WIP: WILL PROBABLY REWRITE
-
 How text is rendered by your terminal emulator depends on the 2 things you would
-expect, the font and the terminal emulator.
+expect, the font and the terminal emulator itself. What text can be rendered depends
+on these same 2 things.
 
-This means the same font used by different terminal emulators will look different.
-Think of this as the font providing the raw data and the terminal emulator using
-the data to create an image. We'll cover these 2 sides separately.
+The burden of who needs to provide all the necessary icons results in 2 distinct
+approaches. If the font does the heavy lifting we end up with "Patched Nerd Fonts"
+and if the terminal emulator does we end up with font fallback. I'll briefly touch
+on the former and explain why it may still be your only viable option first.
 
-### Fonts
+Patched Nerd Fonts  are generated by taking some existing Base Font, like
+`JetBrains Mono`, and filling all the "gaps" with a set of common icons. This creates
+a new font with a name like `JetBrainsMono Nerd Font` which is managed and distributed
+completely separately from the Base Font. These also will typically come with different
+variants of the same font like a version with monospaced icons (by default icons
+are double width) named `JetBrainsMono Nerd Font Mono`.
 
-When we talk about fonts that includes many niche icons we're typically talking about
-"Patched Nerd Fonts".
-
-These fonts are generated by taking some existing Base Font, like `JetBrains Mono`,
-and filling all the "gaps" with a set of common icons. This creates a new font with
-a name like `JetBrainsMono Nerd Font`, this kind of naming convention is used for
-most Patched Nerd Fonts. These will typically come with different variants of the
-same font like a version with monospaced icons (by default the icons are wider) which
-will be called `JetBrainsMono Nerd Font Mono`.
+By offloading this effort to the font the terminal emulator can avoid any complexity
+in handling missing icons. Instead either the configured font has the icon and we
+use it or we fallback to a default and move on. This also avoid any merging and mangling
+of multiple fonts, glorious simplicity.
 
 You may come across information saying you should not use these fonts and they're
 "bad practice" or "harmful". These are opinions with some legitimate reasons behind
-them. My stance, that you will need to read further to understand, is that if you
-can avoid using a Patched Nerd Font then you should not use one. However, there are
-situations where there are no other options and they are the only solution.
+them. I would not go so far but if you are able to avoid using them then that will
+likely lead to a more consistent experience for you. However sometimes you just can't,
+and if there is no alternative, like a mandatory terminal emulator you need to use
+for work that doesn't implement font fallback then Patched Nerd Fonts are really
+your only option, and they're not even a bad one.
 
-You may be wondering, well if these fonts are "bad" then what do I use, there doesn't
-even seem to be an alternative. This is where we get into the terminal emulator side.
-
-### Terminal Emulators
-
-In the most basic case you set a font for your terminal emulator, it looks up some
-UTF-8 to get information on how to render a character and if it's missing then you
-get some default output like �. If this is the case for your terminal emulator then
-you need to use a Patched Nerd Font to get icons, there is no alternative.
-
-However many terminal emulators, especially more recent ones, can take advantage
-of multiple fonts using what is called font fallback. Essentially you set a preferred
-font, and if an icon is missing, rather than giving up, the terminal emulator will
-go through some process to look at other available fonts and find one that does know
-how to render the icon. Available fonts can mean fonts on your system but also fonts
-that are bundled with the terminal emulator directly by the author. For these terminal
-emulators they will often come with a "symbols only" font which is just the icons
-and none of the standard letters / numbers, instead those are provided by your preferred
-font, which can now be anything, including Comic Sans. How the fallback works depends
-on the terminal emulator's implementation.
+Now for the more complex alternative of terminal emulators that build out font fallback
+and as a result avoid the need for users to use Patched Nerd Fonts. Below is a table
+of those that implement the feature:
 
 | Terminal  | Font Fallback |
 | --------- | ------------- |
@@ -281,11 +269,25 @@ on the terminal emulator's implementation.
 | kitty     | ✅            |
 | Alacritty | ❌            |
 
-If you are using a supported terminal emulator then in theory you should never see
-a �. You should also avoid using Patched Nerd Fonts and instead use the Base Font
-directly and allow the fallback to handle symbols. The reason to not use a patched
-font is that, as far as I know, letting the terminal emulator handles this leads
-to more consistent behaviors, i.e. icons all being pulled from a single font.
+The way this works at a high level is fairly simple to understand. Sure, your main
+font may not have some icon, but maybe some other font on your system does. Better
+yet even if no font on your system does there's nothing stopping us from bundling
+fonts directly into the terminal emulator as a fallback in case all else fails.
+Now the complexity of joining glyphs from separate fonts and making it look cohesive
+is not trivial, but once the work is done you end up with an incredibly robust font
+rendering experience. Many such terminal emulators will bundle a "symbols only" font
+which is just the icons from nerd fonts without the standard letters / numbers, those
+are provided by your preferred font. This means you don't need wait for a Patched
+version of your favorite font to be created. Instead you can use any font you want,
+yes, including Comic Sans, and any missing symbols get filled in by the terminal
+emulator on the fly, awesome!
+
+How the fallback works will depend on the terminal emulator's implementation. If
+you are using a supported terminal emulator then in theory you should never see a
+� ever. It is highly recommended to avoid Patched Nerd Fonts when using these terminal
+emulators since the fallback only kicks in if your font is missing an icon. This
+will typically result in a more configurable and cohesive experience, especially
+if the terminal emulator gives you control of how the fallback works.
 
 ## FAQs
 
@@ -304,8 +306,8 @@ Maybe not much of a problem now but still wasteful and extra effort.
 
 GUI applications do not come with the same set of limitations as a terminal. They
 can render an image no problem. Terminals on the other hand are a fixed size grid
-where we can paint some pixels in each cell. We've essentially taken some UTF-8 encodings
-and mapped them to icons using the power fonts.
+where we can paint some pixels in each cell. We've essentially taken some UTF-8
+encodings and mapped them to icons using the power fonts.
 
 ### But I didn't add any icons?
 
