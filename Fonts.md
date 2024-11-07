@@ -17,15 +17,15 @@ This is an early version and will be updated based on feedback.
 
 In order to use the tables below you need to know 3 pieces of information:
 
-1. What problem you are facing with icons. Possible values are:
+1. What problem you are facing with icons:
     - Missing �: Icons are either clearly wrong or missing and being shown as a �.
     - Too Small: Icons are smaller than you want and are hard to see.
     - Too Large: Icons are larger than you want and look squished.
-2. The terminal emulator you are using for neovim. Currently we have info for:
+2. The terminal emulator you are using for neovim:
     - [WezTerm](https://wezfurlong.org/wezterm/index.html)
     - [kitty](https://sw.kovidgoyal.net/kitty/)
     - [Alacritty](https://alacritty.org/)
-3. The type of font you are using. Possible values are:
+3. The type of font you are using:
     - Nerd Normal: Standard Nerd Font, the name ends with "Nerd Font". For example
       "JetBrainsMono Nerd Font".
     - Nerd Mono: Monospaced symbol variant of a Nerd Font, the name ends with
