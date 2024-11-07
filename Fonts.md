@@ -89,6 +89,10 @@ on any changes you've made.
 
 #### Wez Glyphs
 
+<details>
+
+<summary>Show Details</summary>
+
 There are 2 levers we can pull to Grow or Shrink icons:
 
 1. Overflow
@@ -128,12 +132,24 @@ config.font = wezterm.font_with_fallback({
 })
 ```
 
+</details>
+
 #### Kitty Symbols
+
+<details>
+
+<summary>Show Details</summary>
 
 Set the font for the `symbol_map` described [here](https://sw.kovidgoyal.net/kitty/faq/#kitty-is-not-able-to-use-my-favorite-font)
 to either a Normal Nerd Font or a Mono Nerd Font as specified.
 
+</details>
+
 #### Font Base
+
+<details>
+
+<summary>Show Details</summary>
 
 Your situation:
 
@@ -156,7 +172,13 @@ more control over changing how icons are displayed as well.
 
 This will likely change how the icons look and could fix the problem on its own.
 
+</details>
+
 #### Font Nerd
+
+<details>
+
+<summary>Show Details</summary>
 
 Your situation:
 
@@ -175,7 +197,13 @@ Follow [these steps](#install-a-nerd-font) which will install multiple variants 
 your chosen Nerd Font. When picking a variant feel free to use any of them. Different
 variants will contain all the same icons but will be rendered differently.
 
+</details>
+
 #### Font Variant
+
+<details>
+
+<summary>Show Details</summary>
 
 Your situation:
 
@@ -197,7 +225,13 @@ so the fix is to swap the variant your terminal emulator is using.
 If your font did not come with the other variant for some reason, you'll
 need to find and download it, or try a new Nerd Font.
 
+</details>
+
 #### Always Find
+
+<details>
+
+<summary>Show Details</summary>
 
 Your situation:
 
@@ -209,7 +243,13 @@ This is unexpected since any icons not supported by your font should be handled 
 the fallback which searches through system and bundled fonts to see if any can render
 the icon. If you encounter this let me know!
 
+</details>
+
 #### Never Find
+
+<details>
+
+<summary>Show Details</summary>
 
 Your situation:
 
@@ -221,7 +261,13 @@ This is an unexpected situation since non Nerd Fonts should be missing all the n
 icons and result in some default being rendered, such as �. If you encounter this
 let me know!
 
+</details>
+
 #### Size Limit
+
+<details>
+
+<summary>Show Details</summary>
 
 When a Nerd Font is created from a Base Font the author typically creates multiple
 variants. We've labelled these as Nerd Normal and Nerd Mono, below is a comparison.
@@ -241,7 +287,13 @@ icons. If you find an exception or there is a way around this let me know!
 - I found that for `SymbolsNerdFont` this is not the case and the Mono variant is
   larger than the Normal variant, but this seems like an exception?
 
+</details>
+
 ## Install a Nerd Font
+
+<details>
+
+<summary>Show Steps</summary>
 
 1. Download a Nerd Font: A popular one is `JetBrainsMono Nerd Font` but any of them
    should work, pick the one you like. You can do this using:
@@ -258,6 +310,8 @@ icons. If you find an exception or there is a way around this let me know!
     - After installing the font you'll have multiple variants available, such as
       `JetBrainsMono Nerd Font` and `JetBrainsMono Nerd Font Mono`. Use the correct
       one if specified, otherwise the former is usually a safe choice.
+
+</details>
 
 ## Background
 
