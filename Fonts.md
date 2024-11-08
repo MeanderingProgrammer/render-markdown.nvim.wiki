@@ -11,6 +11,10 @@ If you just want to unblock yourself and already know all you want to about font
 and rendering then focus on the [Troubleshooting](#troubleshooting) section. Otherwise
 I encourage you to checkout some of the other sections as well.
 
+> [!NOTE]
+> I use the word terminal to mean terminal emulator, the latter is more correct but
+> also no one uses a terminal so the distinction seem unnecessary.
+
 This is an early version and will be updated based on feedback.
 
 ## Troubleshooting
@@ -21,18 +25,18 @@ In order to use the tables below you need to know 3 pieces of information:
     - Missing �: Icons are either clearly wrong or missing and being shown as a �.
     - Too Small: Icons are smaller than you want and are hard to see.
     - Too Large: Icons are larger than you want and look squished.
-2. The terminal emulator you are using for neovim:
+2. The terminal you are using:
     - [WezTerm](https://wezfurlong.org/wezterm/index.html)
     - [kitty](https://sw.kovidgoyal.net/kitty/)
     - [Alacritty](https://alacritty.org/)
-3. The type of font you are using:
+3. The type of font your terminal is using:
     - Nerd Normal: Standard Nerd Font, the name ends with "Nerd Font". For example
       "JetBrainsMono Nerd Font".
     - Nerd Mono: Monospaced symbol variant of a Nerd Font, the name ends with
       "Nerd Font Mono". For example "JetBrainsMono Nerd Font Mono". Notice the second
       "Mono", that is the important part.
     - Base: Any font that is not a Nerd Font. Probably the case if you have not configured
-      a font for your terminal emulator.
+      a font for your terminal.
 
 If your situation is not covered by these please reach out!
 
@@ -44,7 +48,7 @@ your problem and go from there. Examples:
 - Too Large + kitty     + Nerd Mono   = ✅ [Font -> Base](#font-base)
 
 This process can be iterative where after making a change you still do not like the
-output. Continue from the top each time but make sure to update your situation based
+output. Continue from the top each time and make sure to update your situation based
 on any changes you've made.
 
 ### Problems
@@ -153,22 +157,22 @@ to either a Normal Nerd Font or a Mono Nerd Font as specified.
 
 Your situation:
 
-- Terminal emulator: supports [Font Fallback](#font-fallback)
+- Terminal: does support [Font Fallback](#font-fallback)
 - Font: some Nerd Font
 - Problem: icons render but don't look great
 
-Using a Nerd Font when the terminal emulator supports fallback is unnecessary since
-the fallback should handle all icons without a Nerd Font. It is also discouraged,
-see [Patched Nerd Fonts](#patched-nerd-fonts).
+Using a Nerd Font when the terminal supports font fallback is unnecessary since the
+fallback should handle all icons without a Nerd Font. It is also discouraged, see
+[Patched Nerd Fonts](#patched-nerd-fonts).
 
 Before working on anything related to how icons look the first thing to do is change
-the terminal emulator font to any Base Font. This means any font so long as it is
-not a Nerd Font, give Comic Sans a try. You can install a new font if you want as
-long as it is not a Nerd Font. The name should not contain "Nerd Font".
+the terminal font to any Base Font. This means any font so long as it is not a Nerd
+Font, give Comic Sans a try. You can install a new font if you want as long as it
+is not a Nerd Font. The name should not contain "Nerd Font".
 
-The goal is to have the terminal emulator resolve icons for you using the fallback
-mechanism rather than using icons that are part of your main font. This will give
-more control over changing how icons are displayed as well.
+The goal is to have the terminal resolve icons for you using the fallback mechanism
+rather than using icons that are part of your main font. This will give more control
+over changing how icons are displayed as well.
 
 This will likely change how the icons look and could fix the problem on its own.
 
@@ -182,20 +186,31 @@ This will likely change how the icons look and could fix the problem on its own.
 
 Your situation:
 
-- Terminal emulator: does not support [Font Fallback](#font-fallback)
+- Terminal: does not support [Font Fallback](#font-fallback)
 - Font: N/A
 - Problem: icons are missing
 
 Missing icons mean that they are missing from the font you are using. The fix is
-to find a font that supports them and use that as your terminal emulator font.
+to find a font that supports them and set that as your terminal's font.
 
 If you're not using a Nerd Font then you'll need to start using one. If you're already
 using a Nerd Font then you'll need to try other ones since it is not the case that
-all Nerd Fonts contain all icons.
+all Nerd Fonts contain all icons. To install a Nerd Font:
 
-Follow [these steps](#install-a-nerd-font) which will install multiple variants of
-your chosen Nerd Font. When picking a variant feel free to use any of them. Different
-variants will contain all the same icons but will be rendered differently.
+1. Download a Nerd Font: A popular one is `JetBrainsMono Nerd Font` but any of them
+   should work, pick the one you like. You can do this using:
+    - [homebrew](https://formulae.brew.sh/cask/font-jetbrains-mono-nerd-font)
+    - Your favorite package manager, instructions vary, please Google / LLM
+    - [website](https://www.nerdfonts.com/font-downloads)
+2. Install the Nerd Font: This depends on your OS and could involve moving a file
+   to a directory, running some command, or is handled by your package manager like
+   with `homebrew`. You need the font to be visible, Google / LLM should help here.
+3. Set the Nerd Font in your Terminal: How to set the font depends on the terminal,
+   could be under a settings panel, or a configuration file. A search for "<terminal>
+   font config" should get you there.
+    - After installing the font you'll have multiple variants available, such as
+      `JetBrainsMono Nerd Font` and `JetBrainsMono Nerd Font Mono`. Any of these
+      is fine to use, try both, the former tends to be more common.
 
 </details>
 
@@ -207,7 +222,7 @@ variants will contain all the same icons but will be rendered differently.
 
 Your situation:
 
-- Terminal emulator: does not support [Font Fallback](#font-fallback)
+- Terminal: does not support [Font Fallback](#font-fallback)
 - Font: some Nerd Font
 - Problem: icon size
 
@@ -217,13 +232,13 @@ Different Nerd Font variants have different sized icons:
 - Mono: has smaller icons, example "JetBrainsMono Nerd Font Mono"
 
 It is likely when you installed your Nerd Font it came with both variants
-so the fix is to swap the variant your terminal emulator is using.
+so the fix is to swap the variant your terminal is using.
 
-- Normal -> Mono means your icons should get smaller
-- Mono -> Normal means your icons should get larger
+- Normal -> Mono: icons should get smaller
+- Mono -> Normal: icons should get larger
 
 If your font did not come with the other variant for some reason, you'll
-need to find and download it, or try a new Nerd Font.
+need to find and download it, or use a new Nerd Font.
 
 </details>
 
@@ -235,7 +250,7 @@ need to find and download it, or try a new Nerd Font.
 
 Your situation:
 
-- Terminal emulator: supports [Font Fallback](#font-fallback)
+- Terminal: does support [Font Fallback](#font-fallback)
 - Font: N/A
 - Problem: icons are missing
 
@@ -253,7 +268,7 @@ the icon. If you encounter this let me know!
 
 Your situation:
 
-- Terminal emulator: does not support [Font Fallback](#font-fallback)
+- Terminal: does not support [Font Fallback](#font-fallback)
 - Font: some Base Font
 - Problem: icons render but don't look great
 
@@ -278,7 +293,7 @@ variants. We've labelled these as Nerd Normal and Nerd Mono, below is a comparis
 | Icon Size   | Larger      | Smaller   |
 | Monospaced? | ❌          | ✅        |
 
-Some terminal emulators can use the larger icons from Nerd Normal when there is space.
+Some terminals can use the larger icons from Nerd Normal when there is space.
 
 A consequence of the above is that if you're using the Normal variant you cannot
 get bigger icons. Similarly if you're using the Mono variant you cannot get smaller
@@ -286,30 +301,6 @@ icons. If you find an exception or there is a way around this let me know!
 
 - I found that for `SymbolsNerdFont` this is not the case and the Mono variant is
   larger than the Normal variant, but this seems like an exception?
-
-</details>
-
-## Install a Nerd Font
-
-<details>
-
-<summary>Show Steps</summary>
-
-1. Download a Nerd Font: A popular one is `JetBrainsMono Nerd Font` but any of them
-   should work, pick the one you like. You can do this using:
-    - [homebrew](https://formulae.brew.sh/cask/font-jetbrains-mono-nerd-font)
-    - Your favorite package manager, instructions vary, please Google / LLM
-    - [website](https://www.nerdfonts.com/font-downloads)
-2. Install the Nerd Font: This depends on your OS and could involve moving a file
-   to a specific directory, running some command, or is already handled by your package
-   manager like with `homebrew`. You just need the font to be visible, Google / LLM
-   should help here.
-3. Use the Nerd Font: Set the font as your terminal emulator's font. How depends
-   on the terminal emulator, could be under a settings panel, or a configuration
-   file. A search for "<terminal emulator> font config" should get you there.
-    - After installing the font you'll have multiple variants available, such as
-      `JetBrainsMono Nerd Font` and `JetBrainsMono Nerd Font Mono`. Use the correct
-      one if specified, otherwise the former is usually a safe choice.
 
 </details>
 
@@ -325,10 +316,10 @@ Well, like many people, up until now you only needed your terminal to display le
 numbers, and basic symbols you find on your keyboard. So your font, which likely
 only implements these basic characters wasn't a problem. Now you want to display
 complex icons / glyphs which leads to this problem. When your font doesn't implement
-a particular icon your terminal emulator (WezTerm, kitty, Alacritty, iTerm2, etc.)
-won't know how to display it. As a last resort it will pickup some default icon that
-it can render, like �, and show that to you. At this point might have some questions,
-it's a good time to browse the [FAQs](#faqs) before moving on.
+a particular icon your terminal (WezTerm, kitty, Alacritty, iTerm2, etc.) won't know
+how to display it. As a last resort it will pickup some default icon that it can
+render, like �, and show that to you. At this point might have some questions, it's
+a good time to browse the [FAQs](#faqs) before moving on.
 
 ## Patched Nerd Fonts
 
@@ -341,18 +332,18 @@ variants [here](https://github.com/ryanoasis/nerd-fonts/discussions/969). You ca
 also create your own for any font using the patch script provided at the bottom of
 their [website](https://www.nerdfonts.com/).
 
-Having the font include all of the icons is convenient for terminal emulators since
-they can avoid doing anything clever like [Font Fallback](#font-fallback) which avoids
-a lot of complexity and effort. Instead user's configure a font and that font either
-has the icon or it doesn't.
+Having the font include all of the icons is convenient for terminals since they can
+avoid doing anything clever like [Font Fallback](#font-fallback) which avoids a lot
+of complexity and effort. Instead user's configure a font and that font either has
+the icon or it doesn't.
 
 While this is a convenient solution, if you can avoid using Patched Nerd Fonts it
-will generally lead to a better experience. You can avoid this if your terminal emulator
-supports a feature like font fallback, a way to resolve missing icons by using multiple
-fonts and putting them together. If your terminal emulator does not support such
-a feature and you do not want to or cannot change to one that does then Patched Nerd
-Fonts are really your only solution to getting icons. This is why they are important
-and will continue to be necessary, they are a good solution to a very real problem.
+will generally lead to a better experience. You can avoid this if your terminal supports
+a feature like font fallback, a way to resolve missing icons by using multiple fonts
+and putting them together. If your terminal does not support such a feature and you
+do not want to or cannot change to one that does then Patched Nerd Fonts are really
+your only solution to getting icons. This is why they are important and will continue
+to be necessary, they are a good solution to a very real problem.
 
 The reasons to avoid Patched Nerd Fonts when possible are:
 
@@ -367,29 +358,29 @@ The reasons to avoid Patched Nerd Fonts when possible are:
 
 ## Font Fallback
 
-Font fallback is a mechanism terminal emulators can build which allows them to use
-multiple fonts when rendering icons. The fonts can include all the ones installed
-on your system as well as ones bundled with the terminal emulator by the author.
+Font fallback is a mechanism terminals can build which allows them to use multiple
+fonts when rendering icons. The fonts can include all the ones installed on your
+system as well as ones bundled with the terminal by the author.
 
 The complexity of joining glyphs from separate fonts and making it look cohesive
-is not trivial and likely why not all terminal emulators support this. Once the work
-is done you end up with a robust and consistent font rendering experience.
+is not trivial and likely why not all terminals support this. Once the work is done
+you end up with a robust and consistent font rendering experience.
 
-When you configure a font for these terminal emulators all you're really doing is
-specifying one as the first to check. By doing this all the characters supported
-by that will be used with any gaps filled on the fly.
+When you configure a font for these terminals all you're really doing is specifying
+one as the first to check. By doing this all the characters supported by that will
+be used with any gaps filled on the fly.
 
-By bundling a few catch all fonts to handle icons these terminal emulators can avoid
-ever needing to display a default like � ever. This allows users to avoid doing anything
+By bundling a few catch all fonts to handle icons these terminals can avoid ever
+needing to display a default like � ever. This allows users to avoid doing anything
 special to get icons, they just kind of work. These bundled fonts typically include:
 
 - `SymbolsNerdFontMono`: the opposite of a "normal" font in that it only contains
   the niche icons and no standard letters / numbers
 - `Noto Color Emoji`: support for emojis
 
-The specific bundled fonts and the behavior of the fallback will vary based on the
-terminal emulator's implementation. Below is an incomplete table of terminals that
-do and do not implement this feature:
+The specific bundled fonts and the behavior of the fallback will depend on the terminal's
+implementation. Below is an incomplete table of terminals that do and do not implement
+this feature:
 
 | Terminal  | Font Fallback |
 | --------- | ------------- |
@@ -436,10 +427,10 @@ themselves.
 
 ### Can I use different font sizes for different parts of the screen?
 
-No, this is not possible in any terminal emulator that I am aware of. I'm not really
-sure where the fundamental limitation is. Terminals have been grids since their
-inception, but in theory this is not mandatory. Though I do not believe there are
-any ANSI sequences that exist that would allow text size information to be communicated
-to the terminal emulator. Maybe one day ANSI sequences will be added, terminals will
-be updated, and clients like neovim will add support, or maybe there's more challenges
-involved, or maybe it's not that important. In any case for now this doesn't exist.
+No, this is not possible in any terminal that I am aware of. I'm not really sure
+where the fundamental limitation is. Terminals have been grids since their inception,
+but in theory this is not mandatory. Though I do not believe there are any ANSI sequences
+that exist that would allow text size information to be communicated to the terminal.
+Maybe one day ANSI sequences will be added, terminals will be updated, and clients
+like neovim will add support, or maybe there's more challenges involved, or maybe
+it's not that important. In any case for now this doesn't exist.
