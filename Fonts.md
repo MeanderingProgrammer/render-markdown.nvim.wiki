@@ -379,8 +379,12 @@ special to get icons, they just kind of work. These bundled fonts typically incl
 - `Noto Color Emoji`: support for emojis
 
 The specific bundled fonts and the behavior of the fallback will depend on the terminal's
-implementation. Below is an incomplete table of terminals that do and do not implement
-this feature:
+implementation. There are some unique symbols that may require downloading additional
+fonts to your system like:
+
+- [FlogSymbols](https://github.com/rbong/flog-symbols)
+
+Below is an incomplete table of terminals that do and do not implement font fallback:
 
 | Terminal  | Font Fallback |
 | --------- | ------------- |
