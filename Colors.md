@@ -97,7 +97,9 @@ default configuration is something like:
 {
     'PluginAuthor/my-plugin.nvim',
     config = function() 
-        require('my-plugin').setup({ background = 'MyPluginBackground' })
+        require('my-plugin').setup({
+            background = 'MyPluginBackground',
+        })
     end,
 }
 ```
@@ -113,10 +115,10 @@ With this setup there are two ways to change the color:
 
 ### 1) Change Highlight Group Used
 
-This requires the plugin to expose the highlight group as an option you can set.
+This requires the plugin to expose the Highlight Group as an option you can set.
 If it does not then this option is not possible.
 
-You'll need to find or create a highlight group with the color that you want to use
+You'll need to find or create a Highlight Group with the color that you want to use
 instead, use the `:highlight` command to help you find one. It is good to note that
 if this is a common highlight group changing color schemes will change the color,
 which could be a good or bad thing, up to you.
@@ -127,7 +129,9 @@ From there update the configuration, lets say we chose `Visual`:
 {
     'PluginAuthor/my-plugin.nvim',
     config = function() 
-        require('my-plugin').setup({ background = 'Visual' })
+        require('my-plugin').setup({
+            background = 'Visual',
+        })
     end,
 }
 ```
