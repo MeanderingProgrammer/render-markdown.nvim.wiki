@@ -18,15 +18,17 @@ If you find anything inaccurate please let me know!
 ## Highlight Groups
 
 The first important topic to cover is how colors are defined. Rather than directly
-using RGB values like `#ff0000` for red and applying these to ranges of text the
-colors are abstracted behind what is called a Highlight Group, see `:h highlight-groups`.
+using hex values like `#ff0000` or names like `red` and applying these to ranges
+of text the colors are abstracted behind what is called a Highlight Group, see
+`:h highlight-groups`.
 
 A Highlight Group is a string that is mapped to a variety of display properties.
-These properties include the RGB for the foreground & background, as well as whether
-the text should be bold, italicized, etc., see `:h nvim_set_hl()` for a complete
-list of properties. Highlight Groups can also be linked to other Highlight Groups,
-which simply means use the value of this other one instead, this linking is really
-powerful and will be covered in more detail later.
+These properties include the hex codes / names for the foreground & background, as
+well as whether the text should be bold, italicized, etc., see `:h nvim_set_hl()`
+for a complete list of properties and `:h gui-colors` for an incomplete list of color
+names. Highlight Groups can also be linked to other Highlight Groups, which simply
+means use the value of this other one instead, this linking is really powerful and
+will be covered in more detail later.
 
 You can run the `:highlight` command to see all the Highlight Groups currently defined
 in neovim along with their values. These definitions will come largely from your
@@ -55,7 +57,7 @@ are used for everything else as well. Plugins need to use Highlight Groups to ad
 color to the UI, there is no other mechanism.
 
 Plugin authors will typically follow a practice of defining their own Highlight Groups
-for most things that have color. However they will not define the RGB values directly
+for most things that have color. However they will not define the hex values directly
 as the UI would effectively ignore your preferences and use the same coloring for
 everyone.
 
@@ -150,14 +152,15 @@ You also have several types of values you can set:
 
 #### 1) Hard Code
 
-This involves setting a concrete RGB value for the Highlight Group. This color will
-not change when the color scheme is changed.
+This involves setting a concrete hex value or color name for the Highlight Group.
+This color will not change when the color scheme is changed.
 
 ```lua
 {
     'PluginAuthor/my-plugin.nvim',
     config = function() 
         vim.api.nvim_set_hl(0, 'MyPluginBackground', { bg = '#ff0000' })
+        -- Or: vim.api.nvim_set_hl(0, 'MyPluginBackground', { bg = 'red' })
         require('my-plugin').setup({})
         -- Move here if default is not set
     end,
