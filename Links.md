@@ -23,6 +23,11 @@ Raw data being used:
 require('render-markdown').setup({
     link = {
         enabled = true,
+        footnote = {
+            superscript = true,
+            prefix = '',
+            suffix = '',
+        },
         image = '󰥶 ',
         email = '󰀓 ',
         hyperlink = '󰌹 ',
