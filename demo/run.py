@@ -303,11 +303,7 @@ def link_group() -> Group:
             ("link-icon", dict(link=dict(hyperlink="󰌷 "))),
             (
                 "python-icon",
-                {
-                    ("link", "custom", "python"): dict(
-                        pattern="%.py$", icon="󰌠 ", highlight="RenderMarkdownLink"
-                    )
-                },
+                {("link", "custom", "python"): dict(pattern="%.py$", icon="󰌠 ")},
             ),
         ],
     )

@@ -34,7 +34,13 @@ require('render-markdown').setup({
         highlight = 'RenderMarkdownLink',
         wiki = { icon = '󱗖 ', highlight = 'RenderMarkdownWikiLink' },
         custom = {
-            web = { pattern = '^http[s]?://', icon = '󰖟 ', highlight = 'RenderMarkdownLink' },
+            web = { pattern = '^http', icon = '󰖟 ' },
+            youtube = { pattern = 'youtube%.com', icon = '󰗃 ' },
+            github = { pattern = 'github%.com', icon = '󰊤 ' },
+            neovim = { pattern = 'neovim%.io', icon = ' ' },
+            stackoverflow = { pattern = 'stackoverflow%.com', icon = '󰓌 ' },
+            discord = { pattern = 'discord%.com', icon = '󰙯 ' },
+            reddit = { pattern = 'reddit%.com', icon = '󰑍 ' },
         },
     },
 })
@@ -78,7 +84,7 @@ require('render-markdown').setup({
 require('render-markdown').setup({
     link = {
         custom = {
-            python = { pattern = '%.py$', icon = '󰌠 ', highlight = 'RenderMarkdownLink' },
+            python = { pattern = '%.py$', icon = '󰌠 ' },
         },
     },
 })
