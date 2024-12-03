@@ -42,18 +42,18 @@ The default value is provided below:
 
 ```lua
 require('render-markdown').setup({
-    render_modes = { 'n', 'c' },
+    render_modes = { 'n', 'c', 't' },
 })
 ```
 
-This means that in `normal` and `command` modes you'll get a rendered view, and in
-other modes such as `insert` the marks added by the plugin will disappear. This behavior
-along with an alternative is shown below.
+This means that in `normal`, `command`, and `terminal` modes you'll get a rendered
+view, and in other modes such as `insert` the marks added by the plugin will disappear.
+This behavior along with an alternative is shown below.
 
-| Default Modes                   | All Modes               |
-| ------------------------------- | ----------------------- |
-| `render_modes = { 'n', 'c' }`   | `render_modes = true`   |
-| [[/media/default.gif\|Default]] | [[/media/all.gif\|All]] |
+| Default Modes                      | All Modes               |
+| ---------------------------------- | ----------------------- |
+| `render_modes = { 'n', 'c', 't' }` | `render_modes = true`   |
+| [[/media/default.gif\|Default]]    | [[/media/all.gif\|All]] |
 
 If you want to use a specific subset of all modes make sure to use the values specified
 in `:help mode()`. For example visual mode consists of 3 different types:
