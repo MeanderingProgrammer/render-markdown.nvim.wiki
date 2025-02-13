@@ -16,8 +16,10 @@ Raw data being used:
 require('render-markdown').setup({
     dash = {
         enabled = true,
+        render_modes = false,
         icon = '─',
         width = 'full',
+        left_margin = 0,
         highlight = 'RenderMarkdownDash',
     },
 })

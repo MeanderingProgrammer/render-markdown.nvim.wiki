@@ -24,9 +24,10 @@ Raw data being used:
 require('render-markdown').setup({
     heading = {
         enabled = true,
+        render_modes = false,
         sign = true,
-        position = 'overlay',
         icons = { '󰲡 ', '󰲣 ', '󰲥 ', '󰲧 ', '󰲩 ', '󰲫 ' },
+        position = 'overlay',
         signs = { '󰫎 ' },
         width = 'full',
         left_margin = 0,
@@ -54,6 +55,7 @@ require('render-markdown').setup({
             'RenderMarkdownH5',
             'RenderMarkdownH6',
         },
+        custom = {},
     },
 })
 ```

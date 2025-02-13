@@ -22,6 +22,7 @@ Another line paragraph.
 require('render-markdown').setup({
     paragraph = {
         enabled = true,
+        render_modes = false,
         left_margin = 0,
         min_width = 0,
     },

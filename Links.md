@@ -23,6 +23,7 @@ Raw data being used:
 require('render-markdown').setup({
     link = {
         enabled = true,
+        render_modes = false,
         footnote = {
             superscript = true,
             prefix = '',
@@ -35,12 +36,15 @@ require('render-markdown').setup({
         wiki = { icon = '󱗖 ', highlight = 'RenderMarkdownWikiLink' },
         custom = {
             web = { pattern = '^http', icon = '󰖟 ' },
-            youtube = { pattern = 'youtube%.com', icon = '󰗃 ' },
-            github = { pattern = 'github%.com', icon = '󰊤 ' },
-            neovim = { pattern = 'neovim%.io', icon = ' ' },
-            stackoverflow = { pattern = 'stackoverflow%.com', icon = '󰓌 ' },
             discord = { pattern = 'discord%.com', icon = '󰙯 ' },
+            github = { pattern = 'github%.com', icon = '󰊤 ' },
+            gitlab = { pattern = 'gitlab%.com', icon = '󰮠 ' },
+            google = { pattern = 'google%.com', icon = '󰊭 ' },
+            neovim = { pattern = 'neovim%.io', icon = ' ' },
             reddit = { pattern = 'reddit%.com', icon = '󰑍 ' },
+            stackoverflow = { pattern = 'stackoverflow%.com', icon = '󰓌 ' },
+            wikipedia = { pattern = 'wikipedia%.org', icon = '󰖬 ' },
+            youtube = { pattern = 'youtube%.com', icon = '󰗃 ' },
         },
     },
 })

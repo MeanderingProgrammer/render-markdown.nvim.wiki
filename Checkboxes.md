@@ -19,6 +19,7 @@ Raw data being used:
 require('render-markdown').setup({
     checkbox = {
         enabled = true,
+        render_modes = false,
         position = 'inline',
         unchecked = {
             icon = '󰄱 ',

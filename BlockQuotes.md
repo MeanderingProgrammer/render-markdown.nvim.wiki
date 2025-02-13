@@ -23,6 +23,7 @@ Raw data being used:
 require('render-markdown').setup({
     quote = {
         enabled = true,
+        render_modes = false,
         icon = '▋',
         repeat_linebreak = false,
         highlight = 'RenderMarkdownQuote',

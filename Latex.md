@@ -23,6 +23,7 @@ $$
 require('render-markdown').setup({
     latex = {
         enabled = true,
+        render_modes = false,
         converter = 'latex2text',
         highlight = 'RenderMarkdownMath',
         top_pad = 0,

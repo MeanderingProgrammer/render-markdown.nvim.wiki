@@ -43,6 +43,7 @@ More content
 require('render-markdown').setup({
     indent = {
         enabled = false,
+        render_modes = false,
         per_level = 2,
         skip_level = 1,
         skip_heading = false,

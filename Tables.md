@@ -20,6 +20,7 @@ Raw data being used:
 require('render-markdown').setup({
     pipe_table = {
         enabled = true,
+        render_modes = false,
         preset = 'none',
         style = 'full',
         cell = 'padded',

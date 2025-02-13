@@ -25,6 +25,7 @@ fn main() {
 require('render-markdown').setup({
     code = {
         enabled = true,
+        render_modes = false,
         sign = true,
         style = 'full',
         position = 'left',
@@ -40,8 +41,9 @@ require('render-markdown').setup({
         above = '▄',
         below = '▀',
         highlight = 'RenderMarkdownCode',
-        highlight_inline = 'RenderMarkdownCodeInline',
         highlight_language = nil,
+        inline_pad = 0,
+        highlight_inline = 'RenderMarkdownCodeInline',
     },
 })
 ```
