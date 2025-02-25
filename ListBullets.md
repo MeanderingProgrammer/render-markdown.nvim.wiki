@@ -2,7 +2,7 @@
 
 Raw data being used:
 
-```text
+````text
 # List
 
 - Nest 0 Item 1
@@ -13,7 +13,7 @@ Raw data being used:
         - Nest 4 Item 1
 - Nest 0 Item 2
   - Nest 1 Item 3
-```
+````
 
 ## Default
 
@@ -37,9 +37,9 @@ require('render-markdown').setup({
 })
 ```
 
-## Custom Icons
+## Icons
 
-[[/images/list/icons.png|Custom Icons]]
+[[/images/list/icons.png|Icons]]
 
 ```lua
 require('render-markdown').setup({
@@ -47,9 +47,9 @@ require('render-markdown').setup({
 })
 ```
 
-## Nested List
+## Nested
 
-[[/images/list/nested.png|Nested List]]
+[[/images/list/nested.png|Nested]]
 
 ```lua
 require('render-markdown').setup({

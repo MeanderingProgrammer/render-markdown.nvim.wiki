@@ -2,14 +2,14 @@
 
 Raw data being used:
 
-```text
+````text
 # Checkboxes
 
 - [ ] Unchecked
 - [x] Checked
 - [-] Todo
 - [~] Custom
-```
+````
 
 ## Default
 
@@ -38,9 +38,9 @@ require('render-markdown').setup({
 })
 ```
 
-## Custom Icons
+## Icons
 
-[[/images/checkboxes/icons.png|Custom Icons]]
+[[/images/checkboxes/icons.png|Icons]]
 
 ```lua
 require('render-markdown').setup({
@@ -52,33 +52,35 @@ require('render-markdown').setup({
 })
 ```
 
-## Custom State
+## State
 
-[[/images/checkboxes/state.png|Custom State]]
+[[/images/checkboxes/state.png|State]]
 
 ```lua
 require('render-markdown').setup({
     checkbox = {
         custom = {
-            important = { raw = '[~]', rendered = '󰓎 ', highlight = 'DiagnosticWarn' },
+            important = {
+                raw = '[~]',
+                rendered = '󰓎 ',
+                highlight = 'DiagnosticWarn',
+            },
         },
     },
 })
 ```
 
-## Scope Highlight
+## Scope
 
 [[/images/checkboxes/scope.png|Scope]]
 
 ```lua
 require('render-markdown').setup({
-    checkbox = {
-        checked = { scope_highlight = '@markup.strikethrough' },
-    },
+    checkbox = { checked = { scope_highlight = '@markup.strikethrough' } },
 })
 ```
 
-## Position Overlay
+## Overlay
 
 [[/images/checkboxes/overlay.png|Overlay]]
 

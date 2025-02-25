@@ -8,7 +8,7 @@ Set Padding 0
 
 # Setup
 Hide
-Type "nvim -u demo/minit.lua demo/FILENAME" Enter
+Type "nvim -u demo/minit.lua FILENAME" Enter
 Show
 
 Set TypingSpeed 0.1

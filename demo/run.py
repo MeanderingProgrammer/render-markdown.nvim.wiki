@@ -6,26 +6,75 @@ from typing import Any, Literal
 
 
 @dataclass(frozen=True)
+class Conf:
+    name: str
+    value: dict
+    info: list[str] = field(default_factory=list)
+
+    def lua(self, additional: dict) -> str:
+        config = {**additional, **self.value}
+        return Conf.to_lua(config, 0)
+
+    @staticmethod
+    def to_lua(value: Any, indent: int) -> str:
+        curr_indent = "    " * indent
+        next_indent = "    " * (indent + 1)
+        if isinstance(value, dict):
+            if len(value) == 0:
+                return "{}"
+            items: list[str] = []
+            for k, v in value.items():
+                if isinstance(k, str):
+                    k = (k,)
+                item = Conf.to_lua(v, indent + 1)
+                for i in range(len(k) - 1, -1, -1):
+                    item = f"{k[i]} = {item}"
+                    if i > 0:
+                        item = "{ " + item + " }"
+                items.append(f"{next_indent}{item}")
+            return "{\n" + ",\n".join(items) + f",\n{curr_indent}}}"
+        elif isinstance(value, list):
+            items: list[str] = []
+            for v in value:
+                items.append(Conf.to_lua(v, indent))
+            return "{ " + ", ".join(items) + " }"
+        elif isinstance(value, str):
+            return f"'{value}'"
+        elif isinstance(value, bool):
+            return "true" if value else "false"
+        elif isinstance(value, (int, float)):
+            return str(value)
+        else:
+            raise Exception(f"Unhandled type {type(value)}")
+
+
+@dataclass(frozen=True)
 class Group:
     name: str
     height: int
-    configs: list[tuple[str, dict]]
+    configs: list[Conf]
     wait: int = 250
     width: int = 900
     variant: Literal["image", "gif"] = "image"
     general_config: dict = field(default_factory=dict)
 
-    def run(self) -> None:
-        for name, config in self.configs:
-            self.demo(name, {**config, **self.general_config})
+    def demo_path(self) -> Path:
+        return Path(f"demo/_{self.name}.md")
 
-    def demo(self, name: str, config: dict) -> None:
-        output = None
+    def output_path(self, name: str) -> Path:
         if self.variant == "image":
-            output = Path(f"images/{self.name}/{name}.png")
+            return Path(f"images/{self.name}/{name}.png")
         elif self.variant == "gif":
-            output = Path(f"media/{name}.gif")
-        assert output is not None
+            return Path(f"media/{name}.gif")
+        else:
+            raise Exception(f"Unkown variant: {self.variant}")
+
+    def run(self) -> None:
+        for config in self.configs:
+            self.demo(config.name, config.lua(self.general_config))
+
+    def demo(self, name: str, config: str) -> None:
+        output = self.output_path(name)
 
         directory = output.parent
         if not directory.exists():
@@ -51,9 +100,9 @@ class Group:
             if file.exists():
                 file.unlink()
 
-    def minit_content(self, config: dict) -> str:
+    def minit_content(self, config: str) -> str:
         content = Path("demo/minit.format.lua").read_text()
-        content = content.replace("--CONFIG_HERE", lua(config))
+        content = content.replace("--CONFIG_HERE", config)
         return content
 
     def tape_content(self) -> str:
@@ -61,11 +110,15 @@ class Group:
         content = content.replace("WIDTH", str(self.width))
         content = content.replace("HEIGHT", str(self.height))
         content = content.replace("WAIT", str(self.wait))
-        content = content.replace("FILENAME", f"_{self.name}.md")
+        content = content.replace("FILENAME", str(self.demo_path()))
         return content
 
 
 def main(name: str) -> None:
+    get_group(name).run()
+
+
+def get_group(name: str) -> Group:
     groups: list[Group] = [
         main_group(),
         headings_group(),
@@ -87,7 +140,7 @@ def main(name: str) -> None:
         if group.name == name:
             run_groups.append(group)
     assert len(run_groups) == 1
-    run_groups[0].run()
+    return run_groups[0]
 
 
 def main_group() -> Group:
@@ -97,8 +150,8 @@ def main_group() -> Group:
         height=1000,
         variant="gif",
         configs=[
-            ("default", dict()),
-            ("all", dict(render_modes=True)),
+            Conf("default", dict()),
+            Conf("all", dict(render_modes=True)),
         ],
     )
 
@@ -108,13 +161,13 @@ def headings_group() -> Group:
         name="headings",
         height=500,
         configs=[
-            ("default", dict(heading=dict())),
-            ("no-sign", dict(heading=dict(sign=False))),
-            ("inline", dict(heading=dict(position="inline"))),
-            ("icons", dict(heading=dict(icons=["󰼏 ", "󰎨 "]))),
-            ("block", dict(heading=dict(width="block", left_pad=2, right_pad=4))),
-            ("block-min", dict(heading=dict(width="block", min_width=30))),
-            (
+            Conf("default", dict(heading=dict())),
+            Conf("no-sign", {("heading", "sign"): False}),
+            Conf("inline", {("heading", "position"): "inline"}),
+            Conf("icons", {("heading", "icons"): ["󰼏 ", "󰎨 "]}),
+            Conf("block", dict(heading=dict(width="block", left_pad=2, right_pad=4))),
+            Conf("block-min", dict(heading=dict(width="block", min_width=30))),
+            Conf(
                 "block-center",
                 dict(
                     heading=dict(
@@ -127,14 +180,17 @@ def headings_group() -> Group:
                     )
                 ),
             ),
-            (
+            Conf(
                 "width-level",
                 dict(
                     heading=dict(width=["full", "block", "full", "block"], min_width=30)
                 ),
             ),
-            ("border", dict(heading=dict(border=True))),
-            ("border-virtual", dict(heading=dict(border=True, border_virtual=True))),
+            Conf("border", {("heading", "border"): True}),
+            Conf(
+                "border-virtual",
+                dict(heading=dict(border=True, border_virtual=True)),
+            ),
         ],
     )
 
@@ -144,8 +200,8 @@ def checkboxes_group() -> Group:
         name="checkboxes",
         height=200,
         configs=[
-            ("default", dict(checkbox=dict())),
-            (
+            Conf("default", dict(checkbox=dict())),
+            Conf(
                 "icons",
                 dict(
                     checkbox={
@@ -155,19 +211,23 @@ def checkboxes_group() -> Group:
                     }
                 ),
             ),
-            (
+            Conf(
                 "state",
-                {
-                    ("checkbox", "custom", "important"): dict(
-                        raw="[~]", rendered="󰓎 ", highlight="DiagnosticWarn"
+                dict(
+                    checkbox=dict(
+                        custom=dict(
+                            important=dict(
+                                raw="[~]", rendered="󰓎 ", highlight="DiagnosticWarn"
+                            )
+                        )
                     )
-                },
+                ),
             ),
-            (
+            Conf(
                 "scope",
                 {("checkbox", "checked", "scope_highlight"): "@markup.strikethrough"},
             ),
-            ("overlay", dict(checkbox=dict(position="overlay"))),
+            Conf("overlay", dict(checkbox=dict(position="overlay"))),
         ],
     )
 
@@ -177,19 +237,19 @@ def code_group() -> Group:
         name="code",
         height=350,
         configs=[
-            ("default", dict(code=dict())),
-            ("no-sign", dict(code=dict(sign=False))),
-            ("normal", dict(code=dict(style="normal"))),
-            ("language", dict(code=dict(style="language"))),
-            ("block", dict(code=dict(width="block", left_pad=2, right_pad=4))),
-            ("block-min", dict(code=dict(width="block", min_width=45))),
-            (
+            Conf("default", dict(code=dict())),
+            Conf("no-sign", {("code", "sign"): False}),
+            Conf("normal", {("code", "style"): "normal"}),
+            Conf("language", {("code", "style"): "language"}),
+            Conf("block", dict(code=dict(width="block", left_pad=2, right_pad=4))),
+            Conf("block-min", dict(code=dict(width="block", min_width=45))),
+            Conf(
                 "block-min-left",
                 dict(
                     code=dict(width="block", min_width=45, left_pad=2, language_pad=2)
                 ),
             ),
-            (
+            Conf(
                 "block-center",
                 dict(
                     code=dict(
@@ -197,8 +257,11 @@ def code_group() -> Group:
                     )
                 ),
             ),
-            ("right", dict(code=dict(position="right", width="block", right_pad=10))),
-            ("thick", dict(code=dict(style="normal", border="thick"))),
+            Conf(
+                "right",
+                dict(code=dict(position="right", width="block", right_pad=10)),
+            ),
+            Conf("thick", dict(code=dict(style="normal", border="thick"))),
         ],
     )
 
@@ -208,19 +271,25 @@ def quote_group() -> Group:
         name="quote",
         height=400,
         configs=[
-            ("default", dict(quote=dict())),
-            ("icon", dict(quote=dict(icon="▯"))),
-            ("break-naive", dict(quote=dict(repeat_linebreak=True))),
-            (
+            Conf("default", dict(quote=dict())),
+            Conf("icon", {("quote", "icon"): "▯"}),
+            Conf("break-naive", {("quote", "repeat_linebreak"): True}),
+            Conf(
                 "break-works",
-                dict(
-                    quote=dict(repeat_linebreak=True),
-                    win_options=dict(
+                {
+                    ("quote", "repeat_linebreak"): True,
+                    "win_options": dict(
                         showbreak=dict(default="", rendered="  "),
                         breakindent=dict(default=False, rendered=True),
                         breakindentopt=dict(default="", rendered=""),
                     ),
-                ),
+                },
+                [
+                    "In the previous example you can see that while the line break has the quote marker",
+                    "the actual text is being cut off. This is due to all the settings that impact line",
+                    "break behavior. Rather than validating these we provide an example that works",
+                    "using the `win_options` field. There are many more ways to accomplish this.",
+                ],
             ),
         ],
     )
@@ -231,9 +300,9 @@ def dash_group() -> Group:
         name="dash",
         height=200,
         configs=[
-            ("default", dict(dash=dict())),
-            ("icon", dict(dash=dict(icon="█"))),
-            ("width", dict(dash=dict(width=15))),
+            Conf("default", dict(dash=dict())),
+            Conf("icon", {("dash", "icon"): "█"}),
+            Conf("width", {("dash", "width"): 15}),
         ],
     )
 
@@ -243,11 +312,11 @@ def list_group() -> Group:
         name="list",
         height=300,
         configs=[
-            ("default", dict(bullet=dict())),
-            ("icons", dict(bullet=dict(icons=["", ""]))),
-            ("nested", dict(bullet=dict(icons=[["󰫶 ", "󱂉 "]]))),
-            ("left-pad", dict(bullet=dict(left_pad=4))),
-            ("right-pad", dict(bullet=dict(right_pad=2))),
+            Conf("default", dict(bullet=dict())),
+            Conf("icons", {("bullet", "icons"): ["", ""]}),
+            Conf("nested", {("bullet", "icons"): [["󰫶 ", "󱂉 "]]}),
+            Conf("left-pad", {("bullet", "left_pad"): 4}),
+            Conf("right-pad", {("bullet", "right_pad"): 2}),
         ],
     )
 
@@ -257,9 +326,9 @@ def callout_group() -> Group:
         name="callout",
         height=300,
         configs=[
-            ("default", dict(callout=dict())),
-            ("override-text", dict(callout=dict(note=dict(rendered="󰅾 Notary")))),
-            ("override-quote", dict(callout=dict(note=dict(quote_icon="█")))),
+            Conf("default", dict(callout=dict())),
+            Conf("override-text", {("callout", "note", "rendered"): "󰅾 Notary"}),
+            Conf("override-quote", {("callout", "note", "quote_icon"): "█"}),
         ],
     )
 
@@ -269,13 +338,13 @@ def table_group() -> Group:
         name="table",
         height=300,
         configs=[
-            ("default", dict(pipe_table=dict())),
-            ("normal", dict(pipe_table=dict(style="normal"))),
-            ("min-width", dict(pipe_table=dict(min_width=12))),
-            ("round", dict(pipe_table=dict(preset="round"))),
-            ("double", dict(pipe_table=dict(preset="double"))),
-            ("heavy", dict(pipe_table=dict(preset="heavy"))),
-            (
+            Conf("default", dict(pipe_table=dict())),
+            Conf("normal", {("pipe_table", "style"): "normal"}),
+            Conf("min-width", {("pipe_table", "min_width"): 12}),
+            Conf("round", {("pipe_table", "preset"): "round"}),
+            Conf("double", {("pipe_table", "preset"): "double"}),
+            Conf("heavy", {("pipe_table", "preset"): "heavy"}),
+            Conf(
                 "custom",
                 dict(
                     pipe_table=dict(
@@ -283,12 +352,12 @@ def table_group() -> Group:
                     )
                 ),
             ),
-            ("indicator", dict(pipe_table=dict(alignment_indicator="┅"))),
-            ("cell-trimmed", dict(pipe_table=dict(cell="trimmed"))),
-            ("cell-raw", dict(pipe_table=dict(cell="raw"))),
-            ("cell-overlay", dict(pipe_table=dict(cell="overlay"))),
+            Conf("indicator", {("pipe_table", "alignment_indicator"): "┅"}),
+            Conf("cell-trimmed", {("pipe_table", "cell"): "trimmed"}),
+            Conf("cell-raw", {("pipe_table", "cell"): "raw"}),
+            Conf("cell-overlay", {("pipe_table", "cell"): "overlay"}),
         ],
-        general_config=dict(sign=dict(enabled=False)),
+        general_config={("sign", "enabled"): False},
     )
 
 
@@ -297,13 +366,13 @@ def link_group() -> Group:
         name="link",
         height=300,
         configs=[
-            ("default", dict(link=dict())),
-            ("image-icon", dict(link=dict(image="󰋵 "))),
-            ("email-icon", dict(link=dict(email=" "))),
-            ("link-icon", dict(link=dict(hyperlink="󰌷 "))),
-            (
+            Conf("default", dict(link=dict())),
+            Conf("image-icon", {("link", "image"): "󰋵 "}),
+            Conf("email-icon", {("link", "email"): " "}),
+            Conf("link-icon", {("link", "hyperlink"): "󰌷 "}),
+            Conf(
                 "python-icon",
-                {("link", "custom", "python"): dict(pattern="%.py$", icon="󰌠 ")},
+                dict(link=dict(custom=dict(python=dict(pattern="%.py$", icon="󰌠 ")))),
             ),
         ],
     )
@@ -314,9 +383,12 @@ def paragraphs_group() -> Group:
         name="paragraphs",
         height=300,
         configs=[
-            ("default", dict(paragraph=dict())),
-            ("center", dict(paragraph=dict(left_margin=0.5))),
-            ("center-min-width", dict(paragraph=dict(left_margin=0.5, min_width=30))),
+            Conf("default", dict(paragraph=dict())),
+            Conf("center", {("paragraph", "left_margin"): 0.5}),
+            Conf(
+                "center-min-width",
+                dict(paragraph=dict(left_margin=0.5, min_width=30)),
+            ),
         ],
     )
 
@@ -326,8 +398,8 @@ def sign_group() -> Group:
         name="sign",
         height=300,
         configs=[
-            ("default", dict(sign=dict())),
-            ("disabled", dict(sign=dict(enabled=False))),
+            Conf("default", dict(sign=dict())),
+            Conf("disabled", {("sign", "enabled"): False}),
         ],
     )
 
@@ -338,10 +410,10 @@ def latex_group() -> Group:
         height=500,
         wait=1000,
         configs=[
-            ("default", dict(latex=dict())),
-            ("padding-top", dict(latex=dict(top_pad=1))),
-            ("padding-bottom", dict(latex=dict(bottom_pad=1))),
-            ("disabled", dict(latex=dict(enabled=False))),
+            Conf("default", dict(latex=dict())),
+            Conf("padding-top", {("latex", "top_pad"): 1}),
+            Conf("padding-bottom", {("latex", "bottom_pad"): 1}),
+            Conf("disabled", {("latex", "enabled"): False}),
         ],
     )
 
@@ -351,51 +423,30 @@ def indent_group() -> Group:
         name="indent",
         height=900,
         configs=[
-            ("default", dict(indent=dict())),
-            ("enabled", dict(indent=dict(enabled=True), heading=dict(border=True))),
-            (
-                "skip-level",
-                dict(
-                    indent=dict(enabled=True, skip_level=0), heading=dict(border=True)
-                ),
+            Conf("default", dict(indent=dict())),
+            Conf(
+                "enabled",
+                {
+                    ("heading", "border"): True,
+                    ("indent", "enabled"): True,
+                },
             ),
-            (
+            Conf(
+                "skip-level",
+                {
+                    ("heading", "border"): True,
+                    "indent": dict(enabled=True, skip_level=0),
+                },
+            ),
+            Conf(
                 "skip-heading",
-                dict(
-                    indent=dict(enabled=True, skip_heading=True),
-                    heading=dict(border=True),
-                ),
+                {
+                    ("heading", "border"): True,
+                    "indent": dict(enabled=True, skip_heading=True),
+                },
             ),
         ],
     )
-
-
-def lua(value: Any) -> str:
-    if isinstance(value, dict):
-        items: list[str] = []
-        for k, v in value.items():
-            if isinstance(k, str):
-                k = (k,)
-            item = lua(v)
-            for i in range(len(k) - 1, -1, -1):
-                item = f"{k[i]} = {item}"
-                if i > 0:
-                    item = "{ " + item + " }"
-            items.append(item)
-        return "{ " + ", ".join(items) + " }"
-    elif isinstance(value, list):
-        items: list[str] = []
-        for v in value:
-            items.append(lua(v))
-        return "{ " + ", ".join(items) + " }"
-    elif isinstance(value, str):
-        return f'"{value}"'
-    elif isinstance(value, bool):
-        return "true" if value else "false"
-    elif isinstance(value, (int, float)):
-        return str(value)
-    else:
-        raise Exception(f"Unhandled type {type(value)}")
 
 
 if __name__ == "__main__":

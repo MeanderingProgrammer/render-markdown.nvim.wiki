@@ -2,7 +2,7 @@
 
 Raw data being used:
 
-```text
+````text
 # Heading 1
 
 ## Heading 2
@@ -14,7 +14,7 @@ Raw data being used:
 ##### Heading 5
 
 ###### Heading 6
-```
+````
 
 ## Default
 
@@ -60,7 +60,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Disable Sign
+## No Sign
 
 [[/images/headings/no-sign.png|No Sign]]
 
@@ -70,7 +70,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Position Inline
+## Inline
 
 [[/images/headings/inline.png|Inline]]
 
@@ -80,9 +80,9 @@ require('render-markdown').setup({
 })
 ```
 
-## Custom Icons
+## Icons
 
-[[/images/headings/icons.png|Custom Icons]]
+[[/images/headings/icons.png|Icons]]
 
 ```lua
 require('render-markdown').setup({
@@ -90,9 +90,9 @@ require('render-markdown').setup({
 })
 ```
 
-## Width Block Padding
+## Block
 
-[[/images/headings/block.png|Block Padding]]
+[[/images/headings/block.png|Block]]
 
 ```lua
 require('render-markdown').setup({
@@ -104,9 +104,9 @@ require('render-markdown').setup({
 })
 ```
 
-## Width Block Min Width
+## Block Min
 
-[[/images/headings/block-min.png|Block Min Width]]
+[[/images/headings/block-min.png|Block Min]]
 
 ```lua
 require('render-markdown').setup({
@@ -117,7 +117,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Width Block Center
+## Block Center
 
 [[/images/headings/block-center.png|Block Center]]
 
@@ -134,7 +134,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Width By Level
+## Width Level
 
 [[/images/headings/width-level.png|Width Level]]
 

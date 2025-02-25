@@ -2,7 +2,7 @@
 
 Raw data being used:
 
-```text
+````text
 # Table
 
 | `Left` | *Center* | Right  | Default |
@@ -10,7 +10,7 @@ Raw data being used:
 | `Code` | **Bold** | ~~Strike~~ |Item     |
 | Item   | [Link](/test) | Item   |  Item   |
 |       1| 2        | 3      | 4       |
-```
+````
 
 ## Default
 
@@ -40,7 +40,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Style Normal
+## Normal
 
 [[/images/table/normal.png|Normal]]
 
@@ -60,7 +60,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Round Border
+## Round
 
 [[/images/table/round.png|Round]]
 
@@ -70,7 +70,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Double Border
+## Double
 
 [[/images/table/double.png|Double]]
 
@@ -80,7 +80,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Heavy Border
+## Heavy
 
 [[/images/table/heavy.png|Heavy]]
 
@@ -90,7 +90,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Custom Border
+## Custom
 
 [[/images/table/custom.png|Custom]]
 
@@ -102,9 +102,9 @@ require('render-markdown').setup({
 })
 ```
 
-## Alignment Indicator
+## Indicator
 
-[[/images/table/indicator.png|Alignment Indicator]]
+[[/images/table/indicator.png|Indicator]]
 
 ```lua
 require('render-markdown').setup({

@@ -48,7 +48,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Disable Sign
+## No Sign
 
 [[/images/code/no-sign.png|No Sign]]
 
@@ -58,7 +58,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Style Normal
+## Normal
 
 [[/images/code/normal.png|Normal]]
 
@@ -68,19 +68,19 @@ require('render-markdown').setup({
 })
 ```
 
-## Style Language
+## Language
 
 [[/images/code/language.png|Language]]
 
 ```lua
 require('render-markdown').setup({
-    code = { sign = 'language' },
+    code = { style = 'language' },
 })
 ```
 
-## Width Block Padding
+## Block
 
-[[/images/code/block.png|Block Padding]]
+[[/images/code/block.png|Block]]
 
 ```lua
 require('render-markdown').setup({
@@ -92,9 +92,9 @@ require('render-markdown').setup({
 })
 ```
 
-## Width Block Min Width
+## Block Min
 
-[[/images/code/block-min.png|Block Min Width]]
+[[/images/code/block-min.png|Block Min]]
 
 ```lua
 require('render-markdown').setup({
@@ -105,9 +105,9 @@ require('render-markdown').setup({
 })
 ```
 
-## Width Block Min Width Left Padding
+## Block Min Left
 
-[[/images/code/block-min-left.png|Block Min Width Left Padding]]
+[[/images/code/block-min-left.png|Block Min Left]]
 
 ```lua
 require('render-markdown').setup({
@@ -120,7 +120,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Width Block Center
+## Block Center
 
 [[/images/code/block-center.png|Block Center]]
 
@@ -135,7 +135,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Position Right
+## Right
 
 [[/images/code/right.png|Right]]
 
@@ -149,7 +149,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Border Thick
+## Thick
 
 [[/images/code/thick.png|Thick]]
 

@@ -2,11 +2,11 @@
 
 Raw data being used:
 
-```text
+````text
 # Dashed Line
 
 ---
-```
+````
 
 ## Default
 
@@ -25,9 +25,9 @@ require('render-markdown').setup({
 })
 ```
 
-## Custom Icon
+## Icon
 
-[[/images/dash/icon.png|Custom Icon]]
+[[/images/dash/icon.png|Icon]]
 
 ```lua
 require('render-markdown').setup({
@@ -35,9 +35,9 @@ require('render-markdown').setup({
 })
 ```
 
-## Fixed Width
+## Width
 
-[[/images/dash/width.png|Fixed Width]]
+[[/images/dash/width.png|Width]]
 
 ```lua
 require('render-markdown').setup({

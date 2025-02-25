@@ -2,7 +2,7 @@
 
 Raw data being used:
 
-```text
+````text
 # Links
 
 - ![Image](test.png)
@@ -13,7 +13,7 @@ Raw data being used:
 - [[wikilink|Wikilink Alias]]
 - [Reference][example]
 - <user@test.com>
-```
+````
 
 ## Default
 
@@ -86,7 +86,7 @@ require('render-markdown').setup({
 })
 ```
 
-## Custom Python Icon
+## Python Icon
 
 [[/images/link/python-icon.png|Python Icon]]
 
@@ -94,7 +94,10 @@ require('render-markdown').setup({
 require('render-markdown').setup({
     link = {
         custom = {
-            python = { pattern = '%.py$', icon = '󰌠 ' },
+            python = {
+                pattern = '%.py$',
+                icon = '󰌠 ',
+            },
         },
     },
 })

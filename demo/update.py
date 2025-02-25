@@ -1,7 +1,8 @@
+import re
 from pathlib import Path
 
+import run
 import tree_sitter_lua
-import tree_sitter_markdown
 from tree_sitter import Language, Parser
 
 
@@ -10,23 +11,23 @@ def main() -> None:
     default_config = get_default_config(init_lua)
     default_config = remove_comments(default_config)
 
-    config_files: list[tuple[str, str]] = [
-        ("bullet", "ListBullets.md"),
-        ("callout", "Callouts.md"),
-        ("checkbox", "Checkboxes.md"),
-        ("code", "CodeBlocks.md"),
-        ("dash", "DashedLine.md"),
-        ("heading", "Headings.md"),
-        ("indent", "Indent.md"),
-        ("latex", "Latex.md"),
-        ("link", "Links.md"),
-        ("paragraph", "Paragraphs.md"),
-        ("pipe_table", "Tables.md"),
-        ("quote", "BlockQuotes.md"),
-        ("sign", "Signs.md"),
+    config_files: list[tuple[str, str, str]] = [
+        ("bullet", "ListBullets.md", "list"),
+        ("callout", "Callouts.md", "callout"),
+        ("checkbox", "Checkboxes.md", "checkboxes"),
+        ("code", "CodeBlocks.md", "code"),
+        ("dash", "DashedLine.md", "dash"),
+        ("heading", "Headings.md", "headings"),
+        ("indent", "Indent.md", "indent"),
+        ("latex", "Latex.md", "latex"),
+        ("link", "Links.md", "link"),
+        ("paragraph", "Paragraphs.md", "paragraphs"),
+        ("pipe_table", "Tables.md", "table"),
+        ("quote", "BlockQuotes.md", "quote"),
+        ("sign", "Signs.md", "sign"),
     ]
-    for name, file in config_files:
-        update_config(default_config, Path(file), name)
+    for name, file, group_name in config_files:
+        update(default_config, Path(file), name, group_name)
 
 
 def get_default_config(file: Path) -> str:
@@ -54,11 +55,42 @@ def remove_comments(config: str) -> str:
     return "\n".join(lines)
 
 
-def update_config(config: str, file: Path, name: str) -> None:
-    new = get_config(config, name)
-    new = f"require('render-markdown').setup({new})\n"
-    old = get_code_block(file)
-    text = file.read_text().replace(old, new)
+def update(default_config: str, file: Path, name: str, group_name: str) -> None:
+    group = run.get_group(group_name)
+
+    # Add space before capital letters
+    title = re.sub(r"([A-Z])", r" \1", file.stem).strip()
+    lines: list[str] = [
+        f"# {title}",
+        "",
+        "Raw data being used:",
+        "",
+        "````text",
+        group.demo_path().read_text().strip(),
+        "````",
+        "",
+    ]
+
+    for config in group.configs:
+        heading = " ".join(word.capitalize() for word in config.name.split("-"))
+        section: list[str] = [f"## {heading}", ""]
+
+        if len(config.info) > 0:
+            section.extend(config.info)
+            section.append("")
+
+        path = "/" + str(group.output_path(config.name))
+        section.extend([f"[[{path}|{heading}]]", ""])
+
+        lua = config.lua({})
+        if config.name == "default":
+            lua = get_config(default_config, name)
+        lua = f"require('render-markdown').setup({lua})"
+        section.extend(["```lua", lua, "```", ""])
+
+        lines.extend(section)
+
+    text = "\n".join(lines)
     file.write_text(text)
 
 
@@ -69,18 +101,9 @@ def get_config(config: str, name: str) -> str:
     return "\n".join(["{"] + lines[start : end + 1] + ["}"])
 
 
-def get_code_block(file: Path) -> str:
-    query = "(code_fence_content) @content"
-    code_blocks = ts_query(file, query, "content")
-    assert len(code_blocks) >= 2, f"Expected >= 2, Found {len(code_blocks)}"
-    return code_blocks[1]
-
-
 def ts_query(file: Path, query: str, target: str) -> list[str]:
-    tree_sitter = {
-        ".lua": tree_sitter_lua,
-        ".md": tree_sitter_markdown,
-    }[file.suffix]
+    assert file.suffix == ".lua"
+    tree_sitter = tree_sitter_lua
 
     language = Language(tree_sitter.language())
     tree = Parser(language).parse(file.read_text().encode())
