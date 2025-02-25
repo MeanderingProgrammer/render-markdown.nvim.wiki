@@ -33,7 +33,13 @@ require('render-markdown').setup({
         email = '󰀓 ',
         hyperlink = '󰌹 ',
         highlight = 'RenderMarkdownLink',
-        wiki = { icon = '󱗖 ', highlight = 'RenderMarkdownWikiLink' },
+        wiki = {
+            icon = '󱗖 ',
+            body = function()
+                return nil
+            end,
+            highlight = 'RenderMarkdownWikiLink',
+        },
         custom = {
             web = { pattern = '^http', icon = '󰖟 ' },
             discord = { pattern = 'discord%.com', icon = '󰙯 ' },

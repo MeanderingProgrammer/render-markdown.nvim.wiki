@@ -26,6 +26,7 @@ require('render-markdown').setup({
         render_modes = false,
         converter = 'latex2text',
         highlight = 'RenderMarkdownMath',
+        position = 'above',
         top_pad = 0,
         bottom_pad = 0,
     },
