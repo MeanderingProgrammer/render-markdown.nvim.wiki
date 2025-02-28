@@ -438,3 +438,7 @@ that exist that would allow text size information to be communicated to the term
 Maybe one day ANSI sequences will be added, terminals will be updated, and clients
 like neovim will add support, or maybe there's more challenges involved, or maybe
 it's not that important. In any case for now this doesn't exist.
+
+> [!NOTE]
+> Kitty might soon add support for this, very cool!
+> https://github.com/kovidgoyal/kitty/issues/8226
