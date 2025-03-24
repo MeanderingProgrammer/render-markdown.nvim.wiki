@@ -227,7 +227,6 @@ def checkboxes_group() -> Group:
                 "scope",
                 {("checkbox", "checked", "scope_highlight"): "@markup.strikethrough"},
             ),
-            Conf("overlay", dict(checkbox=dict(position="overlay"))),
         ],
     )
 

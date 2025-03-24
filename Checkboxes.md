@@ -20,7 +20,7 @@ require('render-markdown').setup({
     checkbox = {
         enabled = true,
         render_modes = false,
-        position = 'inline',
+        right_pad = 1,
         unchecked = {
             icon = '󰄱 ',
             highlight = 'RenderMarkdownUnchecked',
@@ -77,17 +77,5 @@ require('render-markdown').setup({
 ```lua
 require('render-markdown').setup({
     checkbox = { checked = { scope_highlight = '@markup.strikethrough' } },
-})
-```
-
-## Overlay
-
-[[/images/checkboxes/overlay.png|Overlay]]
-
-```lua
-require('render-markdown').setup({
-    checkbox = {
-        position = 'overlay',
-    },
 })
 ```
