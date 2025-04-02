@@ -25,6 +25,8 @@ require('render-markdown').setup({
     heading = {
         enabled = true,
         render_modes = false,
+        atx = true,
+        setext = true,
         sign = true,
         icons = { '󰲡 ', '󰲣 ', '󰲥 ', '󰲧 ', '󰲩 ', '󰲫 ' },
         position = 'overlay',
