@@ -41,6 +41,8 @@ require('render-markdown').setup({
         border = 'hide',
         above = '▄',
         below = '▀',
+        inline_left = '',
+        inline_right = '',
         inline_pad = 0,
         highlight = 'RenderMarkdownCode',
         highlight_language = nil,

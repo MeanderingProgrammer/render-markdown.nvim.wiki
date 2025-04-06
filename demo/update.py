@@ -7,8 +7,8 @@ from tree_sitter import Language, Parser
 
 
 def main() -> None:
-    init_lua = Path("../render-markdown.nvim").joinpath("lua/render-markdown/init.lua")
-    default_config = get_default_config(init_lua)
+    init = Path("../render-markdown.nvim").joinpath("lua/render-markdown/init.lua")
+    default_config = get_default(init)
     default_config = remove_comments(default_config)
 
     config_files: list[tuple[str, str, str]] = [
@@ -30,17 +30,14 @@ def main() -> None:
         update(default_config, Path(file), name, group_name)
 
 
-def get_default_config(file: Path) -> str:
+def get_default(file: Path) -> str:
     query = """
-        (assignment_statement
-            (variable_list
-                name: (dot_index_expression
-                    field: (identifier) @name
-                    (#eq? @name "default_config")
-                )
-            )
-            (expression_list value: (table_constructor)) @value
-        )
+    (assignment_statement
+        (variable_list
+            name: (dot_index_expression
+                field: (identifier) @name
+                (#eq? @name "default")))
+        (expression_list value: (table_constructor)) @value)
     """
     default_configs = ts_query(file, query, "value")
     assert len(default_configs) == 1
