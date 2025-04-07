@@ -1,5 +1,5 @@
+import argparse
 import subprocess
-from argparse import ArgumentParser
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
@@ -449,7 +449,7 @@ def indent_group() -> Group:
 
 
 if __name__ == "__main__":
-    parser = ArgumentParser(description="Run demo for specific component")
+    parser = argparse.ArgumentParser(description="Run demo for specific component")
     parser.add_argument("name", type=str)
     args = parser.parse_args()
     main(args.name)
