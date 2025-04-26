@@ -26,7 +26,14 @@ require('render-markdown').setup({
         render_modes = false,
         icon = '▋',
         repeat_linebreak = false,
-        highlight = 'RenderMarkdownQuote',
+        highlight = {
+            'RenderMarkdownQuote1',
+            'RenderMarkdownQuote2',
+            'RenderMarkdownQuote3',
+            'RenderMarkdownQuote4',
+            'RenderMarkdownQuote5',
+            'RenderMarkdownQuote6',
+        },
     },
 })
 ```
