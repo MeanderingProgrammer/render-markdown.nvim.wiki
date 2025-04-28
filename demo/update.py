@@ -1,5 +1,6 @@
 import re
 from pathlib import Path
+from textwrap import indent
 
 import run
 import tree_sitter_lua
@@ -7,10 +8,6 @@ from tree_sitter import Language, Parser
 
 
 def main() -> None:
-    init = Path("../render-markdown.nvim").joinpath("lua/render-markdown/init.lua")
-    default_config = get_default(init)
-    default_config = remove_comments(default_config)
-
     config_files: list[tuple[str, str, str]] = [
         ("bullet", "ListBullets.md", "list"),
         ("callout", "Callouts.md", "callout"),
@@ -27,34 +24,11 @@ def main() -> None:
         ("sign", "Signs.md", "sign"),
     ]
     for name, file, group_name in config_files:
-        update(default_config, Path(file), name, group_name)
+        group = run.get_group(group_name)
+        update(name, Path(file), group)
 
 
-def get_default(file: Path) -> str:
-    query = """
-    (assignment_statement
-        (variable_list
-            name: (dot_index_expression
-                field: (identifier) @name
-                (#eq? @name "default")))
-        (expression_list value: (table_constructor)) @value)
-    """
-    default_configs = ts_query(file, query, "value")
-    assert len(default_configs) == 1
-    return default_configs[0]
-
-
-def remove_comments(config: str) -> str:
-    lines: list[str] = []
-    for line in config.splitlines():
-        if "--" not in line:
-            lines.append(line)
-    return "\n".join(lines)
-
-
-def update(default_config: str, file: Path, name: str, group_name: str) -> None:
-    group = run.get_group(group_name)
-
+def update(name: str, file: Path, group: run.Group) -> None:
     # Add space before capital letters
     title = re.sub(r"([A-Z])", r" \1", file.stem).strip()
     lines: list[str] = [
@@ -81,7 +55,7 @@ def update(default_config: str, file: Path, name: str, group_name: str) -> None:
 
         lua = config.lua({})
         if config.name == "default":
-            lua = get_config(default_config, name)
+            lua = get_default(name)
         lua = f"require('render-markdown').setup({lua})"
         section.extend(["```lua", lua, "```", ""])
 
@@ -91,11 +65,31 @@ def update(default_config: str, file: Path, name: str, group_name: str) -> None:
     file.write_text(text)
 
 
-def get_config(config: str, name: str) -> str:
-    lines: list[str] = config.splitlines()
-    start: int = lines.index(f"    {name} = {{")
-    end: int = lines.index("    },", start)
-    return "\n".join(["{"] + lines[start : end + 1] + ["}"])
+def get_default(name: str) -> str:
+    file = Path("../render-markdown.nvim")
+    file = file.joinpath(f"lua/render-markdown/config/{name}.lua")
+    query = """
+    (assignment_statement
+        (variable_list
+            name: (dot_index_expression
+                field: (identifier) @name
+                (#eq? @name "default")))
+        (expression_list value: (table_constructor)) @value)
+    """
+    configs = ts_query(file, query, "value")
+    assert len(configs) == 1
+    config = configs[0]
+    config = indent(f"{name} = {config}", "    ")
+    config = f"{{\n{config},\n}}"
+    return remove_comments(config)
+
+
+def remove_comments(config: str) -> str:
+    lines: list[str] = []
+    for line in config.splitlines():
+        if len(line) > 0 and "--" not in line:
+            lines.append(line)
+    return "\n".join(lines)
 
 
 def ts_query(file: Path, query: str, target: str) -> list[str]:
