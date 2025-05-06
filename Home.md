@@ -77,11 +77,11 @@ The default value is provided below:
 require('render-markdown').setup({
     anti_conceal = {
         enabled = true,
-        -- Which elements to always show, ignoring anti conceal behavior. Values can either be booleans
-        -- to fix the behavior or string lists representing modes where anti conceal behavior will be
-        -- ignored. Possible keys are:
-        --  head_icon, head_background, head_border, code_language, code_background, code_border
-        --  dash, bullet, check_icon, check_scope, quote, table_border, callout, link, sign
+        -- Which elements to always show, ignoring anti conceal behavior. Values can either be
+        -- booleans to fix the behavior or string lists representing modes where anti conceal
+        -- behavior will be ignored. Valid values are:
+        --   head_icon, head_background, head_border, code_language, code_background, code_border,
+        --   dash, bullet, check_icon, check_scope, quote, table_border, callout, link, sign
         ignore = {
             code_background = true,
             sign = true,
@@ -169,6 +169,28 @@ require('render-markdown').setup({
 })
 ```
 
+### Treesitter Patterns
+
+This allows the plugin to disable treesitter highlights in your configuration (likely
+provided by nvim-treesitter), without completely overriding them. This is needed
+to disable the `conceal_lines` directive added around code blocks which prevents
+us from adding the language icon. We check both the id and the name of the directive
+so we can be confident we're disabling the correct thing.
+
+The default value is provided below:
+
+```lua
+require('render-markdown').setup({
+    markdown = {
+        disable = true,
+        directives = {
+            { id = 17, name = 'conceal_lines' },
+            { id = 18, name = 'conceal_lines' },
+        },
+    },
+})
+```
+
 ### Callbacks
 
 These can be used to trigger custom events at different points of the rendering lifecycle.
@@ -179,18 +201,21 @@ The default value is provided below:
 require('render-markdown').setup({
     on = {
         attach = function() end,
+        initial = function() end,
+        render = function() end,
+        clear = function() end,
     },
 })
 ```
 
 ### Max File Size
 
-The maximum file size that this plugin will attempt to render in megabytes. This plugin
-only does rendering for what is visible within the viewport so the size of the file
-does not directly impact its performance. However large files in general are laggy
-enough hence this feature. The size is only checked once when the file is opened
-and not after every update, so a file that grows larger than this in the process
-of editing will continue to be rendered.
+The maximum file size that this plugin will attempt to render in megabytes. This
+plugin only does rendering for what is visible within the viewport so the size of
+the file does not directly impact its performance. However large files in general
+are laggy enough hence this feature. The size is only checked once when the file
+is opened and not after every update, so a file that grows larger than this in the
+process of editing will continue to be rendered.
 
 The default value is provided below:
 
@@ -233,14 +258,8 @@ The default value is provided below:
 ```lua
 require('render-markdown').setup({
     win_options = {
-        conceallevel = {
-            default = vim.api.nvim_get_option_value('conceallevel', {}),
-            rendered = 3,
-        },
-        concealcursor = {
-            default = vim.api.nvim_get_option_value('concealcursor', {}),
-            rendered = '',
-        },
+        conceallevel = { default = vim.o.conceallevel, rendered = 3 },
+        concealcursor = { default = vim.o.concealcursor, rendered = '' },
     },
 })
 ```
@@ -256,8 +275,10 @@ The default value is provided below:
 ```lua
 require('render-markdown').setup({
     overrides = {
+        buflisted = {},
         buftype = {
             nofile = {
+                render_modes = true,
                 padding = { highlight = 'NormalFloat' },
                 sign = { enabled = false },
             },
