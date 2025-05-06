@@ -24,6 +24,7 @@ require('render-markdown').setup({
         enabled = true,
         render_modes = false,
         left_margin = 0,
+        indent = 0,
         min_width = 0,
     },
 })

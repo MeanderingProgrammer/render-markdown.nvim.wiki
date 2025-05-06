@@ -28,7 +28,7 @@ require('render-markdown').setup({
         ordered_icons = function(ctx)
             local value = vim.trim(ctx.value)
             local index = tonumber(value:sub(1, #value - 1))
-            return string.format('%d.', index > 1 and index or ctx.index)
+            return ('%d.'):format(index > 1 and index or ctx.index)
         end,
         left_pad = 0,
         right_pad = 0,
