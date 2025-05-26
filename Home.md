@@ -116,7 +116,7 @@ For a more in depth look at individual components visit the associated page.
 ### Presets
 
 These allow you to set many different non default options with a single value. You
-can view the values for these [here](https://github.com/MeanderingProgrammer/render-markdown.nvim/blob/main/lua/render-markdown/presets.lua).
+can view the values for these [here](https://github.com/MeanderingProgrammer/render-markdown.nvim/blob/main/lua/render-markdown/lib/presets.lua).
 
 The default value is provided below:
 
