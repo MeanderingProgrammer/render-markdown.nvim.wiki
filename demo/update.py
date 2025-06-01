@@ -29,7 +29,7 @@ def main() -> None:
 
 
 def update(name: str, file: Path, group: run.Group) -> None:
-    # Add space before capital letters
+    # add space before capital letters
     title = re.sub(r"([A-Z])", r" \1", file.stem).strip()
     lines: list[str] = [
         f"# {title}",
@@ -42,6 +42,7 @@ def update(name: str, file: Path, group: run.Group) -> None:
         "",
     ]
 
+    root = Path("../render-markdown.nvim")
     for config in group.configs:
         heading = " ".join(word.capitalize() for word in config.name.split("-"))
         section: list[str] = [f"## {heading}", ""]
@@ -53,10 +54,8 @@ def update(name: str, file: Path, group: run.Group) -> None:
         path = "/" + str(group.output_path(config.name))
         section.extend([f"[[{path}|{heading}]]", ""])
 
-        lua = config.lua({})
-        if config.name == "default":
-            lua = get_default(name)
-        lua = f"require('render-markdown').setup({lua})"
+        lua = get_default(root, name) if config.name == "default" else config.lua({})
+        lua = f"require('{root.stem}').setup({lua})"
         section.extend(["```lua", lua, "```", ""])
 
         lines.extend(section)
@@ -65,9 +64,8 @@ def update(name: str, file: Path, group: run.Group) -> None:
     file.write_text(text)
 
 
-def get_default(name: str) -> str:
-    file = Path("../render-markdown.nvim")
-    file = file.joinpath(f"lua/render-markdown/config/{name}.lua")
+def get_default(root: Path, name: str) -> str:
+    file = root.joinpath(f"lua/{root.stem}/config/{name}.lua")
     query = """
     (assignment_statement
         (variable_list

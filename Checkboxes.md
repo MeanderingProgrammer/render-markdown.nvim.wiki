@@ -20,6 +20,7 @@ require('render-markdown').setup({
     checkbox = {
         enabled = true,
         render_modes = false,
+        bullet = false,
         right_pad = 1,
         unchecked = {
             icon = '󰄱 ',

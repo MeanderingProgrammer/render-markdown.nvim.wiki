@@ -32,6 +32,7 @@ require('render-markdown').setup({
             '└', '┴', '┘',
             '│', '─',
         },
+        border_virtual = false,
         alignment_indicator = '━',
         head = 'RenderMarkdownTableHead',
         row = 'RenderMarkdownTableRow',
