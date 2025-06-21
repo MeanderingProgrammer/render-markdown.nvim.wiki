@@ -20,10 +20,10 @@ Type "## Table" Enter 2
 Type "| `Left` | *Right* | **Center** |" Enter
 Type "| :----- | ------: | :--------: |" Enter
 Type "| ~~Strike~~ | [File](test/data.txt) | Value |" Enter
-Type "| `Some Code` |No Space| [Website](https://test.com/) |" Enter
+Type "| `Some Code` |No Space| [Website](https://test.com/) |" Enter 2
 Escape Sleep 3s
 
-Type "o"
+Type "i"
 Type "## Callout" Enter 2
 Type "> [!NOTE]" Enter
 Type ">" Enter
@@ -58,6 +58,7 @@ Up@0.5s 32
 
 # Close without editing
 Escape
+Hide
 Type ":q!"
 Enter
 Sleep 100ms

@@ -32,6 +32,7 @@ require('render-markdown').setup({
         language_pad = 0,
         language_icon = true,
         language_name = true,
+        language_info = true,
         disable_background = { 'diff' },
         width = 'full',
         left_margin = 0,
@@ -39,12 +40,16 @@ require('render-markdown').setup({
         right_pad = 0,
         min_width = 0,
         border = 'hide',
+        language_border = '█',
+        language_left = '',
+        language_right = '',
         above = '▄',
         below = '▀',
         inline_left = '',
         inline_right = '',
         inline_pad = 0,
         highlight = 'RenderMarkdownCode',
+        highlight_info = 'RenderMarkdownCodeInfo',
         highlight_language = nil,
         highlight_border = 'RenderMarkdownCodeBorder',
         highlight_fallback = 'RenderMarkdownCodeFallback',
@@ -60,6 +65,20 @@ require('render-markdown').setup({
 ```lua
 require('render-markdown').setup({
     code = { sign = false },
+})
+```
+
+## Language Tab
+
+[[/images/code/language-tab.png|Language Tab]]
+
+```lua
+require('render-markdown').setup({
+    code = {
+        language_border = ' ',
+        language_left = '',
+        language_right = '',
+    },
 })
 ```
 

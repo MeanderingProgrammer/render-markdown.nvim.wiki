@@ -238,6 +238,16 @@ def code_group() -> Group:
         configs=[
             Conf("default", dict(code=dict())),
             Conf("no-sign", {("code", "sign"): False}),
+            Conf(
+                "language-tab",
+                dict(
+                    code=dict(
+                        language_border=" ",
+                        language_left="",
+                        language_right="",
+                    )
+                ),
+            ),
             Conf("normal", {("code", "style"): "normal"}),
             Conf("language", {("code", "style"): "language"}),
             Conf("block", dict(code=dict(width="block", left_pad=2, right_pad=4))),

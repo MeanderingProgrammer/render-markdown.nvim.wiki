@@ -1,5 +1,6 @@
 # Table
 
+
 | `Left` | *Center* | Right  | Default |
 |  :---  | :----:   |-------:| --------|
 | `Code` | **Bold** | ~~Strike~~ |Item     |

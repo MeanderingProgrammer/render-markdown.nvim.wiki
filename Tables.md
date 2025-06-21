@@ -5,6 +5,7 @@ Raw data being used:
 ````text
 # Table
 
+
 | `Left` | *Center* | Right  | Default |
 |  :---  | :----:   |-------:| --------|
 | `Code` | **Bold** | ~~Strike~~ |Item     |
