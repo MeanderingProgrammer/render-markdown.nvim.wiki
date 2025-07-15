@@ -48,6 +48,7 @@ require('render-markdown').setup({
         skip_level = 1,
         skip_heading = false,
         icon = '▎',
+        priority = 0,
         highlight = 'RenderMarkdownIndent',
     },
 })
