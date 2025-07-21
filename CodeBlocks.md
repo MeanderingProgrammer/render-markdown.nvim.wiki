@@ -27,7 +27,6 @@ require('render-markdown').setup({
         enabled = true,
         render_modes = false,
         sign = true,
-        style = 'full',
         conceal_delimiters = true,
         language = true,
         position = 'left',
@@ -47,6 +46,7 @@ require('render-markdown').setup({
         language_right = '',
         above = '▄',
         below = '▀',
+        inline = true,
         inline_left = '',
         inline_right = '',
         inline_pad = 0,
@@ -56,6 +56,7 @@ require('render-markdown').setup({
         highlight_border = 'RenderMarkdownCodeBorder',
         highlight_fallback = 'RenderMarkdownCodeFallback',
         highlight_inline = 'RenderMarkdownCodeInline',
+        style = 'full',
     },
 })
 ```

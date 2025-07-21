@@ -23,7 +23,6 @@ require('render-markdown').setup({
         enabled = true,
         render_modes = false,
         preset = 'none',
-        style = 'full',
         cell = 'padded',
         padding = 1,
         min_width = 0,
@@ -33,11 +32,13 @@ require('render-markdown').setup({
             '└', '┴', '┘',
             '│', '─',
         },
+        border_enabled = true,
         border_virtual = false,
         alignment_indicator = '━',
         head = 'RenderMarkdownTableHead',
         row = 'RenderMarkdownTableRow',
         filler = 'RenderMarkdownTableFill',
+        style = 'full',
     },
 })
 ```
