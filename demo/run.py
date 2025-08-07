@@ -8,11 +8,11 @@ from typing import Any, Literal
 @dataclass(frozen=True)
 class Conf:
     name: str
-    value: dict
+    value: dict[Any, Any]
     info: list[str] = field(default_factory=list)
 
-    def lua(self, additional: dict) -> str:
-        config = {**additional, **self.value}
+    def lua(self, additional: dict[Any, Any]) -> str:
+        config = additional | self.value
         return Conf.to_lua(config, 0)
 
     @staticmethod
@@ -56,7 +56,7 @@ class Group:
     wait: int = 250
     width: int = 900
     variant: Literal["image", "gif"] = "image"
-    general_config: dict = field(default_factory=dict)
+    general_config: dict[Any, Any] = field(default_factory=dict)
 
     def demo_path(self) -> Path:
         return Path(f"demo/_{self.name}.md")
@@ -161,7 +161,7 @@ def headings_group() -> Group:
         name="headings",
         height=500,
         configs=[
-            Conf("default", dict(heading=dict())),
+            Conf("default", dict(heading={})),
             Conf("no-sign", {("heading", "sign"): False}),
             Conf("inline", {("heading", "position"): "inline"}),
             Conf("icons", {("heading", "icons"): ["󰼏 ", "󰎨 "]}),
@@ -200,7 +200,7 @@ def checkboxes_group() -> Group:
         name="checkboxes",
         height=200,
         configs=[
-            Conf("default", dict(checkbox=dict())),
+            Conf("default", dict(checkbox={})),
             Conf(
                 "icons",
                 dict(
@@ -236,7 +236,7 @@ def code_group() -> Group:
         name="code",
         height=350,
         configs=[
-            Conf("default", dict(code=dict())),
+            Conf("default", dict(code={})),
             Conf("no-sign", {("code", "sign"): False}),
             Conf(
                 "language-tab",
@@ -280,7 +280,7 @@ def quote_group() -> Group:
         name="quote",
         height=400,
         configs=[
-            Conf("default", dict(quote=dict())),
+            Conf("default", dict(quote={})),
             Conf("icon", {("quote", "icon"): "▯"}),
             Conf("break-naive", {("quote", "repeat_linebreak"): True}),
             Conf(
@@ -309,7 +309,7 @@ def dash_group() -> Group:
         name="dash",
         height=200,
         configs=[
-            Conf("default", dict(dash=dict())),
+            Conf("default", dict(dash={})),
             Conf("icon", {("dash", "icon"): "█"}),
             Conf("width", {("dash", "width"): 15}),
         ],
@@ -321,7 +321,7 @@ def list_group() -> Group:
         name="list",
         height=300,
         configs=[
-            Conf("default", dict(bullet=dict())),
+            Conf("default", dict(bullet={})),
             Conf("icons", {("bullet", "icons"): ["", ""]}),
             Conf("nested", {("bullet", "icons"): [["󰫶 ", "󱂉 "]]}),
             Conf("left-pad", {("bullet", "left_pad"): 4}),
@@ -335,7 +335,7 @@ def callout_group() -> Group:
         name="callout",
         height=300,
         configs=[
-            Conf("default", dict(callout=dict())),
+            Conf("default", dict(callout={})),
             Conf("override-text", {("callout", "note", "rendered"): "󰅾 Notary"}),
             Conf("override-quote", {("callout", "note", "quote_icon"): "█"}),
         ],
@@ -347,7 +347,7 @@ def table_group() -> Group:
         name="table",
         height=300,
         configs=[
-            Conf("default", dict(pipe_table=dict())),
+            Conf("default", dict(pipe_table={})),
             Conf("normal", {("pipe_table", "style"): "normal"}),
             Conf("min-width", {("pipe_table", "min_width"): 12}),
             Conf("round", {("pipe_table", "preset"): "round"}),
@@ -375,7 +375,7 @@ def link_group() -> Group:
         name="link",
         height=300,
         configs=[
-            Conf("default", dict(link=dict())),
+            Conf("default", dict(link={})),
             Conf("image-icon", {("link", "image"): "󰋵 "}),
             Conf("email-icon", {("link", "email"): " "}),
             Conf("link-icon", {("link", "hyperlink"): "󰌷 "}),
@@ -392,7 +392,7 @@ def paragraphs_group() -> Group:
         name="paragraphs",
         height=300,
         configs=[
-            Conf("default", dict(paragraph=dict())),
+            Conf("default", dict(paragraph={})),
             Conf("center", {("paragraph", "left_margin"): 0.5}),
             Conf(
                 "center-min-width",
@@ -407,7 +407,7 @@ def sign_group() -> Group:
         name="sign",
         height=300,
         configs=[
-            Conf("default", dict(sign=dict())),
+            Conf("default", dict(sign={})),
             Conf("disabled", {("sign", "enabled"): False}),
         ],
     )
@@ -419,7 +419,7 @@ def latex_group() -> Group:
         height=500,
         wait=1000,
         configs=[
-            Conf("default", dict(latex=dict())),
+            Conf("default", dict(latex={})),
             Conf("padding-top", {("latex", "top_pad"): 1}),
             Conf("padding-bottom", {("latex", "bottom_pad"): 1}),
             Conf("disabled", {("latex", "enabled"): False}),
@@ -432,7 +432,7 @@ def indent_group() -> Group:
         name="indent",
         height=900,
         configs=[
-            Conf("default", dict(indent=dict())),
+            Conf("default", dict(indent={})),
             Conf(
                 "enabled",
                 {
