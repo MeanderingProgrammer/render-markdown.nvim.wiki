@@ -40,6 +40,7 @@ require('render-markdown').setup({
                 return nil
             end,
             highlight = 'RenderMarkdownWikiLink',
+            scope_highlight = nil,
         },
         custom = {
             web = { pattern = '^http', icon = '󰖟 ' },
