@@ -24,6 +24,9 @@ require('render-markdown').setup({
         render_modes = false,
         preset = 'none',
         cell = 'padded',
+        cell_offset = function()
+            return 0
+        end,
         padding = 1,
         min_width = 0,
         border = {
