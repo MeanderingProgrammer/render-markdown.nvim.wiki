@@ -29,6 +29,7 @@ require('render-markdown').setup({
         position = 'above',
         top_pad = 0,
         bottom_pad = 0,
+        virtual = false,
     },
 })
 ```
