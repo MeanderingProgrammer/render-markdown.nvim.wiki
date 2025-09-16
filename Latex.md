@@ -5,13 +5,12 @@ Raw data being used:
 ````text
 # Latex
 
+$\begin{pmatrix}1\\2\end{pmatrix}$ + $\begin{pmatrix}1\\2\\3\end{pmatrix}$
+
 $\sqrt{3x-1}+(1+x)^2$
 
-$\sum \epsilon \subset \beta$
-
 $$
-f(x,y) = x + \sqrt{y}
-f(x,y) = \sqrt{y} + \frac{x^2}{4y}
+\lim_{n\to\infty} \left(1 + \frac{1}{n}\right)^n
 $$
 ````
 
@@ -24,12 +23,32 @@ require('render-markdown').setup({
     latex = {
         enabled = true,
         render_modes = false,
-        converter = 'latex2text',
+        converter = { 'utftex', 'latex2text' },
         highlight = 'RenderMarkdownMath',
         position = 'center',
         top_pad = 0,
         bottom_pad = 0,
     },
+})
+```
+
+## Above
+
+[[/images/latex/above.png|Above]]
+
+```lua
+require('render-markdown').setup({
+    latex = { position = 'above' },
+})
+```
+
+## Below
+
+[[/images/latex/below.png|Below]]
+
+```lua
+require('render-markdown').setup({
+    latex = { position = 'below' },
 })
 ```
 

@@ -416,10 +416,12 @@ def sign_group() -> Group:
 def latex_group() -> Group:
     return Group(
         name="latex",
-        height=500,
-        wait=1000,
+        height=600,
+        width=1100,
         configs=[
             Conf("default", dict(latex={})),
+            Conf("above", {("latex", "position"): "above"}),
+            Conf("below", {("latex", "position"): "below"}),
             Conf("padding-top", {("latex", "top_pad"): 1}),
             Conf("padding-bottom", {("latex", "bottom_pad"): 1}),
             Conf("disabled", {("latex", "enabled"): False}),
