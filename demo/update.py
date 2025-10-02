@@ -65,13 +65,16 @@ def update(name: str, file: Path, group: run.Group) -> None:
 
 
 def get_default(root: Path, name: str) -> str:
-    file = root.joinpath(f"lua/{root.stem}/config/{name}.lua")
-    query = """
+    file = root.joinpath(f"lua/{root.stem}/settings.lua")
+    query = f"""
     (assignment_statement
         (variable_list
             name: (dot_index_expression
-                field: (identifier) @name
-                (#eq? @name "default")))
+                table: (dot_index_expression
+                    field: (identifier) @name1
+                    (#eq? @name1 "{name}"))
+                field: (identifier) @name2
+                (#eq? @name2 "default")))
         (expression_list value: (table_constructor)) @value)
     """
     configs = ts_query(file, query, "value")
