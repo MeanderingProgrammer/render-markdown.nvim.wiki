@@ -34,6 +34,7 @@ require('render-markdown').setup({
         right_pad = 0,
         highlight = 'RenderMarkdownBullet',
         scope_highlight = {},
+        scope_priority = nil,
     },
 })
 ```

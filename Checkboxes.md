@@ -21,6 +21,7 @@ require('render-markdown').setup({
         enabled = true,
         render_modes = false,
         bullet = false,
+        left_pad = 0,
         right_pad = 1,
         unchecked = {
             icon = '󰄱 ',
@@ -35,6 +36,7 @@ require('render-markdown').setup({
         custom = {
             todo = { raw = '[-]', rendered = '󰥔 ', highlight = 'RenderMarkdownTodo', scope_highlight = nil },
         },
+        scope_priority = nil,
     },
 })
 ```
