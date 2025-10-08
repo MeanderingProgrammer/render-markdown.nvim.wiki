@@ -26,6 +26,7 @@ require('render-markdown').setup({
         render_modes = false,
         footnote = {
             enabled = true,
+            icon = '󰯔 ',
             superscript = true,
             prefix = '',
             suffix = '',
