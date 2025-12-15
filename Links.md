@@ -60,7 +60,8 @@ require('render-markdown').setup({
             steam = { pattern = 'steampowered%.com', icon = ' ' },
             twitter = { pattern = 'x%.com', icon = ' ' },
             wikipedia = { pattern = 'wikipedia%.org', icon = '󰖬 ' },
-            youtube = { pattern = 'youtube%.com', icon = '󰗃 ' },
+            youtube = { pattern = 'youtube[^.]*%.com', icon = '󰗃 ' },
+            youtube_short = { pattern = 'youtu%.be', icon = '󰗃 ' },
         },
     },
 })
