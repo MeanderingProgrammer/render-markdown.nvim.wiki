@@ -20,6 +20,7 @@ require('render-markdown').setup({
         icon = '─',
         width = 'full',
         left_margin = 0,
+        priority = nil,
         highlight = 'RenderMarkdownDash',
     },
 })
