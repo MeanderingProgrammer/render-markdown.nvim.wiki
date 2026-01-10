@@ -50,7 +50,7 @@ require('render-markdown').setup({
         inline_left = '',
         inline_right = '',
         inline_pad = 0,
-        priority = nil,
+        priority = 140,
         highlight = 'RenderMarkdownCode',
         highlight_info = 'RenderMarkdownCodeInfo',
         highlight_language = nil,
