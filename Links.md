@@ -35,6 +35,7 @@ require('render-markdown').setup({
         email = '󰀓 ',
         hyperlink = '󰌹 ',
         highlight = 'RenderMarkdownLink',
+        highlight_title = 'RenderMarkdownLinkTitle',
         wiki = {
             icon = '󱗖 ',
             body = function()
