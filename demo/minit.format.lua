@@ -1,13 +1,13 @@
--- General settings
-vim.opt.ruler = false
-vim.opt.autoindent = false
-vim.opt.laststatus = 0
+-- general settings
+vim.o.autoindent = false
+vim.o.laststatus = 0
+vim.o.ruler = false
 
--- Line settings
-vim.opt.wrap = false
-vim.opt.number = true
-vim.opt.relativenumber = true
-vim.opt.statuscolumn = '%s%=%{v:relnum?v:relnum:v:lnum} '
+-- line settings
+vim.o.number = true
+vim.o.relativenumber = true
+vim.o.statuscolumn = '%s%=%{v:relnum?v:relnum:v:lnum} '
+vim.o.wrap = false
 
 local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
 assert(vim.uv.fs_stat(lazypath))
@@ -17,16 +17,26 @@ require('lazy').setup({
     dev = { path = '~/dev/repos/personal' },
     spec = {
         {
-            'folke/tokyonight.nvim',
+            'MeanderingProgrammer/render-markdown.nvim',
+            dev = true,
+            dependencies = {
+                'nvim-mini/mini.nvim',
+                'nvim-treesitter/nvim-treesitter',
+            },
             config = function()
-                ---@diagnostic disable-next-line: missing-fields
-                require('tokyonight').setup({ style = 'night' })
-                vim.cmd.colorscheme('tokyonight')
+                require('render-markdown').setup(
+                    --CONFIG_HERE
+                )
+            end,
+        },
+        {
+            'nvim-mini/mini.nvim',
+            config = function()
+                require('mini.icons').setup({})
             end,
         },
         {
             'nvim-treesitter/nvim-treesitter',
-            branch = 'main',
             build = ':TSUpdate',
             config = function()
                 require('nvim-treesitter')
@@ -43,22 +53,11 @@ require('lazy').setup({
             end,
         },
         {
-            'nvim-mini/mini.nvim',
+            'folke/tokyonight.nvim',
             config = function()
-                require('mini.icons').setup({})
-            end,
-        },
-        {
-            'MeanderingProgrammer/render-markdown.nvim',
-            dev = true,
-            dependencies = {
-                'nvim-treesitter/nvim-treesitter',
-                'nvim-mini/mini.nvim',
-            },
-            config = function()
-                require('render-markdown').setup(
-                    --CONFIG_HERE
-                )
+                ---@diagnostic disable-next-line: missing-fields
+                require('tokyonight').setup({ style = 'night' })
+                vim.cmd.colorscheme('tokyonight')
             end,
         },
     },
