@@ -37,6 +37,7 @@ require('render-markdown').setup({
         highlight = 'RenderMarkdownLink',
         highlight_title = 'RenderMarkdownLinkTitle',
         wiki = {
+            enabled = true,
             icon = '󱗖 ',
             body = function()
                 return nil
