@@ -18,6 +18,7 @@ print('Hello, World!')
 require('render-markdown').setup({
     sign = {
         enabled = true,
+        priority = nil,
         highlight = 'RenderMarkdownSign',
     },
 })

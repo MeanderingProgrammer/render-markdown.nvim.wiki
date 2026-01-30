@@ -27,6 +27,9 @@ require('render-markdown').setup({
         footnote = {
             enabled = true,
             icon = '󰯔 ',
+            body = function(ctx)
+                return ctx.text
+            end,
             superscript = true,
             prefix = '',
             suffix = '',
