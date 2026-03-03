@@ -35,6 +35,7 @@ require('render-markdown').setup({
             suffix = '',
         },
         image = '󰥶 ',
+        image_custom = true,
         email = '󰀓 ',
         hyperlink = '󰌹 ',
         highlight = 'RenderMarkdownLink',
