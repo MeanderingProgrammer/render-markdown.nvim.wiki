@@ -58,6 +58,8 @@ require('render-markdown').setup({
         highlight_border = 'RenderMarkdownCodeBorder',
         highlight_fallback = 'RenderMarkdownCodeFallback',
         highlight_inline = 'RenderMarkdownCodeInline',
+        highlight_inline_left = nil,
+        highlight_inline_right = nil,
         style = 'full',
     },
 })
