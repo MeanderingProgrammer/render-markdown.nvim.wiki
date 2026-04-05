@@ -62,12 +62,11 @@ class Group:
         return Path(f"demo/_{self.name}.md")
 
     def output_path(self, name: str) -> Path:
-        if self.variant == "image":
-            return Path(f"images/{self.name}/{name}.png")
-        elif self.variant == "gif":
-            return Path(f"media/{name}.gif")
-        else:
-            raise Exception(f"Unkown variant: {self.variant}")
+        match self.variant:
+            case "image":
+                return Path(f"images/{self.name}/{name}.png")
+            case "gif":
+                return Path(f"media/{name}.gif")
 
     def run(self) -> None:
         for config in self.configs:

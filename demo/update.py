@@ -4,7 +4,7 @@ from textwrap import indent
 
 import run
 import tree_sitter_lua
-from tree_sitter import Language, Parser
+from tree_sitter import Language, Parser, Query, QueryCursor
 
 
 def main() -> None:
@@ -45,7 +45,7 @@ def update(name: str, file: Path, group: run.Group) -> None:
     root = Path("../render-markdown.nvim")
     for config in group.configs:
         heading = " ".join(word.capitalize() for word in config.name.split("-"))
-        section: list[str] = [f"## {heading}", ""]
+        section = [f"## {heading}", ""]
 
         if len(config.info) > 0:
             section.extend(config.info)
@@ -65,7 +65,7 @@ def update(name: str, file: Path, group: run.Group) -> None:
 
 
 def get_default(root: Path, name: str) -> str:
-    file = root.joinpath(f"lua/{root.stem}/settings.lua")
+    file = root / "lua" / root.stem / "settings.lua"
     query = f"""
     (assignment_statement
         (variable_list
@@ -95,16 +95,20 @@ def remove_comments(config: str) -> str:
 
 def ts_query(file: Path, query: str, target: str) -> list[str]:
     assert file.suffix == ".lua"
-    tree_sitter = tree_sitter_lua
+    tree_sitter_language = tree_sitter_lua
 
-    language = Language(tree_sitter.language())
+    language = Language(tree_sitter_language.language())
     tree = Parser(language).parse(file.read_text().encode())
-    captures = language.query(query).captures(tree.root_node)
+    captures = QueryCursor(Query(language, query)).captures(tree.root_node)
 
     nodes = captures[target]
     nodes.sort(key=lambda node: node.start_byte)
-    texts = [node.text for node in nodes]
-    return [text.decode() for text in texts if text is not None]
+    result: list[str] = []
+    for node in nodes:
+        text = node.text
+        assert text is not None
+        result.append(text.decode())
+    return result
 
 
 if __name__ == "__main__":
