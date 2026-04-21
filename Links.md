@@ -43,6 +43,7 @@ require('render-markdown').setup({
         wiki = {
             enabled = true,
             icon = '󱗖 ',
+            conceal_destination = true,
             body = function()
                 return nil
             end,
