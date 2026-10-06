@@ -27,7 +27,7 @@ require('render-markdown').setup({
         icons = { '●', '○', '◆', '◇' },
         ordered_icons = function(ctx)
             local value = vim.trim(ctx.value)
-            local index = tonumber(value:sub(1, #value - 1))
+            local index = tonumber(value:sub(1, #value - 1)) or 0
             return ('%d.'):format(index > 1 and index or ctx.index)
         end,
         left_pad = 0,
