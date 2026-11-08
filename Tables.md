@@ -38,6 +38,7 @@ require('render-markdown').setup({
             '│', '─',
         },
         border_enabled = true,
+        border_priority = nil,
         border_virtual = false,
         alignment_indicator = '━',
         head = 'RenderMarkdownTableHead',
