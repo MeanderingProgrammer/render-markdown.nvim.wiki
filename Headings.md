@@ -41,6 +41,7 @@ require('render-markdown').setup({
         border_prefix = false,
         above = '▄',
         below = '▀',
+        show_underline = false,
         backgrounds = {
             'RenderMarkdownH1Bg',
             'RenderMarkdownH2Bg',
